@@ -48,7 +48,7 @@ Solo las preguntas. Las respuestas esperadas y las vueltas de tuerca están en l
 
 ### Estadística
 
-**U2 · Después de cargar el RCS del tanque de El Ombú** — *predicción*
+**U2 · Después de cargar el control lechero de El Ombú** — *predicción*
 > Antes de calcular: ¿la media del RCS va a dar mayor, menor o parecida a la mediana?
 
 **U3 · Después de ajustar la recta rinde ~ lluvia en Los Talas** — *qué pasaría si*
