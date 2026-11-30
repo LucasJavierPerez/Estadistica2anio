@@ -28,9 +28,8 @@ El **conocimiento del dominio** es un contenido más: se aprende a entrar a un n
 
 Por dominio, dos tipos (decidido 2026-11-30):
 
-- **Sintético con historia**: generado con efectos controlados (brote de mastitis, máquina que se
-  degrada, sequía) para que cada tema tenga algo claro que descubrir. Mismo criterio que el dataset
-  de precios de casas en Álgebra.
+- **Sintético con historia**: generado con efectos controlados para que cada tema tenga algo claro que descubrir. Mismo criterio
+  que el dataset de precios de casas en Álgebra.
 - **Real y público**: para contrastar con datos sucios y efectos menos nítidos.
 
 | | Estadística | Ciencia de Datos |

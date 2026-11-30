@@ -27,7 +27,7 @@ predicción contrastada con el resultado, no solo la respuesta final.
 En el material del alumno:
 
 ```markdown
-**Paso 3 · Calculá la media y la mediana del RCS del tanque.**
+**Paso 3 · Calculá la media y la mediana del RCS del control lechero.**
 
 > **Antes de ejecutar:** ¿la media va a dar mayor, menor o parecida a la mediana?
 ```
@@ -51,7 +51,7 @@ Solo las preguntas. Las respuestas esperadas y las vueltas de tuerca están en l
 **U2 · Después de cargar el control lechero de El Ombú** — *predicción*
 > Antes de calcular: ¿la media del RCS va a dar mayor, menor o parecida a la mediana?
 
-**U3 · Después de ajustar la recta rinde ~ lluvia en Los Talas** — *qué pasaría si*
+**U3 · Después de ajustar la recta rinde ~ lluvia del maíz en Los Talas** — *qué pasaría si*
 > ¿Qué pasaría con la pendiente si sacaras la campaña 2022/23?
 
 **U4 · Después de calcular P(enferma | CMT positivo)** — *por qué*
@@ -82,6 +82,6 @@ Solo las preguntas. Las respuestas esperadas y las vueltas de tuerca están en l
 
 ## Requisito para los datasets
 
-Varias respuestas esperadas dependen de efectos del generador (por ejemplo, que la pendiente baje
-sin la sequía). El generador tiene que **comprobar** cada uno de esos efectos; si una respuesta
+Varias respuestas esperadas dependen de efectos del generador (por ejemplo, qué le pasa a la recta
+sin la campaña de sequía). El generador tiene que **comprobar** cada uno de esos efectos; si una respuesta
 esperada deja de cumplirse al regenerar, el chequeo falla.
