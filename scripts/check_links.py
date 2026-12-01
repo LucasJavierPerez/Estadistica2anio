@@ -94,6 +94,12 @@ def main(root: Path | None = None) -> int:
     root = (root or Path(__file__).resolve().parent.parent).resolve()
     problems = broken_links(root)
     drift = stylesheet_drift(root)
+    sibling_name = SIBLING.get(root.name)
+    if sibling_name and not (root.parent / sibling_name / STYLESHEET).is_file():
+        print(
+            f"note: ../{sibling_name}/{STYLESHEET.as_posix()} not found; "
+            "stylesheet drift not checked"
+        )
     if drift:
         problems.append(drift)
     for problem in problems:

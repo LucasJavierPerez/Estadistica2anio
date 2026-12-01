@@ -173,6 +173,16 @@ class MainTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("OK: 1 HTML files checked", out)
 
+    def test_missing_sibling_clone_prints_note(self):
+        write(self.root / "index.html", '<a href="#arriba">x</a>')
+        code, out = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertIn(
+            "note: ../Estadistica2anio/assets/estilo.css not found; "
+            "stylesheet drift not checked",
+            out,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

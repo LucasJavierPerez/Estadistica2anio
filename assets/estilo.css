@@ -108,7 +108,7 @@ a{color:inherit;}
 }
 .u-card.en-preparacion{background:transparent;border-style:dashed;}
 .u-card.en-preparacion h2,
-.u-card.en-preparacion > p{opacity:0.62;}
+.u-card.en-preparacion > p{opacity:0.85;}
 .u-top{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;}
 .num{
   font-family:'JetBrains Mono',monospace;
@@ -181,7 +181,7 @@ a{color:inherit;}
   border-radius:14px;
   padding:26px 28px;
 }
-.aparte h3{font-size:19px;margin-bottom:10px;}
+.aparte h2{font-size:19px;margin-bottom:10px;}
 .aparte p{margin:0 0 10px;color:var(--ink-soft);font-size:15.5px;}
 .aparte p:last-child{margin-bottom:0;}
 .aparte b{color:var(--ink);}
