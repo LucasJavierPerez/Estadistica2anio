@@ -84,7 +84,7 @@ a{color:inherit;}
 .hero-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;}
 
 /* ---------- portada ---------- */
-.portada{padding:64px 0 40px;}
+.portada{padding-top:64px;padding-bottom:40px;}
 .seccion-tit{
   font-family:'JetBrains Mono',monospace;
   font-size:12.5px;
@@ -364,7 +364,7 @@ table.dataset td{padding:8px 10px;border-bottom:1px solid var(--line);}
   .wrap{padding:0 16px;}
   .hero{padding:64px 0 48px;}
   .eyebrow{font-size:11px;letter-spacing:0.08em;}
-  .portada{padding:48px 0 30px;}
+  .portada{padding-top:48px;padding-bottom:30px;}
   .u-card,.dato-card,.aparte,.tu-dominio{padding:22px 20px;}
   .estado{margin-left:0;}
   .tema{padding:48px 0;}
