@@ -150,7 +150,7 @@
       <div class="formula">N<sub>i</sub> = n<sub>1</sub> + n<sub>2</sub> + … + n<sub>i</sub> &nbsp;&nbsp;&nbsp; F<sub>i</sub> = N<sub>i</sub> / n</div>
       <p>Dos propiedades sirven para controlar la tabla: las absolutas suman el total y las relativas suman 1 (con redondeo puede dar 0,999 o 1,001).</p>
       <div class="formula">Σ n<sub>i</sub> = n &nbsp;&nbsp;&nbsp; Σ f<sub>i</sub> = 1</div>
-      <p>Acumular solo tiene sentido cuando los valores tienen un <b>orden</b>: «hasta la tercera lactancia» significa algo; «hasta Holando» depende de cómo hayas ordenado las categorías.</p>
+      <p>Acumular solo tiene sentido cuando los valores tienen un <b>orden</b>: «hasta la tercera lactancia» significa algo, porque las lactancias tienen un orden natural.</p>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo resuelto: lactancia al inicio (n = 260)</span>
         <div class="tabla">
@@ -248,7 +248,7 @@
       <ul>
         <li>Con una continua se agrupa en intervalos [a, b) de amplitud c = (máx − mín) / k; la marca de clase es el punto medio.</li>
         <li>Sturges (k ≈ 1 + log<sub>2</sub> n) da un punto de partida: unos 14 intervalos para los 7705 registros de litros.</li>
-        <li>Muy pocos intervalos esconden la forma; demasiados la llenan de ruido.</li>
+        <li>La cantidad de intervalos k cambia lo que se ve: probá varios en la demo.</li>
         <li>Agrupar resume, pero se pierden los valores individuales.</li>
       </ul>
     </div>
@@ -306,11 +306,11 @@
     <p class="section-lede">Un histograma que conserva los datos: sirve para entender qué hace un gráfico, aunque hoy casi no se use.</p>
 
     <div class="teoria">
-      <p>El <b>diagrama de tallo y hoja</b> se arma separando cada número en dos partes: el <b>tallo</b> es la parte entera (o sus primeras cifras) y la <b>hoja</b> es la cifra siguiente. Se escriben los tallos en vertical, ordenados, y a la derecha de cada uno las hojas de los datos que le corresponden. Girado de costado, dibuja un histograma, pero además <b>muestra la forma y los valores a la vez</b>: se puede reconstruir cada dato.</p>
+      <p>El <b>diagrama de tallo y hoja</b> se arma separando cada número en dos partes: el <b>tallo</b> es la parte entera (o sus primeras cifras) y la <b>hoja</b> es la cifra siguiente. Se escriben los tallos en vertical, ordenados, y a la derecha de cada uno las hojas de los datos que le corresponden. Girado de costado, dibuja un histograma, pero además <b>muestra la forma y los datos a la vez</b>: cada dato sigue ahí, con su posición, aunque según cómo elijas la hoja pierda parte de su valor exacto.</p>
       <p>Hoy se usa poco porque con miles de datos no entra en una página, y el software dibuja histogramas y boxplots al instante. Sigue siendo útil con pocos datos y para entender cómo se arma un histograma.</p>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo con los 20 valores de la sección 4</span>
-        <p>Tomamos como hoja la cifra de las unidades (descartamos el decimal) y como tallo las decenas. Con un tallo por cada 10 L los datos quedarían en solo tres filas (0, 1, 2, 3) y casi no se vería la forma; con uno por cada 5 L (cada decena partida en 0 a 4 y 5 a 9) se distinguen mejor el pico y la cola, así que usamos tallos de 5 L.</p>
+        <p>Tomamos como hoja la cifra de las unidades (descartamos el decimal) y como tallo las decenas. Con un tallo por cada 10 L los datos quedarían en solo cuatro filas (0, 1, 2, 3) y casi no se vería la forma; con uno por cada 5 L (cada decena partida en 0 a 4 y 5 a 9) se distinguen mejor el pico y la cola, así que usamos tallos de 5 L.</p>
 <pre style="margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.5;overflow-x:auto;">
  0 (5-9) | 9
  1 (0-4) | 4 4 4
@@ -321,7 +321,7 @@
  3 (5-9) | 5
 
  Clave: 2 (0-4) | 3 = 23 L</pre>
-        <p>Hay 1 + 3 + 5 + 8 + 1 + 1 + 1 = 20 hojas: ningún dato se perdió. El pico está en 20 a 24 L, y a la derecha quedan dos vacas lejos del resto (33 y 35 L).</p>
+        <p>Hay 1 + 3 + 5 + 8 + 1 + 1 + 1 = 20 hojas: no falta ningún dato, aunque al truncar el decimal ya no se recupera el valor exacto (14,6, 14,7 y 14,9 quedan los tres como 4). Se conservan la posición de cada dato y la forma. El pico está en 20 a 24 L, y a la derecha quedan dos vacas lejos del resto (33 y 35 L).</p>
       </div>
     </div>
 
@@ -392,7 +392,7 @@
 
 <script>
 (function () {
-  var URL = "https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/control_lechero.csv";
+  var DATA_URL = "https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/control_lechero.csv";
   var slider = document.getElementById("k-slider");
   var kLabel = document.getElementById("k-valor");
   var svg = document.getElementById("hist");
@@ -423,7 +423,7 @@
       counts[j]++;
     }
     var top = Math.max.apply(null, counts);
-    var x0 = 40, x1 = 590, yb = 220, yt = 20;
+    var x0 = 50, x1 = 590, yb = 215, yt = 20;
     var w = (x1 - x0) / k;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     for (var b = 0; b < k; b++) {
@@ -431,15 +431,16 @@
       add("rect", { x: x0 + b * w, y: yb - h, width: Math.max(w - 1, 0.5), height: h, style: "fill:var(--acento)" });
     }
     add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1 });
-    add("text", { x: x0, y: 245, "font-size": 16, "text-anchor": "start", fill: "#4A4F5C" }, fmt(min, 1) + " L");
-    add("text", { x: x1, y: 245, "font-size": 16, "text-anchor": "end", fill: "#4A4F5C" }, fmt(max, 1) + " L");
-    add("text", { x: x0 - 6, y: yt + 6, "font-size": 16, "text-anchor": "end", fill: "#4A4F5C" }, String(top));
+    add("text", { x: x0, y: 252, "font-size": 22, "text-anchor": "start", fill: "#4A4F5C" }, fmt(min, 1) + " L");
+    add("text", { x: x1, y: 252, "font-size": 22, "text-anchor": "end", fill: "#4A4F5C" }, fmt(max, 1) + " L");
+    add("text", { x: x0 - 6, y: yb + 6, "font-size": 22, "text-anchor": "end", fill: "#4A4F5C" }, "0");
+    add("text", { x: x0 - 6, y: yt + 6, "font-size": 22, "text-anchor": "end", fill: "#4A4F5C" }, String(top));
     caption.innerHTML = "<b>k = " + k + " intervalos de " + fmt(c, 2) + " L</b>";
   }
 
   slider.addEventListener("input", draw);
 
-  fetch(URL)
+  fetch(DATA_URL)
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
     .then(function (text) {
       var lines = text.trim().split(/\r?\n/);
@@ -456,9 +457,8 @@
         if (values[m] < min) min = values[m];
         if (values[m] > max) max = values[m];
       }
-      draw();
     })
-    .catch(function () {
+    .then(function () { draw(); }, function () {
       caption.textContent = "No se pudieron cargar los datos. Probá recargar la página.";
     });
 })();
