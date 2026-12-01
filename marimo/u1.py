@@ -146,15 +146,16 @@ def _(mo):
 def _(mo):
     variable = mo.ui.dropdown(
         ["litros_dia", "grasa_pct", "proteina_pct", "rcs_miles_ml"],
-        value="litros_dia",
-        label="Variable",
+        value=None,
+        label="Variable (elegí una para graficar)",
     )
     variable
     return (variable,)
 
 
 @app.cell
-def _(control, plt, vacas, variable):
+def _(control, mo, plt, vacas, variable):
+    mo.stop(variable.value is None, mo.md("Elegí una variable para ver los gráficos."))
     col = variable.value
     datos = control.merge(vacas[["vaca_id", "raza"]])
     fig3, (axh, axb) = plt.subplots(1, 2, figsize=(11, 4))

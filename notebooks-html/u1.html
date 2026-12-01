@@ -8056,7 +8056,7 @@ random_state=5: x-bar = 24.14
         <span class="p">(</span><span class="s2">"control_lechero.csv"</span><span class="p">,</span> <span class="s2">"litros_dia"</span><span class="p">,</span> <span class="s2">"cuantitativa continua"</span><span class="p">,</span> <span class="s2">"razón"</span><span class="p">,</span> <span class="s2">"se mide; el 0 es ausencia de leche"</span><span class="p">),</span>
         <span class="p">(</span><span class="s2">"control_lechero.csv"</span><span class="p">,</span> <span class="s2">"grasa_pct"</span><span class="p">,</span> <span class="s2">"cuantitativa continua"</span><span class="p">,</span> <span class="s2">"razón"</span><span class="p">,</span> <span class="s2">"se mide; el 0 es ausencia de grasa"</span><span class="p">),</span>
         <span class="p">(</span><span class="s2">"control_lechero.csv"</span><span class="p">,</span> <span class="s2">"proteina_pct"</span><span class="p">,</span> <span class="s2">"cuantitativa continua"</span><span class="p">,</span> <span class="s2">"razón"</span><span class="p">,</span> <span class="s2">"se mide; el 0 es ausencia de proteína"</span><span class="p">),</span>
-        <span class="p">(</span><span class="s2">"control_lechero.csv"</span><span class="p">,</span> <span class="s2">"rcs_miles_ml"</span><span class="p">,</span> <span class="s2">"cuantitativa continua"</span><span class="p">,</span> <span class="s2">"razón"</span><span class="p">,</span> <span class="s2">"se mide; el 0 es ausencia de células"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"control_lechero.csv"</span><span class="p">,</span> <span class="s2">"rcs_miles_ml"</span><span class="p">,</span> <span class="s2">"cuantitativa continua"</span><span class="p">,</span> <span class="s2">"razón"</span><span class="p">,</span> <span class="s2">"es un conteo, pero por su escala (miles) se trata como continua; el 0 es ausencia de células"</span><span class="p">),</span>
     <span class="p">],</span>
     <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"archivo"</span><span class="p">,</span> <span class="s2">"columna"</span><span class="p">,</span> <span class="s2">"tipo"</span><span class="p">,</span> <span class="s2">"escala"</span><span class="p">,</span> <span class="s2">"justificación"</span><span class="p">],</span>
 <span class="p">)</span>
@@ -8216,7 +8216,7 @@ dtype: object
 <td>rcs_miles_ml</td>
 <td>cuantitativa continua</td>
 <td>razón</td>
-<td>se mide; el 0 es ausencia de células</td>
+<td>es un conteo, pero por su escala (miles) se tr...</td>
 </tr>
 </tbody>
 </table>
@@ -8571,7 +8571,7 @@ sum n_i = 260 | sum f_i = 1.0 | True
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="5.-Gr%C3%A1ficos">5. Gráficos<a class="anchor-link" href="#5.-Gr%C3%A1ficos">¶</a></h2><ul>
 <li><strong>Cualitativas:</strong> barras (una por categoría, separadas) o sectores. Las barras se leen mejor.</li>
-<li><strong>Cuantitativas:</strong> histograma (barras que se tocan; la frecuencia es el área) y boxplot (mediana, caja con el 50 % central, bigotes y puntos aislados) para comparar grupos.</li>
+<li><strong>Cuantitativas:</strong> histograma (barras que se tocan; la frecuencia es el área) y boxplot (mediana, caja con el 50 % central, bigotes y puntos aislados) para comparar grupos. Una variable discreta con pocos valores (por ejemplo, la lactancia) se dibuja con barras, no con histograma.</li>
 <li><strong>Gráficos engañosos:</strong> ejes que no empiezan en cero en barras, áreas o volúmenes que exageran, e intervalos de distinto ancho sin ajustar a densidad.</li>
 </ul>
 <p><strong>Paso 5.</strong> Graficá la raza en barras.</p>
@@ -8705,7 +8705,7 @@ sum n_i = 260 | sum f_i = 1.0 | True
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-Tallo-y-hoja-(en-desuso)">6. Tallo y hoja (en desuso)<a class="anchor-link" href="#6.-Tallo-y-hoja-(en-desuso)">¶</a></h2><p>Cada número se separa en <strong>tallo</strong> (la parte entera o sus primeras cifras) y <strong>hoja</strong> (la cifra siguiente). Los tallos van en vertical y ordenados, y a la derecha las hojas de los datos que les corresponden. Es un histograma que conserva los datos, pero solo entra con pocos datos.</p>
+<h2 id="6.-Tallo-y-hoja-(en-desuso)">6. Tallo y hoja (en desuso)<a class="anchor-link" href="#6.-Tallo-y-hoja-(en-desuso)">¶</a></h2><p>Cada número se separa en <strong>tallo</strong> (la parte entera o sus primeras cifras) y <strong>hoja</strong> (la cifra siguiente). Los tallos van en vertical y ordenados, y a la derecha las hojas de los datos que les corresponden. Es un histograma que muestra la forma y la posición de cada dato (con la hoja truncada), pero solo entra con pocos datos.</p>
 <p>Acá la hoja es la cifra de las unidades (se descarta el decimal), el tallo son las decenas y cada decena se parte en dos filas de 5 L.</p>
 <p><strong>Paso 8.</strong> Armá el tallo y hoja de los 20 valores de <code>litros_dia</code> de V001 a V020 (2022-07-10).</p>
 </div>

@@ -81,7 +81,7 @@
     <div class="teoria">
       <p>Las variables se clasifican, primero, según lo que representan:</p>
       <div class="definicion"><span class="termino">Cualitativas (categóricas)</span><p>Expresan una cualidad o categoría. Pueden ser <b>nominales</b> (las categorías no tienen orden: la raza, el identificador de la vaca) u <b>ordinales</b> (las categorías tienen un orden natural, pero la distancia entre ellas no es medible: «baja», «media», «alta»).</p></div>
-      <div class="definicion"><span class="termino">Cuantitativas (numéricas)</span><p>Expresan una cantidad. Son <b>discretas</b> si se cuentan y toman valores separados (número de partos, vacas en un corral) o <b>continuas</b> si se miden y pueden tomar cualquier valor de un intervalo (litros, porcentaje de grasa, días con decimales).</p></div>
+      <div class="definicion"><span class="termino">Cuantitativas (numéricas)</span><p>Expresan una cantidad. Son <b>discretas</b> si se cuentan y toman valores separados (terneros nacidos en un mes, vacas en un corral) o <b>continuas</b> si se miden y pueden tomar cualquier valor de un intervalo (litros, porcentaje de grasa, días con decimales).</p></div>
 
       <p>Una clasificación complementaria son las <b>escalas de medición</b>, de menos a más información:</p>
       <ul>
@@ -115,7 +115,7 @@
           <tr><td>control_lechero.csv</td><td>litros_dia</td><td>leche del día, en litros</td><td>cuantitativa continua</td></tr>
           <tr><td>control_lechero.csv</td><td>grasa_pct</td><td>porcentaje de grasa</td><td>cuantitativa continua</td></tr>
           <tr><td>control_lechero.csv</td><td>proteina_pct</td><td>porcentaje de proteína</td><td>cuantitativa continua</td></tr>
-          <tr><td>control_lechero.csv</td><td>rcs_miles_ml</td><td>recuento de células somáticas, en miles por mL</td><td>cuantitativa continua</td></tr>
+          <tr><td>control_lechero.csv</td><td>rcs_miles_ml</td><td>recuento de células somáticas, en miles por mL (es un conteo, pero por su escala, miles, se trata como continua)</td><td>cuantitativa continua</td></tr>
         </tbody>
       </table>
     </div>
@@ -262,7 +262,7 @@
 
     <div class="teoria">
       <p><b>Cualitativas: barras y sectores.</b> El gráfico de barras dibuja una barra por categoría, con altura proporcional a la frecuencia; las barras están separadas porque las categorías son distintas entre sí. El de sectores (torta) reparte un círculo en porciones. Las barras se leen mejor: comparar longitudes alineadas es más fácil que comparar ángulos o áreas, y con muchas categorías la torta se vuelve ilegible.</p>
-      <p><b>Cuantitativas: histograma.</b> Es el gráfico de los datos agrupados de la sección anterior: una barra por intervalo, y las barras <b>se tocan</b> porque el eje es continuo. Lo que representa la frecuencia es el <b>área</b> de la barra; si todos los intervalos tienen el mismo ancho, alcanza con mirar la altura. Muestra la forma: si es simétrica o asimétrica, dónde se concentra, si tiene una o varias jorobas.</p>
+      <p><b>Cuantitativas: histograma.</b> Es el gráfico de los datos agrupados de la sección anterior: una barra por intervalo, y las barras <b>se tocan</b> porque el eje es continuo. Lo que representa la frecuencia es el <b>área</b> de la barra; si todos los intervalos tienen el mismo ancho, alcanza con mirar la altura. Muestra la forma: si es simétrica o asimétrica, dónde se concentra, si tiene una o varias jorobas. Una variable discreta con pocos valores (por ejemplo, la lactancia) no se dibuja con histograma sino con barras, una por valor.</p>
       <p><b>Boxplot (diagrama de caja).</b> Resume una variable cuantitativa en una caja y unas líneas, y sirve para comparar grupos. La línea dentro de la caja es la <b>mediana</b> (el valor del medio). La caja contiene el 50 % central de los datos. Los <b>bigotes</b> se extienden hasta los valores más alejados que todavía se consideran normales, y los <b>puntos aislados</b> son valores muy lejos del resto. La construcción exacta se formaliza en la Unidad 2.</p>
 
       <div class="ejemplo"><span class="ejemplo-tit">Gráficos engañosos</span>
@@ -292,7 +292,7 @@
     <div class="resumen">
       <span class="resumen-tit">Para retener</span>
       <ul>
-        <li>Cualitativas: barras (mejor que sectores). Cuantitativas: histograma, con barras que se tocan, y boxplot para comparar grupos.</li>
+        <li>Cualitativas: barras (mejor que sectores). Cuantitativas: histograma, con barras que se tocan, y boxplot para comparar grupos. Una discreta con pocos valores (como la lactancia) va en barras, no en histograma.</li>
         <li>El boxplot muestra mediana, el 50 % central (caja), bigotes y puntos aislados.</li>
         <li>Desconfiá de ejes que no empiezan en cero, áreas que exageran e intervalos de ancho desigual.</li>
       </ul>
@@ -303,7 +303,7 @@
   <section class="tema" id="s6">
     <p class="kicker">En desuso</p>
     <h2>Tallo y hoja, a mano</h2>
-    <p class="section-lede">Un histograma que conserva los datos: sirve para entender qué hace un gráfico, aunque hoy casi no se use.</p>
+    <p class="section-lede">Un histograma que muestra la forma y la posición de cada dato (con la hoja truncada): sirve para entender qué hace un gráfico, aunque hoy casi no se use.</p>
 
     <div class="teoria">
       <p>El <b>diagrama de tallo y hoja</b> se arma separando cada número en dos partes: el <b>tallo</b> es la parte entera (o sus primeras cifras) y la <b>hoja</b> es la cifra siguiente. Se escriben los tallos en vertical, ordenados, y a la derecha de cada uno las hojas de los datos que le corresponden. Girado de costado, dibuja un histograma, pero además <b>muestra la forma y los datos a la vez</b>: cada dato sigue ahí, con su posición, aunque según cómo elijas la hoja pierda parte de su valor exacto.</p>
@@ -331,7 +331,7 @@
       <span class="resumen-tit">Para retener</span>
       <ul>
         <li>Tallo = parte entera (o primeras cifras), hoja = cifra siguiente; los tallos van ordenados.</li>
-        <li>Muestra la forma y los valores a la vez, pero solo funciona con pocos datos.</li>
+        <li>Muestra la forma y la posición de cada dato (con la hoja truncada), pero solo funciona con pocos datos.</li>
         <li>Elegí el largo del tallo según cuál deje ver mejor la forma.</li>
       </ul>
     </div>
