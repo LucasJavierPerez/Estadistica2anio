@@ -13,6 +13,7 @@
 <!--
   Plantilla de unidad. Copiala a unidades/uN.html y reemplazá lo que está entre corchetes.
   Las rutas con ../ funcionan igual desde plantilla/ y desde unidades/.
+  Orden de cada sección: teoría → paso → pregunta → resumen.
   Preguntas de reflexión: seguir planificacion/preguntas-reflexion.md (una por paso,
   "por qué" o "qué pasaría si", ancladas en los datos). Las respuestas van a guiaDocente, nunca acá.
 -->
@@ -37,6 +38,12 @@
     <p class="kicker">[Tema]</p>
     <h2>[Título de la sección]</h2>
     <p class="section-lede">[Bajada: la idea de la sección en una o dos oraciones.]</p>
+    <div class="teoria">
+      <p>[Teoría: explicación del concepto antes de tocar los datos.]</p>
+      <div class="definicion"><span class="termino">[Término]</span><p>[Definición precisa.]</p></div>
+      <div class="formula">[f<sub>i</sub> = n<sub>i</sub> / n]</div>
+      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo</span><p>[Ejemplo resuelto.]</p></div>
+    </div>
 
     <p class="paso"><span class="paso-num">Paso 1</span>[Consigna concreta, anclada en los datos de CuencaDatos.]</p>
     <aside class="pregunta prediccion">
@@ -49,6 +56,11 @@
       <span class="etiqueta">Pensalo</span>
       <p>[Pregunta de por qué o qué pasaría si, con una consecuencia que se pueda verificar.]</p>
     </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul><li>[Idea clave.]</li><li>[Otra idea clave.]</li></ul>
+    </div>
   </section>
 
   <section class="tema">
