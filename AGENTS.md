@@ -21,3 +21,6 @@ Leer en `planificacion/`:
   si se cambian acá, copiar el cambio allá.
 - El repo es **público**. Respuestas esperadas, vueltas de tuerca y todo lo que los alumnos no deban
   ver va al repo privado `guiaDocente`, en la carpeta de la materia.
+- Sitio: HTML estático (GitHub Pages). `assets/estilo.css` es compartido con `CsDeDatos2anio`:
+  copiar cada cambio allá. Las unidades nuevas salen de `plantilla/unidad.html`.
+  Antes de cada push, correr `python3 scripts/check_links.py`.
