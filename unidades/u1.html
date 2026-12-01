@@ -36,18 +36,155 @@
     <div class="teoria">
       <p>La <b>estadística descriptiva</b> resume lo que se observó: tablas, gráficos y números como el promedio o el desvío. La <b>estadística inferencial</b> da un paso más: usa lo observado en una parte para generalizar al todo, y lo hace reconociendo que hay incertidumbre. Describir es decir qué pasó en estos datos; inferir es decir qué probablemente pasa más allá de ellos.</p>
 
-      <div class="definicion"><span class="termino">Unidad de análisis</span><p>El objeto o individuo del que se registra información: una vaca, un control lechero de una vaca en una fecha, una entrega a la planta. Cada fila de una tabla es una unidad.</p></div>
-      <div class="definicion"><span class="termino">Población (N) y muestra (n)</span><p>La población es el conjunto completo de unidades sobre el que queremos concluir; su tamaño se escribe N. La muestra es el subconjunto que efectivamente observamos; su tamaño se escribe n. Siempre n ≤ N.</p></div>
-      <div class="definicion"><span class="termino">Variable y dato</span><p>Una variable es una característica que se mide o registra en cada unidad y que puede cambiar de una a otra (la raza, los litros por día). Un dato es el valor concreto que toma esa variable en una unidad (19,8 L).</p></div>
-      <div class="definicion"><span class="termino">Parámetro y estadístico</span><p>Un parámetro es un número que describe a la <i>población</i> (la media μ, el desvío σ, la proporción p). En general es desconocido. Un estadístico es un número calculado en la <i>muestra</i> (la media x̄, el desvío s, la proporción p̂) y se usa para estimar el parámetro correspondiente.</p></div>
+      <figure class="figura">
+        <span class="figura-tit">Del todo a la parte, y de vuelta</span>
+        <svg viewBox="0 0 760 220" role="img" aria-label="Diagrama de población N con parámetro mu, muestreo hacia muestra n con estadístico x barra, e inferencia de vuelta con incertidumbre">
+          <defs>
+            <marker id="arr-est" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F6B47"/>
+            </marker>
+            <marker id="arr-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1,2 L8,5 L1,8 z" fill="#B57414"/>
+            </marker>
+          </defs>
+
+          <!-- Población -->
+          <rect x="16" y="20" width="252" height="176" rx="14" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="34" y="45" font-family="Fraunces,Georgia,serif" font-size="17" font-weight="600" fill="#161A22">Población</text>
+          <text x="250" y="44" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#2F6B47">tamaño N</text>
+
+          <!-- Nube de unidades -->
+          <g fill="#3E8E5F" opacity="0.45">
+            <circle cx="52" cy="76" r="5"/><circle cx="76" cy="70" r="5"/><circle cx="102" cy="82" r="5"/><circle cx="128" cy="72" r="5"/><circle cx="154" cy="80" r="5"/><circle cx="182" cy="71" r="5"/><circle cx="208" cy="82" r="5"/><circle cx="234" cy="74" r="5"/>
+            <circle cx="46" cy="104" r="5"/><circle cx="96" cy="108" r="5"/><circle cx="122" cy="99" r="5"/><circle cx="174" cy="106" r="5"/><circle cx="200" cy="100" r="5"/><circle cx="228" cy="108" r="5"/>
+            <circle cx="62" cy="130" r="5"/><circle cx="88" cy="126" r="5"/><circle cx="144" cy="130" r="5"/><circle cx="168" cy="126" r="5"/><circle cx="218" cy="128" r="5"/><circle cx="242" cy="124" r="5"/>
+          </g>
+          <!-- Unidades elegidas resaltadas -->
+          <g fill="#E0972E" stroke="#161A22" stroke-width="1.2">
+            <circle cx="72" cy="102" r="6"/><circle cx="150" cy="102" r="6"/><circle cx="114" cy="128" r="6"/><circle cx="194" cy="126" r="6"/>
+          </g>
+
+          <rect x="24" y="150" width="236" height="34" rx="8" fill="#ffffff" stroke="rgba(22,26,34,0.16)"/>
+          <text x="142" y="171" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#161A22">Parámetros: <tspan font-weight="700" fill="#2F6B47">μ · σ · p</tspan> (fijos)</text>
+
+          <!-- Flecha superior: muestreo -->
+          <path d="M 278 74 C 334 52, 426 52, 482 74" fill="none" stroke="#2F6B47" stroke-width="2" marker-end="url(#arr-est)"/>
+          <rect x="318" y="34" width="124" height="24" rx="12" fill="#E1F0E5"/>
+          <text x="380" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#2F6B47">1. Muestreo</text>
+          <text x="380" y="75" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">selección (n ≤ N)</text>
+
+          <!-- Flecha inferior: inferencia -->
+          <path d="M 482 152 C 426 174, 334 174, 278 152" fill="none" stroke="#B57414" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-amb)"/>
+          <rect x="306" y="168" width="148" height="24" rx="12" fill="#FBEFD9"/>
+          <text x="380" y="184" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#8A5A12">2. Inferencia</text>
+          <text x="380" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">estima con incertidumbre</text>
+
+          <!-- Muestra -->
+          <rect x="492" y="32" width="252" height="152" rx="14" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="510" y="57" font-family="Fraunces,Georgia,serif" font-size="17" font-weight="600" fill="#161A22">Muestra</text>
+          <text x="726" y="56" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#8A5A12">tamaño n</text>
+
+          <!-- Puntos muestreados -->
+          <g fill="#E0972E" stroke="#161A22" stroke-width="1.2">
+            <circle cx="566" cy="96" r="7"/><circle cx="602" cy="96" r="7"/><circle cx="638" cy="96" r="7"/><circle cx="674" cy="96" r="7"/>
+          </g>
+          <text x="620" y="123" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Descriptiva: tablas, gráficos, resúmenes</text>
+
+          <rect x="500" y="138" width="236" height="34" rx="8" fill="#ffffff" stroke="rgba(22,26,34,0.16)"/>
+          <text x="618" y="159" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.2" fill="#161A22">Estadísticos: <tspan font-weight="700" fill="#8A5A12">x̄ · s · p̂</tspan> (varían)</text>
+        </svg>
+        <figcaption class="figura-pie">La <b>descriptiva</b> trabaja dentro de la caja derecha (lo observado). La <b>inferencial</b> cruza la flecha punteada para concluir sobre la caja izquierda.</figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Unidad de análisis</h3><span class="pill">cada fila</span></div>
+          <p>El objeto o individuo del que se registra información: una vaca, un control lechero de una vaca en una fecha, una entrega a la planta. Cada fila de una tabla es una unidad.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Población y muestra</h3><span class="pill">n ≤ N</span></div>
+          <p>La <b>población</b> (tamaño <code>N</code>) es el conjunto completo sobre el que queremos concluir. La <b>muestra</b> (tamaño <code>n</code>) es el subconjunto que efectivamente observamos.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Variable y dato</h3><span class="pill">columna → valor</span></div>
+          <p>Una <b>variable</b> es una característica que se mide en cada unidad y cambia de una a otra (raza, litros por día). Un <b>dato</b> es el valor concreto en una unidad (<code>19,8 L</code>).</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Parámetro y estadístico</h3><span class="pill amber">μ vs x̄</span></div>
+          <p>Un <b>parámetro</b> describe a la población (<code>μ</code>, <code>σ</code>, <code>p</code>) y suele ser desconocido. Un <b>estadístico</b> se calcula en la muestra (<code>x̄</code>, <code>s</code>, <code>p̂</code>) para estimarlo.</p>
+        </div>
+      </div>
 
       <p>La calidad de la inferencia depende de cómo se eligió la muestra. Las formas más comunes de muestreo son:</p>
-      <ul>
-        <li><b>Aleatorio simple:</b> cada unidad tiene la misma probabilidad de entrar, por sorteo.</li>
-        <li><b>Sistemático:</b> se elige 1 de cada k unidades de una lista ordenada, partiendo de un punto al azar.</li>
-        <li><b>Estratificado:</b> se divide la población en grupos (estratos), por ejemplo por raza, y se sortea dentro de cada grupo.</li>
-        <li><b>Por conveniencia:</b> se toman las unidades más fáciles de conseguir. Es rápido, pero no permite generalizar con confianza.</li>
-      </ul>
+
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Aleatorio simple</h3><span class="pill">sorteo puro</span></div>
+          <svg viewBox="0 0 240 52" role="img" aria-label="Puntos elegidos al azar en toda la población" style="margin:6px 0 8px;">
+            <g fill="#D7D2C8">
+              <circle cx="16" cy="14" r="5"/><circle cx="40" cy="14" r="5"/><circle cx="64" cy="14" r="5"/><circle cx="88" cy="14" r="5"/><circle cx="112" cy="14" r="5"/><circle cx="136" cy="14" r="5"/><circle cx="160" cy="14" r="5"/><circle cx="184" cy="14" r="5"/><circle cx="208" cy="14" r="5"/>
+              <circle cx="16" cy="36" r="5"/><circle cx="40" cy="36" r="5"/><circle cx="64" cy="36" r="5"/><circle cx="88" cy="36" r="5"/><circle cx="112" cy="36" r="5"/><circle cx="136" cy="36" r="5"/><circle cx="160" cy="36" r="5"/><circle cx="184" cy="36" r="5"/><circle cx="208" cy="36" r="5"/>
+            </g>
+            <g fill="#3E8E5F" stroke="#161A22" stroke-width="1.2">
+              <circle cx="40" cy="14" r="6"/><circle cx="136" cy="14" r="6"/><circle cx="208" cy="14" r="6"/><circle cx="16" cy="36" r="6"/><circle cx="88" cy="36" r="6"/><circle cx="184" cy="36" r="6"/>
+            </g>
+          </svg>
+          <p>Cada unidad tiene la misma probabilidad de entrar, por sorteo.</p>
+        </div>
+
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Sistemático</h3><span class="pill">1 de cada k</span></div>
+          <svg viewBox="0 0 240 52" role="img" aria-label="Un punto elegido cada k posiciones ordenadas" style="margin:6px 0 8px;">
+            <line x1="16" y1="26" x2="220" y2="26" stroke="#D7D2C8" stroke-width="2"/>
+            <g fill="#D7D2C8">
+              <circle cx="16" cy="26" r="5"/><circle cx="38" cy="26" r="5"/><circle cx="60" cy="26" r="5"/><circle cx="82" cy="26" r="5"/><circle cx="104" cy="26" r="5"/><circle cx="126" cy="26" r="5"/><circle cx="148" cy="26" r="5"/><circle cx="170" cy="26" r="5"/><circle cx="192" cy="26" r="5"/><circle cx="214" cy="26" r="5"/>
+            </g>
+            <g fill="#3E8E5F" stroke="#161A22" stroke-width="1.2">
+              <circle cx="38" cy="26" r="6"/><circle cx="104" cy="26" r="6"/><circle cx="170" cy="26" r="6"/>
+            </g>
+            <text x="71" y="13" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2F6B47">+k</text>
+            <text x="137" y="13" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#2F6B47">+k</text>
+          </svg>
+          <p>Se elige 1 de cada <code>k</code> unidades de una lista ordenada, partiendo de un punto al azar.</p>
+        </div>
+
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Estratificado</h3><span class="pill">por grupos</span></div>
+          <svg viewBox="0 0 240 52" role="img" aria-label="Población dividida en tres grupos con sorteo dentro de cada uno" style="margin:6px 0 8px;">
+            <rect x="6" y="6" width="68" height="40" rx="8" fill="#E1F0E5" stroke="#3E8E5F" stroke-dasharray="3 2"/>
+            <rect x="84" y="6" width="68" height="40" rx="8" fill="#FBEFD9" stroke="#E0972E" stroke-dasharray="3 2"/>
+            <rect x="162" y="6" width="68" height="40" rx="8" fill="#E3EDF8" stroke="#4A82C6" stroke-dasharray="3 2"/>
+            <g fill="#9AA0AC">
+              <circle cx="22" cy="20" r="4.5"/><circle cx="40" cy="34" r="4.5"/><circle cx="58" cy="20" r="4.5"/>
+              <circle cx="100" cy="34" r="4.5"/><circle cx="118" cy="20" r="4.5"/><circle cx="136" cy="34" r="4.5"/>
+              <circle cx="178" cy="20" r="4.5"/><circle cx="196" cy="34" r="4.5"/><circle cx="214" cy="20" r="4.5"/>
+            </g>
+            <g fill="#3E8E5F" stroke="#161A22" stroke-width="1.2">
+              <circle cx="22" cy="34" r="5.5"/><circle cx="58" cy="34" r="5.5"/>
+              <circle cx="100" cy="20" r="5.5"/><circle cx="136" cy="20" r="5.5"/>
+              <circle cx="196" cy="20" r="5.5"/>
+            </g>
+          </svg>
+          <p>Se divide la población en grupos (estratos), por ejemplo por raza, y se sortea dentro de cada grupo.</p>
+        </div>
+
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Por conveniencia</h3><span class="pill rojo">riesgo de sesgo</span></div>
+          <svg viewBox="0 0 240 52" role="img" aria-label="Solo se toman los puntos más cercanos dejando afuera al resto" style="margin:6px 0 8px;">
+            <rect x="6" y="4" width="76" height="44" rx="8" fill="#FBECE8" stroke="#C2412D" stroke-width="1.4"/>
+            <g fill="#C2412D" stroke="#161A22" stroke-width="1.2">
+              <circle cx="20" cy="17" r="5.5"/><circle cx="44" cy="17" r="5.5"/><circle cx="68" cy="17" r="5.5"/>
+              <circle cx="20" cy="36" r="5.5"/><circle cx="44" cy="36" r="5.5"/><circle cx="68" cy="36" r="5.5"/>
+            </g>
+            <g fill="#C9C4BA">
+              <circle cx="104" cy="17" r="5"/><circle cx="128" cy="17" r="5"/><circle cx="152" cy="17" r="5"/><circle cx="176" cy="17" r="5"/><circle cx="200" cy="17" r="5"/>
+              <circle cx="104" cy="36" r="5"/><circle cx="128" cy="36" r="5"/><circle cx="152" cy="36" r="5"/><circle cx="176" cy="36" r="5"/><circle cx="200" cy="36" r="5"/>
+            </g>
+          </svg>
+          <p>Se toman las unidades más fáciles de conseguir. Es rápido, pero no permite generalizar con confianza.</p>
+        </div>
+      </div>
+
       <p>Cuando el procedimiento deja afuera de forma sistemática a ciertas unidades hay <b>sesgo de selección</b>. Por ejemplo, si para estimar cuánto rinde el rodeo medís solo las vacas que están más cerca de la sala de ordeñe, probablemente midas a las más mansas o a las que ya están en producción, y el resultado no representa a todas.</p>
 
       <div class="ejemplo"><span class="ejemplo-tit">Ejemplo resuelto</span>
@@ -80,22 +217,97 @@
 
     <div class="teoria">
       <p>Las variables se clasifican, primero, según lo que representan:</p>
-      <div class="definicion"><span class="termino">Cualitativas (categóricas)</span><p>Expresan una cualidad o categoría. Pueden ser <b>nominales</b> (las categorías no tienen orden: la raza, el identificador de la vaca) u <b>ordinales</b> (las categorías tienen un orden natural, pero la distancia entre ellas no es medible: «baja», «media», «alta»).</p></div>
-      <div class="definicion"><span class="termino">Cuantitativas (numéricas)</span><p>Expresan una cantidad. Son <b>discretas</b> si se cuentan y toman valores separados (terneros nacidos en un mes, vacas en un corral) o <b>continuas</b> si se miden y pueden tomar cualquier valor de un intervalo (litros, porcentaje de grasa, días con decimales).</p></div>
 
-      <p>Una clasificación complementaria son las <b>escalas de medición</b>, de menos a más información:</p>
-      <ul>
-        <li><b>Nominal:</b> solo distingue categorías (Holando ≠ Jersey).</li>
-        <li><b>Ordinal:</b> distingue y ordena, pero no mide distancias.</li>
-        <li><b>De intervalo:</b> distancias con sentido, pero el cero es arbitrario. La temperatura en °C: de 10 a 20 °C hay la misma diferencia que de 20 a 30, pero 20 °C no es «el doble de caliente» que 10 °C.</li>
-        <li><b>De razón:</b> distancias con sentido y cero absoluto. Los litros: 0 L significa nada de leche y 30 L es el doble de 15 L.</li>
-      </ul>
+      <figure class="figura">
+        <span class="figura-tit">Mapa de tipos de variables</span>
+        <svg viewBox="0 0 760 245" role="img" aria-label="Árbol de clasificación: Variable se divide en Cualitativas (Nominal y Ordinal) y Cuantitativas (Discreta y Continua)">
+          <!-- Raíz -->
+          <rect x="305" y="10" width="150" height="36" rx="18" fill="#161A22"/>
+          <text x="380" y="33" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#EDEAE4">Variable</text>
+
+          <!-- Ramas nivel 1 -->
+          <path d="M 380 46 L 380 68 M 192 68 L 568 68 M 192 68 L 192 86 M 568 68 L 568 86" fill="none" stroke="#4A4F5C" stroke-width="1.6"/>
+
+          <!-- Cualitativas -->
+          <rect x="76" y="86" width="232" height="44" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="192" y="106" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Cualitativas</text>
+          <text x="192" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#8A5A12">expresan una cualidad o categoría</text>
+
+          <!-- Cuantitativas -->
+          <rect x="452" y="86" width="232" height="44" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="568" y="106" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Cuantitativas</text>
+          <text x="568" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#2F6B47">expresan una cantidad numérica</text>
+
+          <!-- Ramas nivel 2 -->
+          <path d="M 192 130 L 192 148 M 96 148 L 288 148 M 96 148 L 96 164 M 288 148 L 288 164" fill="none" stroke="#E0972E" stroke-width="1.5"/>
+          <path d="M 568 130 L 568 148 M 472 148 L 664 148 M 472 148 L 472 164 M 664 148 L 664 164" fill="none" stroke="#3E8E5F" stroke-width="1.5"/>
+
+          <!-- 4 hojas -->
+          <rect x="12" y="164" width="168" height="72" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.24)"/>
+          <text x="26" y="185" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Nominal</text>
+          <text x="26" y="203" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Sin orden natural</text>
+          <text x="26" y="223" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#8A5A12">raza · vaca_id</text>
+
+          <rect x="204" y="164" width="168" height="72" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.24)"/>
+          <text x="218" y="185" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Ordinal</text>
+          <text x="218" y="203" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Con orden, sin distancia</text>
+          <text x="218" y="223" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#8A5A12">baja &lt; media &lt; alta</text>
+
+          <rect x="388" y="164" width="168" height="72" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.24)"/>
+          <text x="402" y="185" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Discreta</text>
+          <text x="402" y="203" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Se cuenta (valores sueltos)</text>
+          <text x="402" y="223" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2F6B47">terneros/mes · vacas</text>
+
+          <rect x="580" y="164" width="168" height="72" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.24)"/>
+          <text x="594" y="185" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="600" fill="#161A22">Continua</text>
+          <text x="594" y="203" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Se mide (cualquier valor)</text>
+          <text x="594" y="223" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#2F6B47">litros · grasa %</text>
+        </svg>
+      </figure>
+
+      <p>Una clasificación complementaria son las <b>escalas de medición</b>, de menos a más información acumulada:</p>
+
+      <div class="escala-grid">
+        <div class="escala-paso">
+          <span class="e-num">01 · MENOS INFO</span>
+          <h4>Nominal</h4>
+          <div class="e-caps"><span class="e-cap">distingue = ≠</span></div>
+          <p>Solo separa categorías: Holando ≠ Jersey.</p>
+        </div>
+        <div class="escala-paso">
+          <span class="e-num">02</span>
+          <h4>Ordinal</h4>
+          <div class="e-caps"><span class="e-cap">= ≠</span><span class="e-cap">ordena &lt; &gt;</span></div>
+          <p>Distingue y ordena, pero no mide distancias entre niveles.</p>
+        </div>
+        <div class="escala-paso">
+          <span class="e-num">03</span>
+          <h4>De intervalo</h4>
+          <div class="e-caps"><span class="e-cap">= ≠</span><span class="e-cap">&lt; &gt;</span><span class="e-cap">distancias + −</span></div>
+          <p>Cero arbitrario: de 10 a 20 °C hay 10 °C, pero 20 °C no es «el doble de caliente».</p>
+        </div>
+        <div class="escala-paso" style="border-color:var(--acento);background:linear-gradient(180deg,var(--acento-soft) 0%,#fff 54px);">
+          <span class="e-num">04 · MÁS INFO</span>
+          <h4>De razón</h4>
+          <div class="e-caps"><span class="e-cap">= ≠</span><span class="e-cap">&lt; &gt;</span><span class="e-cap">+ −</span><span class="e-cap">cero real × ÷</span></div>
+          <p>0 L es nada de leche y 30 L es el doble de 15 L.</p>
+        </div>
+      </div>
 
       <p>El tipo define qué se puede hacer. Promediar una raza no tiene sentido; promediar litros sí. Para una nominal corresponde contar y mirar proporciones; para una cuantitativa, además, sumar, promediar y medir dispersión. Dos trampas frecuentes:</p>
-      <ul>
-        <li>Un <b>código escrito con números no es cuantitativo</b>: un número de documento o un código postal se parece a un número, pero sumarlo no significa nada.</li>
-        <li>Una <b>fecha</b> es otra cosa: representa tiempo. Se puede ordenar y restar (días entre dos fechas), pero se trata con herramientas propias.</li>
-      </ul>
+
+      <div class="grid-2">
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Código con dígitos ≠ número</h3><span class="pill rojo">trampa</span></div>
+          <p>Un número de documento o un código postal se parece a un número, pero sumarlo o promediarlo no significa nada: es cualitativo nominal.</p>
+          <div class="mini-muestra">CP 2300 + CP 3000 <span class="err">→ sin sentido</span></div>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Fecha = tiempo</h3><span class="pill amber">caso aparte</span></div>
+          <p>Una fecha representa tiempo. Se puede ordenar y restar (días entre dos fechas), pero se trata con herramientas propias.</p>
+          <div class="mini-muestra">2022-07-10 − 2021-11-10 <span class="ok">→ 242 días</span></div>
+        </div>
+      </div>
     </div>
 
     <p class="paso"><span class="paso-num">Paso 2</span>Clasificá cada columna de <code>vacas.csv</code> y <code>control_lechero.csv</code>.</p>
@@ -142,31 +354,99 @@
     <p class="section-lede">La tabla de frecuencias es la forma más simple de resumir una variable: contar cuántas veces aparece cada valor.</p>
 
     <div class="teoria">
-      <p>Sea una variable con valores (o categorías) distintos numerados i = 1, 2, …, y sea n el total de observaciones.</p>
-      <div class="definicion"><span class="termino">Frecuencia absoluta (n<sub>i</sub>)</span><p>Cuántas observaciones tienen el valor i.</p></div>
-      <div class="definicion"><span class="termino">Frecuencia relativa (f<sub>i</sub>) y porcentual</span><p>La fracción del total que representa el valor i. La porcentual es la relativa multiplicada por 100.</p></div>
-      <div class="formula">f<sub>i</sub> = n<sub>i</sub> / n &nbsp;&nbsp;&nbsp; porcentaje = 100 · f<sub>i</sub></div>
-      <div class="definicion"><span class="termino">Frecuencias acumuladas (N<sub>i</sub>, F<sub>i</sub>)</span><p>Cuántas observaciones hay hasta el valor i inclusive (absoluta) y qué fracción del total son (relativa).</p></div>
-      <div class="formula">N<sub>i</sub> = n<sub>1</sub> + n<sub>2</sub> + … + n<sub>i</sub> &nbsp;&nbsp;&nbsp; F<sub>i</sub> = N<sub>i</sub> / n</div>
-      <p>Dos propiedades sirven para controlar la tabla: las absolutas suman el total y las relativas suman 1 (con redondeo puede dar 0,999 o 1,001).</p>
-      <div class="formula">Σ n<sub>i</sub> = n &nbsp;&nbsp;&nbsp; Σ f<sub>i</sub> = 1</div>
+      <p>Sea una variable con valores (o categorías) distintos numerados <code>i = 1, 2, …</code>, y sea <code>n</code> el total de observaciones:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Absoluta</span>
+          <div class="f-eq">n<sub>i</sub></div>
+          <p>Cuántas observaciones tienen el valor <code>i</code>.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Relativa y %</span>
+          <div class="f-eq">f<sub>i</sub> = n<sub>i</sub> / n</div>
+          <p>Fracción del total. Porcentaje = <code>100 · f<sub>i</sub></code>.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Acumuladas</span>
+          <div class="f-eq">N<sub>i</sub> = Σ n<sub>j</sub> · F<sub>i</sub> = N<sub>i</sub> / n</div>
+          <p>Cuántas (y qué fracción) hay hasta el valor <code>i</code> inclusive.</p>
+        </div>
+      </div>
+
+      <div class="formula">Control de errores: &nbsp; Σ n<sub>i</sub> = n &nbsp;&nbsp;·&nbsp;&nbsp; Σ f<sub>i</sub> = 1 <span style="font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink-soft);display:block;margin-top:4px;">(con redondeo, Σ f<sub>i</sub> puede dar 0,999 o 1,001)</span></div>
+
       <p>Acumular solo tiene sentido cuando los valores tienen un <b>orden</b>: «hasta la tercera lactancia» significa algo, porque las lactancias tienen un orden natural.</p>
 
-      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo resuelto: lactancia al inicio (n = 260)</span>
-        <div class="tabla">
-          <table class="dataset">
-            <thead><tr><th>Lactancia</th><th>n<sub>i</sub></th><th>f<sub>i</sub></th><th>N<sub>i</sub></th><th>F<sub>i</sub></th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>74</td><td>0,285</td><td>74</td><td>0,285</td></tr>
-              <tr><td>2</td><td>63</td><td>0,242</td><td>137</td><td>0,527</td></tr>
-              <tr><td>3</td><td>54</td><td>0,208</td><td>191</td><td>0,735</td></tr>
-              <tr><td>4</td><td>47</td><td>0,181</td><td>238</td><td>0,915</td></tr>
-              <tr><td>5</td><td>22</td><td>0,085</td><td>260</td><td>1,000</td></tr>
-            </tbody>
-          </table>
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo resuelto: lactancia al inicio (n = 260)</span>
+        <div class="two-col" style="gap:24px;align-items:center;">
+          <div class="tabla">
+            <table class="dataset">
+              <thead><tr><th>Lact.</th><th>n<sub>i</sub></th><th>f<sub>i</sub></th><th>N<sub>i</sub></th><th>F<sub>i</sub></th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>74</td><td>0,285</td><td>74</td><td>0,285</td></tr>
+                <tr><td>2</td><td>63</td><td>0,242</td><td>137</td><td>0,527</td></tr>
+                <tr><td>3</td><td>54</td><td>0,208</td><td>191</td><td>0,735</td></tr>
+                <tr><td>4</td><td>47</td><td>0,181</td><td>238</td><td>0,915</td></tr>
+                <tr><td>5</td><td>22</td><td>0,085</td><td>260</td><td>1,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <svg viewBox="0 0 360 225" role="img" aria-label="Gráfico de frecuencias absolutas n_i y curva acumulada F_i para lactancia 1 a 5">
+              <!-- Eje y grid -->
+              <line x1="38" y1="24" x2="318" y2="24" stroke="rgba(22,26,34,0.08)"/>
+              <line x1="38" y1="64" x2="318" y2="64" stroke="rgba(22,26,34,0.08)"/>
+              <line x1="38" y1="104" x2="318" y2="104" stroke="rgba(22,26,34,0.08)"/>
+              <line x1="38" y1="144" x2="318" y2="144" stroke="rgba(22,26,34,0.08)"/>
+              <line x1="38" y1="184" x2="318" y2="184" stroke="#161A22" stroke-width="1.2"/>
+
+              <!-- Barras n_i (escala: 80 -> 160px, 2px por vaca) -->
+              <rect x="52" y="36" width="34" height="148" rx="4" fill="#3E8E5F" opacity="0.85"/>
+              <rect x="108" y="58" width="34" height="126" rx="4" fill="#3E8E5F" opacity="0.85"/>
+              <rect x="164" y="76" width="34" height="108" rx="4" fill="#3E8E5F" opacity="0.85"/>
+              <rect x="220" y="90" width="34" height="94" rx="4" fill="#3E8E5F" opacity="0.85"/>
+              <rect x="276" y="140" width="34" height="44" rx="4" fill="#3E8E5F" opacity="0.85"/>
+
+              <!-- Etiquetas de barras -->
+              <g font-family="JetBrains Mono,monospace" font-size="11" fill="#2F6B47" text-anchor="middle" font-weight="600">
+                <text x="69" y="31">74</text>
+                <text x="125" y="53">63</text>
+                <text x="181" y="71">54</text>
+                <text x="237" y="85">47</text>
+                <text x="293" y="135">22</text>
+              </g>
+
+              <!-- Curva acumulada F_i (0% en y=184, 100% en y=24 -> y = 184 - 160*F) -->
+              <polyline points="69,138.4 125,99.7 181,66.4 237,37.6 293,24" fill="none" stroke="#E0972E" stroke-width="2.6"/>
+              <g fill="#E0972E" stroke="#ffffff" stroke-width="1.8">
+                <circle cx="69" cy="138.4" r="4.5"/>
+                <circle cx="125" cy="99.7" r="4.5"/>
+                <circle cx="181" cy="66.4" r="4.5"/>
+                <circle cx="237" cy="37.6" r="4.5"/>
+                <circle cx="293" cy="24" r="4.5"/>
+              </g>
+
+              <!-- Etiquetas F_i -->
+              <g font-family="JetBrains Mono,monospace" font-size="10" fill="#8A5A12" font-weight="700">
+                <text x="76" y="152">28,5%</text>
+                <text x="131" y="112">52,7%</text>
+                <text x="187" y="61">73,5%</text>
+                <text x="235" y="29" text-anchor="end">91,5%</text>
+                <text x="300" y="18" text-anchor="end">100%</text>
+              </g>
+
+              <!-- Eje X -->
+              <g font-family="JetBrains Mono,monospace" font-size="11.5" fill="#4A4F5C" text-anchor="middle">
+                <text x="69" y="201">1</text><text x="125" y="201">2</text><text x="181" y="201">3</text><text x="237" y="201">4</text><text x="293" y="201">5</text>
+              </g>
+              <text x="180" y="219" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Lactancia · <tspan fill="#2F6B47" font-weight="600">■ nᵢ</tspan> &nbsp; <tspan fill="#B57414" font-weight="600">●— Fᵢ acumulada</tspan></text>
+            </svg>
+          </div>
         </div>
-        <p>Por ejemplo, f<sub>2</sub> = 63 / 260 ≈ 0,242, y N<sub>3</sub> = 74 + 63 + 54 = 191. Las n<sub>i</sub> suman 260; las f<sub>i</sub> suman 1,001 por el redondeo a tres decimales. La última acumulada siempre es n y 1.</p>
-      </div>
+        <figcaption class="figura-pie">Por ejemplo, <code>f<sub>2</sub> = 63 / 260 ≈ 0,242</code> y <code>N<sub>3</sub> = 74 + 63 + 54 = 191</code> (73,5 % tiene hasta 3 lactancias). Las <code>n<sub>i</sub></code> suman 260; las <code>f<sub>i</sub></code> suman 1,001 por el redondeo a tres decimales. La última acumulada siempre es <code>n</code> y <code>1</code>.</figcaption>
+      </figure>
     </div>
 
     <p class="paso"><span class="paso-num">Paso 3</span>Armá la tabla de frecuencias de <code>raza</code> (201, 35, 24).</p>
@@ -194,46 +474,166 @@
 
     <div class="teoria">
       <p>Los <b>datos individuales</b> son los valores tal como se registraron. Los <b>datos agrupados</b> se reparten en intervalos de clase y de cada intervalo solo se informa cuántas observaciones cayeron. Hay 7705 valores de <code>litros_dia</code>; casi todos distintos, así que una tabla con uno por fila no resume nada.</p>
-      <div class="definicion"><span class="termino">Intervalo de clase</span><p>Un tramo [L<sub>i</sub>, L<sub>s</sub>) con límite inferior L<sub>i</sub> y superior L<sub>s</sub>. Se usa la convención de <b>cerrado a la izquierda y abierto a la derecha</b>, [a, b): el valor a entra y el valor b pasa al intervalo siguiente. Así ningún dato queda en dos intervalos; el último se cierra también a la derecha para incluir el máximo.</p></div>
-      <div class="definicion"><span class="termino">Amplitud (c)</span><p>El ancho de cada intervalo. Si se quieren k intervalos iguales entre el mínimo y el máximo:</p></div>
-      <div class="formula">c = (máx − mín) / k</div>
-      <div class="definicion"><span class="termino">Marca de clase (x<sub>i</sub>)</span><p>El punto medio del intervalo, que lo representa en los cálculos.</p></div>
-      <div class="formula">x<sub>i</sub> = (L<sub>i</sub> + L<sub>s</sub>) / 2</div>
-      <p>¿Cuántos intervalos? No hay un número correcto. Una guía habitual es la <b>regla de Sturges</b>:</p>
-      <div class="formula">k ≈ 1 + log<sub>2</sub> n</div>
-      <p>Para n = 7705, log<sub>2</sub> 7705 ≈ 12,9, así que k ≈ 14. Es un punto de partida, no una regla obligatoria. Agrupar tiene un costo: <b>se pierden los valores individuales</b>. Dentro de un intervalo ya no sabés si las observaciones estaban pegadas al borde o repartidas.</p>
 
-      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo resuelto: 20 vacas del 10/7/2022</span>
-        <p>Valores de <code>litros_dia</code> de V001 a V020, ordenados: 9,9 · 14,6 · 14,7 · 14,9 · 15,5 · 16,5 · 16,6 · 19,7 · 19,8 · 20,4 · 21,4 · 21,4 · 21,6 · 21,8 · 22,8 · 23,4 · 24,0 · 26,4 · 33,2 · 35,6.</p>
-        <p>Elegimos k = 5 y arrancamos en el mínimo, 9,9, con amplitud c = 5,2 L (con ese ancho, 5 intervalos cubren hasta 35,9 y entra el máximo, 35,6).</p>
+      <figure class="figura">
+        <span class="figura-tit">Anatomía de un intervalo de clase [L<sub>i</sub> , L<sub>s</sub>)</span>
+        <svg viewBox="0 0 740 132" role="img" aria-label="Recta numérica mostrando el intervalo cerrado a la izquierda en 9,9 y abierto a la derecha en 15,1 con marca de clase 12,5 y amplitud 5,2 litros">
+          <!-- Recta base -->
+          <line x1="36" y1="68" x2="704" y2="68" stroke="#C9C4BA" stroke-width="2.5"/>
+
+          <!-- Intervalo 1 resaltado -->
+          <line x1="120" y1="68" x2="410" y2="68" stroke="#3E8E5F" stroke-width="6"/>
+          <!-- Intervalo 2 tenue -->
+          <line x1="418" y1="68" x2="660" y2="68" stroke="#3E8E5F" stroke-width="4" opacity="0.3"/>
+
+          <!-- Amplitud c arriba -->
+          <line x1="120" y1="30" x2="410" y2="30" stroke="#2F6B47" stroke-width="1.5"/>
+          <line x1="120" y1="24" x2="120" y2="36" stroke="#2F6B47" stroke-width="1.5"/>
+          <line x1="410" y1="24" x2="410" y2="36" stroke="#2F6B47" stroke-width="1.5"/>
+          <rect x="200" y="16" width="130" height="24" rx="12" fill="#E1F0E5"/>
+          <text x="265" y="32" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600" fill="#2F6B47">amplitud c = 5,2 L</text>
+
+          <!-- Extremo izquierdo cerrado -->
+          <circle cx="120" cy="68" r="8" fill="#3E8E5F" stroke="#161A22" stroke-width="1.5"/>
+          <text x="120" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#161A22">9,9 [</text>
+          <text x="120" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#2F6B47">Lᵢ incluido</text>
+
+          <!-- Marca de clase -->
+          <line x1="265" y1="54" x2="265" y2="82" stroke="#E0972E" stroke-width="2.5"/>
+          <circle cx="265" cy="68" r="5" fill="#E0972E"/>
+          <text x="265" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#8A5A12">xᵢ = 12,5</text>
+          <text x="265" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8A5A12">marca de clase (punto medio)</text>
+
+          <!-- Extremo derecho abierto -->
+          <circle cx="410" cy="68" r="8" fill="#ffffff" stroke="#3E8E5F" stroke-width="2.5"/>
+          <text x="410" y="97" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#161A22">) 15,1</text>
+          <text x="410" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">Lₛ pasa al siguiente →</text>
+
+          <!-- Siguiente intervalo -->
+          <text x="556" y="54" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#4A4F5C">[15,1 ; 20,3)</text>
+        </svg>
+        <figcaption class="figura-pie">La convención <b>cerrado a la izquierda y abierto a la derecha</b> <code>[a, b)</code> evita que un valor caiga en dos intervalos; el último intervalo se cierra también a la derecha para incluir el máximo.</figcaption>
+      </figure>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Amplitud (c)</span>
+          <div class="f-eq">c = (máx − mín) / k</div>
+          <p>Ancho de cada uno de los <code>k</code> intervalos iguales.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Marca de clase (x<sub>i</sub>)</span>
+          <div class="f-eq">x<sub>i</sub> = (L<sub>i</sub> + L<sub>s</sub>) / 2</div>
+          <p>El punto medio del intervalo, que lo representa en los cálculos.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Regla de Sturges</span>
+          <div class="f-eq">k ≈ 1 + log<sub>2</sub> n</div>
+          <p>Punto de partida orientativo: para <code>n = 7705</code> da <code>k ≈ 14</code>.</p>
+        </div>
+      </div>
+
+      <p>¿Cuántos intervalos? No hay un número único correcto: Sturges es un punto de partida, no una regla obligatoria. Agrupar tiene un costo: <b>se pierden los valores individuales</b>. Dentro de un intervalo ya no sabés si las observaciones estaban pegadas al borde o repartidas.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo resuelto: 20 vacas del 10/7/2022 — qué se gana y qué se pierde al agrupar</span>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--ink-soft);">Valores de <code>litros_dia</code> de V001 a V020 (mín = 9,9 · máx = 35,6 · elegimos <code>k = 5</code> con <code>c = 5,2 L</code>):</p>
+
+        <!-- Visual: 20 puntos individuales arriba vs 5 barras abajo -->
+        <svg viewBox="0 0 740 206" role="img" aria-label="Comparación de los 20 valores individuales como puntos arriba y las 5 barras agrupadas abajo sobre el mismo eje de 9,9 a 35,9 litros" style="margin-bottom:16px;">
+          <!-- Zonas alternadas de los 5 intervalos: x = 44 + (v - 9.9) / 26 * 650 -->
+          <rect x="44" y="14" width="130" height="162" fill="#E1F0E5" opacity="0.35"/>
+          <rect x="304" y="14" width="130" height="162" fill="#E1F0E5" opacity="0.35"/>
+          <rect x="564" y="14" width="130" height="162" fill="#E1F0E5" opacity="0.35"/>
+
+          <!-- Track superior: puntos individuales -->
+          <text x="48" y="30" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#4A4F5C">DATOS INDIVIDUALES (20 puntos)</text>
+          <line x1="44" y1="62" x2="694" y2="62" stroke="#C9C4BA" stroke-width="1.5"/>
+          <!-- Puntos: x = 44 + (v - 9.9)*25 -->
+          <g fill="#E0972E" stroke="#161A22" stroke-width="1">
+            <!-- [9.9, 15.1): 9.9, 14.6, 14.7, 14.9 -->
+            <circle cx="44" cy="54" r="4.5"/>
+            <circle cx="161.5" cy="54" r="4.5"/>
+            <circle cx="164" cy="43" r="4.5"/>
+            <circle cx="169" cy="54" r="4.5"/>
+            <!-- [15.1, 20.3): 15.5, 16.5, 16.6, 19.7, 19.8 -->
+            <circle cx="184" cy="54" r="4.5"/>
+            <circle cx="209" cy="54" r="4.5"/>
+            <circle cx="211.5" cy="43" r="4.5"/>
+            <circle cx="289" cy="54" r="4.5"/>
+            <circle cx="291.5" cy="43" r="4.5"/>
+            <!-- [20.3, 25.5): 20.4, 21.4, 21.4, 21.6, 21.8, 22.8, 23.4, 24.0 -->
+            <circle cx="306.5" cy="54" r="4.5"/>
+            <circle cx="331.5" cy="54" r="4.5"/>
+            <circle cx="331.5" cy="43" r="4.5"/>
+            <circle cx="336.5" cy="54" r="4.5"/>
+            <circle cx="341.5" cy="43" r="4.5"/>
+            <circle cx="366.5" cy="54" r="4.5"/>
+            <circle cx="381.5" cy="54" r="4.5"/>
+            <circle cx="396.5" cy="54" r="4.5"/>
+            <!-- [25.5, 30.7): 26.4 -->
+            <circle cx="456.5" cy="54" r="4.5"/>
+            <!-- [30.7, 35.9]: 33.2, 35.6 -->
+            <circle cx="626.5" cy="54" r="4.5"/>
+            <circle cx="686.5" cy="54" r="4.5"/>
+          </g>
+          <text x="102" y="42" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#8A5A12">hueco entre 9,9 y 14,6</text>
+
+          <!-- Track inferior: datos agrupados (barras 4, 5, 8, 1, 2 -> 9px por vaca) -->
+          <text x="48" y="92" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#2F6B47">DATOS AGRUPADOS (k = 5 intervalos)</text>
+          <rect x="44" y="140" width="129" height="36" fill="#3E8E5F"/>
+          <rect x="174" y="131" width="129" height="45" fill="#3E8E5F"/>
+          <rect x="304" y="104" width="129" height="72" fill="#2F6B47"/>
+          <rect x="434" y="167" width="129" height="9" fill="#3E8E5F"/>
+          <rect x="564" y="158" width="129" height="18" fill="#3E8E5F"/>
+
+          <g font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">
+            <text x="108.5" y="163">4</text>
+            <text x="238.5" y="158">5</text>
+            <text x="368.5" y="145">8</text>
+            <text x="628.5" y="172" font-size="11">2</text>
+          </g>
+          <text x="498.5" y="162" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#2F6B47">1</text>
+
+          <line x1="44" y1="176" x2="694" y2="176" stroke="#161A22" stroke-width="1.3"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C" text-anchor="middle">
+            <text x="44" y="194">9,9</text>
+            <text x="174" y="194">15,1</text>
+            <text x="304" y="194">20,3</text>
+            <text x="434" y="194">25,5</text>
+            <text x="564" y="194">30,7</text>
+            <text x="694" y="194">35,9 L</text>
+          </g>
+        </svg>
+
         <div class="tabla">
           <table class="dataset">
-            <thead><tr><th>Intervalo (L)</th><th>Marca x<sub>i</sub></th><th>n<sub>i</sub></th></tr></thead>
+            <thead><tr><th>Intervalo (L)</th><th>Marca x<sub>i</sub></th><th>n<sub>i</sub></th><th>Valores que cayeron adentro</th></tr></thead>
             <tbody>
-              <tr><td>[9,9 ; 15,1)</td><td>12,5</td><td>4</td></tr>
-              <tr><td>[15,1 ; 20,3)</td><td>17,7</td><td>5</td></tr>
-              <tr><td>[20,3 ; 25,5)</td><td>22,9</td><td>8</td></tr>
-              <tr><td>[25,5 ; 30,7)</td><td>28,1</td><td>1</td></tr>
-              <tr><td>[30,7 ; 35,9]</td><td>33,3</td><td>2</td></tr>
+              <tr><td>[9,9 ; 15,1)</td><td>12,5</td><td>4</td><td>9,9 · 14,6 · 14,7 · 14,9</td></tr>
+              <tr><td>[15,1 ; 20,3)</td><td>17,7</td><td>5</td><td>15,5 · 16,5 · 16,6 · 19,7 · 19,8</td></tr>
+              <tr><td>[20,3 ; 25,5)</td><td>22,9</td><td>8</td><td>20,4 · 21,4 · 21,4 · 21,6 · 21,8 · 22,8 · 23,4 · 24,0</td></tr>
+              <tr><td>[25,5 ; 30,7)</td><td>28,1</td><td>1</td><td>26,4</td></tr>
+              <tr><td>[30,7 ; 35,9]</td><td>33,3</td><td>2</td><td>33,2 · 35,6</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Total: 4 + 5 + 8 + 1 + 2 = 20. Se ve que lo más común está entre 20,3 y 25,5 L y que hay una cola hacia los valores altos. Lo que ya no se ve: que dentro del primer intervalo hay un 9,9 y tres valores casi iguales a 14,7.</p>
-      </div>
+        <figcaption class="figura-pie">Total: <code>4 + 5 + 8 + 1 + 2 = 20</code>. Se ve enseguida que el pico está entre 20,3 y 25,5 L con cola hacia valores altos. Lo que la tabla oculta: dentro del primer intervalo hay un <code>9,9</code> aislado y tres valores pegados cerca de <code>14,7</code>.</figcaption>
+      </figure>
     </div>
 
     <p class="paso"><span class="paso-num">Paso 4</span>Agrupá <code>litros_dia</code> en intervalos y mirá la tabla con la demo de abajo.</p>
 
     <div class="demo" id="demo">
-      <div class="demo-tabs"><button type="button" class="demo-tab active">Histograma</button></div>
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Histograma interactivo</button></div>
       <div class="demo-body active">
-        <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);">Histograma de <code>litros_dia</code> de todo el control lechero. Movés el control y cambia el número de intervalos k.</p>
+        <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);">Histograma de <code>litros_dia</code> de todo el control lechero (n = 7705). Movés el control y cambia el número de intervalos <code>k</code>.</p>
         <label for="k-slider" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;">
           <span>Intervalos k = <b id="k-valor">15</b></span>
           <input type="range" id="k-slider" min="3" max="60" value="15" style="flex:1;min-width:140px;accent-color:var(--acento);">
-          <span style="color:var(--ink-soft);">Sturges: 14</span>
+          <span class="pill">Sturges: 14</span>
         </label>
-        <svg id="hist" viewBox="0 0 600 260" width="100%" role="img" aria-label="Histograma de litros por día" style="display:block;margin-top:14px;"></svg>
+        <svg id="hist" viewBox="0 0 640 260" width="100%" role="img" aria-label="Histograma de litros por día" style="display:block;margin-top:16px;"></svg>
         <p class="demo-caption" id="hist-caption" aria-live="polite">Cargando datos…</p>
       </div>
     </div>
@@ -261,17 +661,213 @@
     <p class="section-lede">El gráfico correcto sale del tipo de variable; el incorrecto puede mentir sin que cambie ningún número.</p>
 
     <div class="teoria">
-      <p><b>Cualitativas: barras y sectores.</b> El gráfico de barras dibuja una barra por categoría, con altura proporcional a la frecuencia; las barras están separadas porque las categorías son distintas entre sí. El de sectores (torta) reparte un círculo en porciones. Las barras se leen mejor: comparar longitudes alineadas es más fácil que comparar ángulos o áreas, y con muchas categorías la torta se vuelve ilegible.</p>
-      <p><b>Cuantitativas: histograma.</b> Es el gráfico de los datos agrupados de la sección anterior: una barra por intervalo, y las barras <b>se tocan</b> porque el eje es continuo. Lo que representa la frecuencia es el <b>área</b> de la barra; si todos los intervalos tienen el mismo ancho, alcanza con mirar la altura. Muestra la forma: si es simétrica o asimétrica, dónde se concentra, si tiene una o varias jorobas. Una variable discreta con pocos valores (por ejemplo, terneros nacidos en un mes) no se dibuja con histograma sino con barras, una por valor.</p>
-      <p><b>Boxplot (diagrama de caja).</b> Resume una variable cuantitativa en una caja y unas líneas, y sirve para comparar grupos. La línea dentro de la caja es la <b>mediana</b> (el valor del medio). La caja contiene el 50 % central de los datos. Los <b>bigotes</b> se extienden hasta los valores más alejados que todavía se consideran normales, y los <b>puntos aislados</b> son valores muy lejos del resto. La construcción exacta se formaliza en la Unidad 2.</p>
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Cualitativas: barras vs torta</h3><span class="pill amber">categorías</span></div>
+          <svg viewBox="0 0 320 120" role="img" aria-label="Barras separadas fáciles de comparar frente a un gráfico de torta con sectores parecidos" style="margin:8px 0 10px;">
+            <!-- Barras izquierda -->
+            <line x1="16" y1="96" x2="156" y2="96" stroke="#161A22" stroke-width="1.2"/>
+            <rect x="26" y="28" width="22" height="68" rx="3" fill="#3E8E5F"/>
+            <rect x="58" y="34" width="22" height="62" rx="3" fill="#3E8E5F" opacity="0.72"/>
+            <rect x="90" y="42" width="22" height="54" rx="3" fill="#3E8E5F" opacity="0.52"/>
+            <rect x="122" y="76" width="22" height="20" rx="3" fill="#3E8E5F" opacity="0.35"/>
+            <g font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C" text-anchor="middle">
+              <text x="37" y="110">A</text><text x="69" y="110">B</text><text x="101" y="110">C</text><text x="133" y="110">D</text>
+            </g>
+            <text x="86" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600" fill="#2F6B47">Barras: A &gt; B &gt; C</text>
 
-      <div class="ejemplo"><span class="ejemplo-tit">Gráficos engañosos</span>
-        <ul>
-          <li><b>Eje vertical que no empieza en cero</b> en un gráfico de barras: una diferencia chica entre dos barras parece enorme porque se corta la base. En barras, la altura debe ser proporcional al valor.</li>
-          <li><b>Áreas o volúmenes</b> (vacas dibujadas más grandes, botellas de distinto tamaño): si duplicás alto y ancho, el área se multiplica por cuatro y el ojo lee un efecto mayor al real.</li>
-          <li><b>Intervalos de distinto ancho sin ajustar</b> en un histograma: un intervalo más ancho junta más datos solo por ser más ancho. Con anchos distintos hay que graficar densidad (frecuencia dividida por el ancho).</li>
-        </ul>
+            <!-- Separador -->
+            <line x1="172" y1="16" x2="172" y2="106" stroke="rgba(22,26,34,0.12)" stroke-dasharray="3 3"/>
+
+            <!-- Torta derecha (mismos valores: 34%, 31%, 27%, 8%) -->
+            <g transform="translate(244,62)">
+              <path d="M0,0 L0,-38 A38,38 0 0,1 32.1,20.4 Z" fill="#3E8E5F" stroke="#fff" stroke-width="1.5"/>
+              <path d="M0,0 L32.1,20.4 A38,38 0 0,1 -30.7,22.3 Z" fill="#3E8E5F" opacity="0.72" stroke="#fff" stroke-width="1.5"/>
+              <path d="M0,0 L-30.7,22.3 A38,38 0 0,1 -18.3,-33.3 Z" fill="#3E8E5F" opacity="0.52" stroke="#fff" stroke-width="1.5"/>
+              <path d="M0,0 L-18.3,-33.3 A38,38 0 0,1 0,-38 Z" fill="#3E8E5F" opacity="0.35" stroke="#fff" stroke-width="1.5"/>
+            </g>
+            <text x="244" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C">Torta: ángulos parecidos</text>
+          </svg>
+          <p>En <b>barras</b>, las columnas van separadas porque las categorías son distintas. Comparar longitudes alineadas es mucho más fácil que comparar ángulos en una torta.</p>
+        </div>
+
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Cuantitativas: histograma vs barras</h3><span class="pill">numéricas</span></div>
+          <svg viewBox="0 0 320 120" role="img" aria-label="Histograma con barras pegadas para variable continua frente a barras separadas para discreta con pocos valores" style="margin:8px 0 10px;">
+            <!-- Histograma continuo (barras pegadas) -->
+            <line x1="16" y1="96" x2="156" y2="96" stroke="#161A22" stroke-width="1.2"/>
+            <rect x="24" y="72" width="24" height="24" fill="#3E8E5F" stroke="#fff" stroke-width="1"/>
+            <rect x="48" y="44" width="24" height="52" fill="#3E8E5F" stroke="#fff" stroke-width="1"/>
+            <rect x="72" y="28" width="24" height="68" fill="#2F6B47" stroke="#fff" stroke-width="1"/>
+            <rect x="96" y="54" width="24" height="42" fill="#3E8E5F" stroke="#fff" stroke-width="1"/>
+            <rect x="120" y="78" width="24" height="18" fill="#3E8E5F" stroke="#fff" stroke-width="1"/>
+            <text x="86" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="600" fill="#2F6B47">Continua: barras pegadas</text>
+            <text x="86" y="111" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#4A4F5C">el área = frecuencia</text>
+
+            <!-- Separador -->
+            <line x1="172" y1="16" x2="172" y2="106" stroke="rgba(22,26,34,0.12)" stroke-dasharray="3 3"/>
+
+            <!-- Discreta (barras separadas) -->
+            <line x1="186" y1="96" x2="306" y2="96" stroke="#161A22" stroke-width="1.2"/>
+            <rect x="194" y="64" width="16" height="32" rx="2" fill="#E0972E"/>
+            <rect x="220" y="34" width="16" height="62" rx="2" fill="#E0972E"/>
+            <rect x="246" y="48" width="16" height="48" rx="2" fill="#E0972E"/>
+            <rect x="272" y="76" width="16" height="20" rx="2" fill="#E0972E"/>
+            <g font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C" text-anchor="middle">
+              <text x="202" y="110">0</text><text x="228" y="110">1</text><text x="254" y="110">2</text><text x="280" y="110">3</text>
+            </g>
+            <text x="246" y="16" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600" fill="#8A5A12">Discreta: 1 barra/valor</text>
+          </svg>
+          <p>En el <b>histograma</b>, las barras se tocan porque el eje es continuo y el <b>área</b> representa la frecuencia. Una discreta con pocos valores (por ejemplo, terneros nacidos en un mes) va con barras separadas.</p>
+        </div>
       </div>
+
+      <!-- Anatomía del Boxplot -->
+      <figure class="figura">
+        <span class="figura-tit">Anatomía de un boxplot (diagrama de caja)</span>
+        <svg viewBox="0 0 740 165" role="img" aria-label="Diagrama de caja horizontal señalando bigotes, caja con el 50 por ciento central, mediana y puntos aislados">
+          <!-- Escala base ilustrativa -->
+          <line x1="54" y1="126" x2="686" y2="126" stroke="#C9C4BA" stroke-width="1.4"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C" text-anchor="middle">
+            <text x="100" y="146">10</text><text x="220" y="146">15</text><text x="340" y="146">20</text><text x="460" y="146">25</text><text x="580" y="146">30</text><text x="660" y="146">35</text>
+          </g>
+
+          <!-- Bigote izquierdo -->
+          <line x1="125" y1="84" x2="255" y2="84" stroke="#161A22" stroke-width="2"/>
+          <line x1="125" y1="70" x2="125" y2="98" stroke="#161A22" stroke-width="2"/>
+
+          <!-- Caja (50% central) -->
+          <rect x="255" y="56" width="185" height="56" rx="5" fill="#E1F0E5" stroke="#2F6B47" stroke-width="2.2"/>
+          <!-- Mediana -->
+          <line x1="335" y1="56" x2="335" y2="112" stroke="#161A22" stroke-width="3.2"/>
+
+          <!-- Bigote derecho -->
+          <line x1="440" y1="84" x2="555" y2="84" stroke="#161A22" stroke-width="2"/>
+          <line x1="555" y1="70" x2="555" y2="98" stroke="#161A22" stroke-width="2"/>
+
+          <!-- Puntos aislados -->
+          <circle cx="622" cy="84" r="5.5" fill="#FBECE8" stroke="#C2412D" stroke-width="2.2"/>
+          <circle cx="654" cy="84" r="5.5" fill="#FBECE8" stroke="#C2412D" stroke-width="2.2"/>
+
+          <!-- Anotaciones -->
+          <line x1="185" y1="78" x2="185" y2="38" stroke="#4A4F5C" stroke-dasharray="3 2"/>
+          <text x="185" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#4A4F5C">Bigote</text>
+
+          <line x1="335" y1="52" x2="335" y2="26" stroke="#161A22" stroke-dasharray="3 2"/>
+          <text x="335" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#161A22">Mediana (valor del medio)</text>
+
+          <text x="392" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#2F6B47">50 % central</text>
+
+          <line x1="498" y1="78" x2="498" y2="38" stroke="#4A4F5C" stroke-dasharray="3 2"/>
+          <text x="498" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#4A4F5C">Bigote</text>
+
+          <line x1="638" y1="74" x2="638" y2="38" stroke="#C2412D" stroke-dasharray="3 2"/>
+          <text x="638" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#8E2B1C">Puntos aislados</text>
+        </svg>
+        <figcaption class="figura-pie">Resume una variable cuantitativa y sirve para comparar grupos lado a lado. Los <b>bigotes</b> llegan hasta los valores más alejados considerados normales; los <b>puntos aislados</b> están muy lejos del resto. Su construcción exacta se formaliza en la Unidad 2.</figcaption>
+      </figure>
+
+      <!-- Gráficos engañosos: 3 comparaciones visuales -->
+      <figure class="figura">
+        <span class="figura-tit">Gráficos engañosos — mismo dato, distinta historia</span>
+
+        <!-- Trampa 1: Eje cortado -->
+        <p style="margin:0 0 8px;font-size:14.5px;"><b>1. Eje vertical que no empieza en cero</b> (barras de 24 y 26 — solo 8 % de diferencia):</p>
+        <div class="comparar">
+          <div class="lado mal">
+            <div class="lado-tit"><span>Engañoso</span><span>eje desde 23</span></div>
+            <svg viewBox="0 0 260 110" role="img" aria-label="Gráfico de barras con eje vertical cortado en 23 donde 26 parece el triple de 24">
+              <line x1="36" y1="14" x2="36" y2="90" stroke="#8E2B1C" stroke-width="1.3"/>
+              <line x1="36" y1="90" x2="236" y2="90" stroke="#8E2B1C" stroke-width="1.3"/>
+              <g font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8E2B1C" text-anchor="end">
+                <text x="30" y="93">23</text><text x="30" y="24">26</text>
+              </g>
+              <rect x="74" y="68" width="46" height="22" rx="3" fill="#C2412D" opacity="0.55"/>
+              <rect x="150" y="24" width="46" height="66" rx="3" fill="#C2412D"/>
+              <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#161A22" text-anchor="middle">
+                <text x="97" y="63">24</text><text x="173" y="19">26</text>
+              </g>
+            </svg>
+            <p>Parece <b>tres veces más alto</b> porque se cortó la base.</p>
+          </div>
+          <div class="lado bien">
+            <div class="lado-tit"><span>Honesto</span><span>eje desde 0</span></div>
+            <svg viewBox="0 0 260 110" role="img" aria-label="Gráfico de barras con eje vertical desde 0 mostrando la diferencia real entre 24 y 26">
+              <line x1="36" y1="14" x2="36" y2="90" stroke="#161A22" stroke-width="1.3"/>
+              <line x1="36" y1="90" x2="236" y2="90" stroke="#161A22" stroke-width="1.3"/>
+              <g font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C" text-anchor="end">
+                <text x="30" y="93">0</text><text x="30" y="24">26</text>
+              </g>
+              <rect x="74" y="29" width="46" height="61" rx="3" fill="#3E8E5F" opacity="0.65"/>
+              <rect x="150" y="24" width="46" height="66" rx="3" fill="#3E8E5F"/>
+              <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#161A22" text-anchor="middle">
+                <text x="97" y="24">24</text><text x="173" y="19">26</text>
+              </g>
+            </svg>
+            <p>La altura es proporcional al valor: se ve la diferencia real.</p>
+          </div>
+        </div>
+
+        <!-- Trampa 2: Áreas o volúmenes -->
+        <p style="margin:20px 0 8px;font-size:14.5px;"><b>2. Áreas o volúmenes</b> (un valor que es exactamente el doble: 10 vs 20):</p>
+        <div class="comparar">
+          <div class="lado mal">
+            <div class="lado-tit"><span>Engañoso</span><span>duplica alto y ancho</span></div>
+            <svg viewBox="0 0 260 100" role="img" aria-label="Cuadrado de lado doble que cuadruplica el área visual para un valor que solo se duplica">
+              <rect x="46" y="54" width="32" height="32" rx="4" fill="#C2412D" opacity="0.55"/>
+              <text x="62" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#fff">10</text>
+              <rect x="130" y="22" width="64" height="64" rx="6" fill="#C2412D"/>
+              <text x="162" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#fff">20</text>
+              <text x="162" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="rgba(255,255,255,0.92)">4× área</text>
+            </svg>
+            <p>Si duplicás alto y ancho, el <b>área se multiplica por 4</b> y el ojo exagera el efecto.</p>
+          </div>
+          <div class="lado bien">
+            <div class="lado-tit"><span>Honesto</span><span>mismo ancho, doble alto</span></div>
+            <svg viewBox="0 0 260 100" role="img" aria-label="Barras de igual ancho donde la segunda tiene el doble de altura y exactamente el doble de área">
+              <rect x="64" y="54" width="34" height="32" rx="4" fill="#3E8E5F" opacity="0.65"/>
+              <text x="81" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#fff">10</text>
+              <rect x="148" y="22" width="34" height="64" rx="4" fill="#3E8E5F"/>
+              <text x="165" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#fff">20</text>
+            </svg>
+            <p>Ancho fijo: el doble de valor ocupa exactamente el <b>doble de área</b>.</p>
+          </div>
+        </div>
+
+        <!-- Trampa 3: Intervalos de distinto ancho -->
+        <p style="margin:20px 0 8px;font-size:14.5px;"><b>3. Intervalos de distinto ancho sin ajustar</b> (dos intervalos de 10 casos unidos en uno doble de 20):</p>
+        <div class="comparar">
+          <div class="lado mal">
+            <div class="lado-tit"><span>Engañoso</span><span>altura = frecuencia bruta</span></div>
+            <svg viewBox="0 0 260 100" role="img" aria-label="Histograma donde un intervalo del doble de ancho se dibuja al doble de altura inflando su área">
+              <line x1="20" y1="86" x2="240" y2="86" stroke="#8E2B1C" stroke-width="1.3"/>
+              <rect x="34" y="54" width="44" height="32" fill="#C2412D" opacity="0.55" stroke="#fff"/>
+              <rect x="78" y="54" width="44" height="32" fill="#C2412D" opacity="0.55" stroke="#fff"/>
+              <rect x="122" y="22" width="88" height="64" fill="#C2412D" stroke="#fff"/>
+              <g font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">
+                <text x="56" y="74">10</text><text x="100" y="74">10</text><text x="166" y="52">20</text>
+              </g>
+              <text x="166" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,0.92)">parece pico</text>
+            </svg>
+            <p>Un intervalo doble junta el doble de datos solo por ser más ancho: crea un <b>pico falso</b>.</p>
+          </div>
+          <div class="lado bien">
+            <div class="lado-tit"><span>Honesto</span><span>altura = densidad (frec / ancho)</span></div>
+            <svg viewBox="0 0 260 100" role="img" aria-label="Histograma ajustado a densidad donde el intervalo doble conserva el área correcta">
+              <line x1="20" y1="86" x2="240" y2="86" stroke="#161A22" stroke-width="1.3"/>
+              <rect x="34" y="54" width="44" height="32" fill="#3E8E5F" opacity="0.7" stroke="#fff"/>
+              <rect x="78" y="54" width="44" height="32" fill="#3E8E5F" opacity="0.7" stroke="#fff"/>
+              <rect x="122" y="54" width="88" height="32" fill="#3E8E5F" stroke="#fff"/>
+              <g font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">
+                <text x="56" y="74">10</text><text x="100" y="74">10</text><text x="166" y="74">20</text>
+              </g>
+              <text x="166" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600" fill="#255A3B">misma densidad</text>
+            </svg>
+            <p>Con densidad, el <b>área</b> vuelve a ser proporcional a la frecuencia real.</p>
+          </div>
+        </div>
+      </figure>
+
       <p>En el notebook vas a generar estos gráficos con los datos del tambo; acá se describe qué graficar.</p>
     </div>
 
@@ -309,20 +905,26 @@
       <p>El <b>diagrama de tallo y hoja</b> se arma separando cada número en dos partes: el <b>tallo</b> es la parte entera (o sus primeras cifras) y la <b>hoja</b> es la cifra siguiente. Se escriben los tallos en vertical, ordenados, y a la derecha de cada uno las hojas de los datos que le corresponden. Girado de costado, dibuja un histograma, pero además <b>muestra la forma y los datos a la vez</b>: cada dato sigue ahí, con su posición, aunque según cómo elijas la hoja pierda parte de su valor exacto.</p>
       <p>Hoy se usa poco porque con miles de datos no entra en una página, y el software dibuja histogramas y boxplots al instante. Sigue siendo útil con pocos datos y para entender cómo se arma un histograma.</p>
 
-      <div class="ejemplo"><span class="ejemplo-tit">Ejemplo con los 20 valores de la sección 4</span>
-        <p>Tomamos como hoja la cifra de las unidades (descartamos el decimal) y como tallo las decenas. Con un tallo por cada 10 L los datos quedarían en solo cuatro filas (0, 1, 2, 3) y casi no se vería la forma; con uno por cada 5 L (cada decena partida en 0 a 4 y 5 a 9) se distinguen mejor el pico y la cola, así que usamos tallos de 5 L.</p>
-<pre style="margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.5;overflow-x:auto;">
- 0 (5-9) | 9
- 1 (0-4) | 4 4 4
- 1 (5-9) | 5 6 6 9 9
- 2 (0-4) | 0 1 1 1 1 2 3 4
- 2 (5-9) | 6
- 3 (0-4) | 3
- 3 (5-9) | 5
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo con los 20 valores de la sección 4 (tallos de 5 L)</span>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--ink-soft);">Tomamos como <b>hoja</b> la cifra de las unidades (descartamos el decimal) y como <b>tallo</b> las decenas partidas en <code>0–4</code> y <code>5–9</code> para ver mejor el pico y la cola.</p>
 
- Clave: 2 (0-4) | 3 = 23 L</pre>
-        <p>Hay 1 + 3 + 5 + 8 + 1 + 1 + 1 = 20 hojas: no falta ningún dato, aunque al truncar el decimal ya no se recupera el valor exacto (14,6, 14,7 y 14,9 quedan los tres como 4). Se conservan la posición de cada dato y la forma. El pico está en 20 a 24 L, y a la derecha quedan dos vacas lejos del resto (33 y 35 L).</p>
-      </div>
+        <div class="tallo-hoja" role="region" aria-label="Diagrama de tallo y hoja de 20 valores de litros por día">
+          <div class="th-fila"><span class="th-tallo">0 (5–9)</span><span class="th-hojas"><span class="th-hoja">9</span></span><span class="th-n">n = 1</span></div>
+          <div class="th-fila"><span class="th-tallo">1 (0–4)</span><span class="th-hojas"><span class="th-hoja">4</span><span class="th-hoja">4</span><span class="th-hoja">4</span></span><span class="th-n">n = 3</span></div>
+          <div class="th-fila"><span class="th-tallo">1 (5–9)</span><span class="th-hojas"><span class="th-hoja">5</span><span class="th-hoja">6</span><span class="th-hoja">6</span><span class="th-hoja">9</span><span class="th-hoja">9</span></span><span class="th-n">n = 5</span></div>
+          <div class="th-fila"><span class="th-tallo">2 (0–4)</span><span class="th-hojas"><span class="th-hoja">0</span><span class="th-hoja">1</span><span class="th-hoja">1</span><span class="th-hoja">1</span><span class="th-hoja">1</span><span class="th-hoja">2</span><span class="th-hoja">3</span><span class="th-hoja">4</span></span><span class="th-n">n = 8 · pico</span></div>
+          <div class="th-fila"><span class="th-tallo">2 (5–9)</span><span class="th-hojas"><span class="th-hoja">6</span></span><span class="th-n">n = 1</span></div>
+          <div class="th-fila"><span class="th-tallo">3 (0–4)</span><span class="th-hojas"><span class="th-hoja cola">3</span></span><span class="th-n">n = 1</span></div>
+          <div class="th-fila"><span class="th-tallo">3 (5–9)</span><span class="th-hojas"><span class="th-hoja cola">5</span></span><span class="th-n">n = 1</span></div>
+          <div class="th-clave">
+            <span><b>Clave:</b> <code>2 (0–4) | 3 = 23 L</code></span>
+            <span><b>Total:</b> 1 + 3 + 5 + 8 + 1 + 1 + 1 = 20 hojas</span>
+          </div>
+        </div>
+
+        <figcaption class="figura-pie">No falta ningún dato, aunque al truncar el decimal ya no se recupera el valor exacto (14,6, 14,7 y 14,9 quedan los tres como <code>4</code>). El largo de cada fila dibuja la forma del histograma: pico en <b>20 a 24 L</b> y dos vacas lejos del resto (<b>33</b> y <b>35 L</b>).</figcaption>
+      </figure>
     </div>
 
     <p class="paso"><span class="paso-num">Paso 8</span>Armá el tallo y hoja de esos 20 valores en papel.</p>
@@ -423,18 +1025,23 @@
       counts[j]++;
     }
     var top = Math.max.apply(null, counts);
-    var x0 = 50, x1 = 590, yb = 215, yt = 20;
+    var x0 = 54, x1 = 620, yb = 216, yt = 20;
     var w = (x1 - x0) / k;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
+    for (var g = 1; g <= 3; g++) {
+      var gy = yb - (yb - yt) * (g / 3);
+      add("line", { x1: x0, y1: gy, x2: x1, y2: gy, stroke: "rgba(22,26,34,0.08)", "stroke-width": 1 });
+    }
     for (var b = 0; b < k; b++) {
       var h = (yb - yt) * counts[b] / top;
-      add("rect", { x: x0 + b * w, y: yb - h, width: Math.max(w - 1, 0.5), height: h, style: "fill:var(--acento)" });
+      add("rect", { x: x0 + b * w, y: yb - h, width: Math.max(w - 1, 0.5), height: h, rx: w > 12 ? 2 : 0, style: "fill:var(--acento)" });
     }
-    add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1 });
-    add("text", { x: x0, y: 252, "font-size": 22, "text-anchor": "start", fill: "#4A4F5C" }, fmt(min, 1) + " L");
-    add("text", { x: x1, y: 252, "font-size": 22, "text-anchor": "end", fill: "#4A4F5C" }, fmt(max, 1) + " L");
-    add("text", { x: x0 - 6, y: yb + 6, "font-size": 22, "text-anchor": "end", fill: "#4A4F5C" }, "0");
-    add("text", { x: x0 - 6, y: yt + 6, "font-size": 22, "text-anchor": "end", fill: "#4A4F5C" }, String(top));
+    add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    add("text", { x: x0, y: 242, "font-size": 12.5, "font-family": "JetBrains Mono,monospace", "text-anchor": "start", fill: "#4A4F5C" }, fmt(min, 1) + " L");
+    add("text", { x: (x0 + x1) / 2, y: 242, "font-size": 12.5, "font-family": "JetBrains Mono,monospace", "text-anchor": "middle", fill: "#4A4F5C" }, fmt((min + max) / 2, 1) + " L");
+    add("text", { x: x1, y: 242, "font-size": 12.5, "font-family": "JetBrains Mono,monospace", "text-anchor": "end", fill: "#4A4F5C" }, fmt(max, 1) + " L");
+    add("text", { x: x0 - 8, y: yb + 4, "font-size": 12, "font-family": "JetBrains Mono,monospace", "text-anchor": "end", fill: "#4A4F5C" }, "0");
+    add("text", { x: x0 - 8, y: yt + 4, "font-size": 12, "font-family": "JetBrains Mono,monospace", "text-anchor": "end", fill: "#4A4F5C" }, String(top));
     caption.innerHTML = "<b>k = " + k + " intervalos de " + fmt(c, 2) + " L</b>";
   }
 
