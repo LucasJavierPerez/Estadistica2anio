@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 5 — Variables aleatorias discretas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;}
+.demo-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:190px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.demo-controls input[type="range"]{width:100%;accent-color:var(--acento);}
+.demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;}
+@media (max-width:600px){.demo-stats{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 5</span>
+    <h1>Variables aleatorias discretas</h1>
+    <p class="lede">Contar defectos, fallas y paradas en la planta Lácteos del Arroyo: esperanza, varianza y los modelos que describen cuántas veces pasa algo.</p>
+    <div class="hero-meta">
+      <span class="dominio">Industria</span>
+      <span class="semanas">Semanas 15–18</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Variables aleatorias discretas</p>
+    <h2>De resultados al azar a modelos teóricos</h2>
+    <p class="section-lede">Una variable aleatoria traduce resultados inciertos a números, y su distribución reparte la probabilidad entre ellos.</p>
+
+    <div class="teoria">
+      <p>Una <b>variable aleatoria discreta</b> <code>X</code> toma valores contables (<code>0, 1, 2, …</code>), como la cantidad de sachets fallados en un lote o el número de paradas de una envasadora en la semana. Se describe con dos funciones y dos resúmenes teóricos:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Probabilidad p(x) y F(x)</span>
+          <div class="f-eq">p(x) = P(X=x) · F(x) = P(X≤x)</div>
+          <p><code>p(x) ≥ 0</code> y <code>Σ p(x) = 1</code>. La acumulada <code>F(x)</code> suma desde la izquierda en escalones hasta 1.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Esperanza E[X]</span>
+          <div class="f-eq">μ = E[X] = Σ x · p(x)</div>
+          <p>Promedio teórico a largo plazo (centro de gravedad). Puede dar decimal aunque <code>X</code> sea entera.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Varianza Var(X)</span>
+          <div class="f-eq">σ² = Σ (x − μ)² · p(x)</div>
+          <p>También <code>E[X²] − (E[X])²</code>. Su raíz cuadrada <code>σ</code> es el desvío estándar teórico.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Función de probabilidad p(x) (bastones) y acumulada F(x) (escalera)</span>
+        <svg viewBox="0 0 740 195" role="img" aria-label="Dos gráficos lado a lado de una variable aleatoria discreta con valores 0, 1, 2, 3: a la izquierda bastones de p(x) con centro de gravedad en 0,72 y a la derecha función escalera de F(x) llegando a 1">
+          <!-- Izquierda: PMF bastones -->
+          <text x="180" y="20" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">p(x) = P(X = x)</text>
+          <line x1="48" y1="152" x2="320" y2="152" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="48" y1="34" x2="48" y2="152" stroke="#161A22" stroke-width="1.3"/>
+          <!-- Bastones: p = [0.50, 0.32, 0.14, 0.04], altura 100px = 0.50 -> 200px por unidad -->
+          <line x1="90" y1="152" x2="90" y2="52" stroke="#3E8E5F" stroke-width="5"/>
+          <circle cx="90" cy="52" r="5" fill="#2F6B47"/>
+          <text x="90" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">0,50</text>
+
+          <line x1="154" y1="152" x2="154" y2="88" stroke="#3E8E5F" stroke-width="5"/>
+          <circle cx="154" cy="88" r="5" fill="#2F6B47"/>
+          <text x="154" y="78" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">0,32</text>
+
+          <line x1="218" y1="152" x2="218" y2="124" stroke="#3E8E5F" stroke-width="5"/>
+          <circle cx="218" cy="124" r="5" fill="#2F6B47"/>
+          <text x="218" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">0,14</text>
+
+          <line x1="282" y1="152" x2="282" y2="144" stroke="#3E8E5F" stroke-width="5"/>
+          <circle cx="282" cy="144" r="5" fill="#2F6B47"/>
+          <text x="282" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">0,04</text>
+
+          <!-- Esperanza en x = 0.72 -> 90 + 0.72*64 = 136 -->
+          <polygon points="136,154 130,164 142,164" fill="#E0972E"/>
+          <text x="136" y="184" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">E[X] = 0,72</text>
+
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C" text-anchor="middle">
+            <text x="90" y="168">0</text><text x="154" y="168">1</text><text x="218" y="168">2</text><text x="282" y="168">3</text>
+          </g>
+
+          <!-- Derecha: CDF escalera -->
+          <text x="556" y="20" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">F(x) = P(X ≤ x)</text>
+          <line x1="416" y1="152" x2="704" y2="152" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="416" y1="34" x2="416" y2="152" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="416" y1="42" x2="704" y2="42" stroke="rgba(22,26,34,0.12)" stroke-dasharray="3 3"/>
+          <text x="408" y="46" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">1,0</text>
+          <text x="408" y="156" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">0,0</text>
+
+          <!-- Escalones (altura 110px = 1.0): 0.50->y=97, 0.82->y=61.8, 0.96->y=46.4, 1.00->y=42 -->
+          <line x1="416" y1="152" x2="462" y2="152" stroke="#E0972E" stroke-width="2.5"/>
+          <circle cx="462" cy="152" r="3.5" fill="#ffffff" stroke="#E0972E" stroke-width="2"/>
+          <line x1="462" y1="97" x2="526" y2="97" stroke="#E0972E" stroke-width="2.8"/>
+          <circle cx="462" cy="97" r="4" fill="#E0972E"/>
+          <circle cx="526" cy="97" r="3.5" fill="#ffffff" stroke="#E0972E" stroke-width="2"/>
+          <line x1="526" y1="62" x2="590" y2="62" stroke="#E0972E" stroke-width="2.8"/>
+          <circle cx="526" cy="62" r="4" fill="#E0972E"/>
+          <circle cx="590" cy="62" r="3.5" fill="#ffffff" stroke="#E0972E" stroke-width="2"/>
+          <line x1="590" y1="46" x2="654" y2="46" stroke="#E0972E" stroke-width="2.8"/>
+          <circle cx="590" cy="46" r="4" fill="#E0972E"/>
+          <circle cx="654" cy="46" r="3.5" fill="#ffffff" stroke="#E0972E" stroke-width="2"/>
+          <line x1="654" y1="42" x2="704" y2="42" stroke="#E0972E" stroke-width="2.8"/>
+          <circle cx="654" cy="42" r="4" fill="#E0972E"/>
+
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C" text-anchor="middle">
+            <text x="462" y="168">0</text><text x="526" y="168">1</text><text x="590" y="168">2</text><text x="654" y="168">3</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Armá la distribución empírica de fallas semanales totales en <code>planta/fallas_equipos.csv</code> y calculá su media y varianza muestrales.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué la esperanza <code>E[X]</code> de una variable que solo toma valores enteros (0, 1, 2, …) puede dar un número con decimales?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>p(x)</code> da la probabilidad exacta de cada valor; <code>F(x)</code> acumula hasta <code>x</code> inclusive.</li>
+        <li><code>E[X]</code> es el valor esperado a largo plazo; <code>Var(X)</code> mide la dispersión teórica alrededor de <code>E[X]</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Bernoulli y Binomial</p>
+    <h2>n ensayos independientes, misma probabilidad p</h2>
+    <p class="section-lede">Cuando repetís n veces un ensayo sí/no independiente con tasa fija p, el conteo de éxitos sigue una Binomial.</p>
+
+    <div class="teoria">
+      <p>Un ensayo de <b>Bernoulli(p)</b> tiene solo dos resultados posibles: éxito (1, probabilidad <code>p</code>) o fracaso (0, probabilidad <code>1−p</code>). Su esperanza es <code>p</code> y su varianza <code>p(1−p)</code>.</p>
+
+      <p>Si repetís <code>n</code> ensayos de Bernoulli <b>independientes</b> y todos tienen la <b>misma probabilidad <code>p</code></b>, el número total de éxitos <code>X</code> sigue una distribución <b>Binomial B(n, p)</b>:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Probabilidad Binomial</span>
+          <div class="f-eq">P(X=k) = C(n,k) · p<sup>k</sup> · (1−p)<sup>n−k</sup></div>
+          <p>Para <code>k = 0, 1, …, n</code>. Cuenta cuántas formas hay de ubicar <code>k</code> éxitos en <code>n</code> lugares.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Esperanza</span>
+          <div class="f-eq">E[X] = n · p</div>
+          <p>En <code>20.000</code> sachets con tasa <code>0,005</code>, esperás <code>100</code> defectuosos por lote.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Varianza</span>
+          <div class="f-eq">Var(X) = n · p · (1−p)</div>
+          <p>Siempre es menor que <code>E[X]</code> (porque <code>1−p &lt; 1</code>). Sirve para chequear el ajuste real.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Binomial B(10, p): cómo cambia la forma según p</span>
+        <svg viewBox="0 0 740 165" role="img" aria-label="Dos distribuciones binomiales con n igual a 10: a la izquierda con p=0,2 asimétrica hacia valores bajos, y a la derecha con p=0,5 simétrica centrada en 5">
+          <!-- Izquierda: B(10, 0.2) -->
+          <text x="178" y="20" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">B(n=10, p=0,2) → E[X]=2</text>
+          <line x1="40" y1="132" x2="320" y2="132" stroke="#161A22" stroke-width="1.2"/>
+          <!-- probs: 0.107, 0.268, 0.302, 0.201, 0.088, 0.026, 0.006 -> escala 300px -->
+          <rect x="48" y="100" width="18" height="32" rx="2" fill="#E0972E" opacity="0.8"/>
+          <rect x="72" y="52" width="18" height="80" rx="2" fill="#E0972E" opacity="0.8"/>
+          <rect x="96" y="41" width="18" height="91" rx="2" fill="#B57414"/>
+          <rect x="120" y="72" width="18" height="60" rx="2" fill="#E0972E" opacity="0.8"/>
+          <rect x="144" y="106" width="18" height="26" rx="2" fill="#E0972E" opacity="0.8"/>
+          <rect x="168" y="124" width="18" height="8" rx="2" fill="#E0972E" opacity="0.8"/>
+          <rect x="192" y="130" width="18" height="2" rx="1" fill="#E0972E" opacity="0.8"/>
+          <g font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C" text-anchor="middle">
+            <text x="57" y="148">0</text><text x="105" y="148">2</text><text x="153" y="148">4</text><text x="201" y="148">6</text><text x="249" y="148">8</text><text x="297" y="148">10</text>
+          </g>
+
+          <!-- Derecha: B(10, 0.5) -->
+          <text x="558" y="20" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">B(n=10, p=0,5) → E[X]=5</text>
+          <line x1="420" y1="132" x2="700" y2="132" stroke="#161A22" stroke-width="1.2"/>
+          <!-- probs: 0.001, 0.01, 0.044, 0.117, 0.205, 0.246, 0.205, 0.117, 0.044, 0.01, 0.001 -> escala 360px -->
+          <rect x="452" y="128" width="18" height="4" rx="1" fill="#3E8E5F" opacity="0.7"/>
+          <rect x="476" y="116" width="18" height="16" rx="2" fill="#3E8E5F" opacity="0.75"/>
+          <rect x="500" y="90" width="18" height="42" rx="2" fill="#3E8E5F" opacity="0.85"/>
+          <rect x="524" y="58" width="18" height="74" rx="2" fill="#3E8E5F"/>
+          <rect x="548" y="43" width="18" height="89" rx="2" fill="#2F6B47"/>
+          <rect x="572" y="58" width="18" height="74" rx="2" fill="#3E8E5F"/>
+          <rect x="596" y="90" width="18" height="42" rx="2" fill="#3E8E5F" opacity="0.85"/>
+          <rect x="620" y="116" width="18" height="16" rx="2" fill="#3E8E5F" opacity="0.75"/>
+          <rect x="644" y="128" width="18" height="4" rx="1" fill="#3E8E5F" opacity="0.7"/>
+          <g font-family="JetBrains Mono,monospace" font-size="10" fill="#4A4F5C" text-anchor="middle">
+            <text x="437" y="148">0</text><text x="485" y="148">2</text><text x="557" y="148">5</text><text x="629" y="148">8</text><text x="677" y="148">10</text>
+          </g>
+        </svg>
+        <figcaption class="figura-pie">En <code>planta/ensayo_film.csv</code> se prueban 40 lotes de <code>20.000</code> sachets para el proveedor A y 40 para el proveedor B.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Cargá <code>ensayo_film.csv</code>, calculá la tasa de defectuosos de los proveedores A y B y compará la varianza observada de <code>defectuosos</code> por lote contra la teórica <code>n·p·(1−p)</code>.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>En <code>ensayo_film.csv</code> cada lote tiene <code>n = 20.000</code> sachets y una tasa cerca de 0,4 %–0,5 %: ¿el histograma de defectuosos por lote va a ser una aguja pegada al cero o una campana centrada alrededor de 85–104?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Usá <b>Binomial B(n, p)</b> cuando fijás <code>n</code> ensayos independientes con tasa constante <code>p</code> y contás cuántos éxitos ocurren.</li>
+        <li><code>E[X] = n·p</code> y <code>Var(X) = n·p·(1−p)</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Geométrica y Pascal</p>
+    <h2>Cuántos ensayos hasta el k-ésimo defecto</h2>
+    <p class="section-lede">Ahora no fijamos cuántos sachets revisar: paramos recién cuando aparecen los defectos que buscamos.</p>
+
+    <div class="teoria">
+      <p>En una inspección de calidad en línea podés cambiar la pregunta: en vez de fijar <code>n = 20.000</code> sachets, mirás sachets de a uno hasta detectar el primer defecto —o hasta juntar <code>r</code> defectos para frenar y revisar la bobina.</p>
+
+      <div class="comparar">
+        <div class="lado bien">
+          <div class="lado-tit"><span>Geométrica (p)</span><span>hasta el 1.º éxito</span></div>
+          <p><code>P(X = k) = (1−p)<sup>k−1</sup> · p</code> para <code>k = 1, 2, …</code>. Su esperanza es <code>E[X] = 1/p</code> y su varianza <code>(1−p)/p²</code>. Tiene propiedad <b>sin memoria</b>: lo ya inspeccionado no cambia el próximo ensayo.</p>
+        </div>
+        <div class="lado bien" style="border-top-color:var(--amber);background:linear-gradient(180deg,var(--amber-soft) 0%,#fff 46px);">
+          <div class="lado-tit" style="color:#8A5A12;"><span>Pascal / Binomial neg. (r, p)</span><span>hasta el r-ésimo éxito</span></div>
+          <p><code>P(X = k) = C(k−1, r−1) · p<sup>r</sup> · (1−p)<sup>k−r</sup></code> para <code>k = r, r+1, …</code>. Es la suma de <code>r</code> geométricas independientes: <code>E[X] = r/p</code> y <code>Var(X) = r(1−p)/p²</code>.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Misma secuencia de ensayos, tres preguntas distintas</span>
+        <svg viewBox="0 0 740 148" role="img" aria-label="Secuencia de 10 sachets donde el 4to y el 9no tienen defecto: la Binomial cuenta defectos en una ventana fija de 10, la Geométrica se frena en el 4to y Pascal r igual 2 se frena en el 9no">
+          <text x="24" y="24" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#4A4F5C">SECUENCIA DE SACHETS REVISADOS UNO A UNO</text>
+          <!-- 10 cajas: x = 28 + i*68 -->
+          <g font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle">
+            <rect x="28" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="55" y="61" fill="#2F6B47">1 OK</text>
+            <rect x="96" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="123" y="61" fill="#2F6B47">2 OK</text>
+            <rect x="164" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="191" y="61" fill="#2F6B47">3 OK</text>
+            <rect x="232" y="40" width="54" height="34" rx="6" fill="#FBECE8" stroke="#C2412D" stroke-width="2"/><text x="259" y="61" font-weight="700" fill="#8E2B1C">4 DEF</text>
+            <rect x="300" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="327" y="61" fill="#2F6B47">5 OK</text>
+            <rect x="368" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="395" y="61" fill="#2F6B47">6 OK</text>
+            <rect x="436" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="463" y="61" fill="#2F6B47">7 OK</text>
+            <rect x="504" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="531" y="61" fill="#2F6B47">8 OK</text>
+            <rect x="572" y="40" width="54" height="34" rx="6" fill="#FBECE8" stroke="#C2412D" stroke-width="2"/><text x="599" y="61" font-weight="700" fill="#8E2B1C">9 DEF</text>
+            <rect x="640" y="40" width="54" height="34" rx="6" fill="#E1F0E5" stroke="#3E8E5F"/><text x="667" y="61" fill="#2F6B47">10 OK</text>
+          </g>
+
+          <!-- Anotaciones abajo -->
+          <line x1="259" y1="78" x2="259" y2="96" stroke="#C2412D" stroke-width="1.6"/>
+          <text x="259" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">Geométrica: X = 4</text>
+
+          <line x1="599" y1="78" x2="599" y2="96" stroke="#8A5A12" stroke-width="1.6"/>
+          <text x="599" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">Pascal (r=2): X = 9</text>
+
+          <line x1="28" y1="130" x2="694" y2="130" stroke="#2F6B47" stroke-width="1.6"/>
+          <text x="361" y="144" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">Binomial (n=10 fijo): K = 2 defectos</text>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Con la tasa del proveedor A en <code>ensayo_film.csv</code> (<code>p ≈ 0,00518</code>), calculá cuántos sachets se espera revisar hasta el 1.º y hasta el 3.º defecto y verificalo simulando.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si ya revisaste 150 sachets seguidos sin encontrar defectos, ¿cambia la probabilidad del próximo bajo un modelo geométrico? ¿Y en la planta real si una bobina entera vino fallada?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Geométrica(<code>p</code>): ensayos hasta el primer éxito (<code>E[X] = 1/p</code>, sin memoria).</li>
+        <li>Pascal / Binomial negativa(<code>r, p</code>): ensayos hasta el <code>r</code>-ésimo éxito (<code>E[X] = r/p</code>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Poisson y mapa de elección</p>
+    <h2>Eventos en el tiempo o el espacio</h2>
+    <p class="section-lede">Cuando no hay un número fijo de intentos sino un intervalo continuo (una semana, un turno, un litro), entra en escena Poisson.</p>
+
+    <div class="teoria">
+      <p>El modelo de <b>Poisson(λ)</b> cuenta cuántas veces ocurre un evento independiente a una tasa promedio constante <code>λ</code> por intervalo de tiempo o espacio (<code>k = 0, 1, 2, …</code>). Tiene una firma inconfundible: su esperanza y su varianza valen exactamente lo mismo.</p>
+
+      <div class="formula">P(X = k) = (e<sup>−λ</sup> · λ<sup>k</sup>) / k! &nbsp;&nbsp;·&nbsp;&nbsp; E[X] = λ &nbsp;&nbsp;·&nbsp;&nbsp; Var(X) = λ</div>
+
+      <p><b>La prueba de la varianza:</b> si observás conteos semanales y la varianza muestral es mucho mayor que la media (<b>sobredispersión</b>), la tasa <code>λ</code> probablemente no es constante (por ejemplo, cambia por un brote o por desgaste de una máquina).</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Mapa de decisión: ¿qué modelo discreto elegir?</span>
+        <svg viewBox="0 0 740 205" role="img" aria-label="Mapa de cuatro modelos discretos: Binomial si n es fijo, Geométrica hasta primer éxito, Pascal hasta r éxitos, y Poisson para conteos en tiempo o espacio sin n fijo">
+          <rect x="16" y="18" width="166" height="168" rx="12" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="99" y="44" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Binomial</text>
+          <text x="99" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">B(n, p)</text>
+          <text x="99" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Fijás n ensayos</text>
+          <text x="99" y="109" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Contás éxitos k</text>
+          <text x="99" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F6B47">E = np · V &lt; E</text>
+          <text x="99" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: sachets/lote</text>
+
+          <rect x="196" y="18" width="166" height="168" rx="12" fill="#E3EDF8" stroke="#4A82C6" stroke-width="1.5"/>
+          <text x="279" y="44" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Geométrica</text>
+          <text x="279" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F5F95">Geo(p)</text>
+          <text x="279" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Fijás 1 éxito</text>
+          <text x="279" y="109" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Contás ensayos k</text>
+          <text x="279" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F5F95">E = 1/p</text>
+          <text x="279" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: hasta 1.º falla</text>
+
+          <rect x="376" y="18" width="166" height="168" rx="12" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="459" y="44" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Pascal</text>
+          <text x="459" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">BN(r, p)</text>
+          <text x="459" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Fijás r éxitos</text>
+          <text x="459" y="109" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Contás ensayos k</text>
+          <text x="459" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8A5A12">E = r/p</text>
+          <text x="459" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: hasta 3.º falla</text>
+
+          <rect x="556" y="18" width="168" height="168" rx="12" fill="#FAF8F5" stroke="#161A22" stroke-width="1.5"/>
+          <text x="640" y="44" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Poisson</text>
+          <text x="640" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#161A22">Pois(λ)</text>
+          <text x="640" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Intervalo continuo</text>
+          <text x="640" y="109" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#161A22">Sin n fijo</text>
+          <text x="640" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#161A22">E = λ · V = λ</text>
+          <text x="640" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: fallas/semana</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs">
+        <button type="button" class="demo-tab active" data-tab="binom">Binomial B(n, p)</button>
+        <button type="button" class="demo-tab" data-tab="pascal">Pascal / Geométrica</button>
+        <button type="button" class="demo-tab" data-tab="pois">Poisson(λ)</button>
+      </div>
+      <div class="demo-body active" id="tab-binom">
+        <div class="demo-controls">
+          <label for="u5-bn"><span>Ensayos n = <b id="u5-bn-v">20</b></span><input type="range" id="u5-bn" min="5" max="45" value="20"></label>
+          <label for="u5-bp"><span>Probabilidad p = <b id="u5-bp-v">0,25</b></span><input type="range" id="u5-bp" min="0.05" max="0.90" step="0.01" value="0.25"></label>
+        </div>
+      </div>
+      <div class="demo-body" id="tab-pascal">
+        <div class="demo-controls">
+          <label for="u5-pr"><span>Éxitos objetivo r = <b id="u5-pr-v">3</b> <span id="u5-pr-tag">(Pascal)</span></span><input type="range" id="u5-pr" min="1" max="6" value="3"></label>
+          <label for="u5-pp"><span>Probabilidad p = <b id="u5-pp-v">0,30</b></span><input type="range" id="u5-pp" min="0.10" max="0.75" step="0.01" value="0.30"></label>
+        </div>
+      </div>
+      <div class="demo-body" id="tab-pois">
+        <div class="demo-controls">
+          <label for="u5-pl"><span>Tasa promedio λ = <b id="u5-pl-v">3,05</b></span><input type="range" id="u5-pl" min="0.3" max="10.0" step="0.05" value="3.05"></label>
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+          <button type="button" class="btn" data-lam="0.44">ENV-1 (λ=0,44)</button>
+          <button type="button" class="btn" data-lam="1.21">Mastitis/sem (λ=1,21)</button>
+          <button type="button" class="btn" data-lam="3.05">Todas fallas/sem (λ=3,05)</button>
+        </div>
+      </div>
+      <div style="padding:0 30px 28px;">
+        <svg id="u5-svg" viewBox="0 0 640 225" width="100%" role="img" aria-label="Gráfico de barras de la distribución discreta seleccionada" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Esperanza E[X]</span><span class="s-val" id="u5-ex">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Varianza Var(X)</span><span class="s-val" id="u5-vx">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Desvío σ</span><span class="s-val" id="u5-sx">-</span></div>
+        </div>
+        <p class="demo-caption" id="u5-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Compará los conteos semanales por equipo en <code>fallas_equipos.csv</code> y los casos semanales de <code>mastitis clínica</code> en <code>sanidad.csv</code> contra un modelo de Poisson (mirando media vs varianza).</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>En <code>fallas_equipos.csv</code>, ¿en qué equipo esperás que la varianza semanal sea mucho mayor que la media (sobredispersión) y se aparte más de un Poisson puro?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Poisson(<code>λ</code>) modela conteos en un intervalo continuo con tasa constante; su sello es <code>E[X] = Var(X) = λ</code>.</li>
+        <li>Si la varianza muestral supera por mucho a la media, sospechá tasa variable o eventos agrupados (sobredispersión).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Auditar qué modelo discreto eligió el agente</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Tengo tres preguntas sobre Lácteos del Arroyo: (1) cantidad de defectuosos en un lote de 20.000 sachets de ensayo_film.csv; (2) cuántos sachets revisar hasta encontrar el 3.º defecto; (3) cantidad de fallas por semana de ENV-1 y ENV-2 en fallas_equipos.csv. Proponé el modelo discreto para cada caso y verificá los supuestos con los datos.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Eligió <b>Binomial</b> para (1), <b>Pascal</b> para (2) y <b>Poisson</b> para (3)?</li>
+            <li>¿Chequeó <code>media ≈ varianza</code> en los conteos semanales de <code>ENV-1</code> vs <code>ENV-2</code>?</li>
+            <li>¿Advirtió si en <code>ENV-2</code> o en mastitis clínica hay sobredispersión respecto del Poisson teórico?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Modelar un conteo de tu negocio</h2>
+      <p>Elegí una variable de conteo de tu dataset (defectos por lote, reclamos diarios, tickets por hora, intentos hasta cerrar una operación). Definí <code>X</code>, elegí entre Binomial, Geométrica, Pascal o Poisson, estimá su parámetro con tus datos y comprobá si la varianza real se parece a la que predice el modelo.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook analizás <code>ensayo_film.csv</code> con Binomial y Pascal, y ponés a prueba el modelo de Poisson sobre <code>fallas_equipos.csv</code> y <code>sanidad.csv</code>.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u5/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u5.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u5.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var mode = "binom";
+  var tabs = document.querySelectorAll("#demo .demo-tab");
+  var bodies = {
+    binom: document.getElementById("tab-binom"),
+    pascal: document.getElementById("tab-pascal"),
+    pois: document.getElementById("tab-pois")
+  };
+  var sBn = document.getElementById("u5-bn"), sBp = document.getElementById("u5-bp");
+  var sPr = document.getElementById("u5-pr"), sPp = document.getElementById("u5-pp");
+  var sPl = document.getElementById("u5-pl");
+  var svg = document.getElementById("u5-svg");
+  var elEx = document.getElementById("u5-ex"), elVx = document.getElementById("u5-vx"), elSx = document.getElementById("u5-sx");
+  var cap = document.getElementById("u5-cap");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function comb(n, k) {
+    if (k < 0 || k > n) return 0;
+    k = Math.min(k, n - k);
+    var res = 1;
+    for (var i = 1; i <= k; i++) res = res * (n - k + i) / i;
+    return res;
+  }
+
+  function add(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function draw() {
+    var probs = [];
+    var ex = 0, vx = 0, note = "";
+
+    if (mode === "binom") {
+      var n = parseInt(sBn.value, 10);
+      var p = parseFloat(sBp.value);
+      document.getElementById("u5-bn-v").textContent = n;
+      document.getElementById("u5-bp-v").textContent = fmt(p, 2);
+      for (var k = 0; k <= n; k++) {
+        probs.push({ k: k, p: comb(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k) });
+      }
+      ex = n * p; vx = n * p * (1 - p);
+      note = "<b>Binomial B(" + n + "; " + fmt(p, 2) + "):</b> notá que Var(X) = " + fmt(vx, 2) + " siempre es menor que E[X] = " + fmt(ex, 2) + ".";
+    } else if (mode === "pascal") {
+      var r = parseInt(sPr.value, 10);
+      var pp = parseFloat(sPp.value);
+      document.getElementById("u5-pr-v").textContent = r;
+      document.getElementById("u5-pr-tag").textContent = r === 1 ? "(Geométrica)" : "(Pascal)";
+      document.getElementById("u5-pp-v").textContent = fmt(pp, 2);
+      ex = r / pp; vx = r * (1 - pp) / (pp * pp);
+      var kMax = Math.min(80, Math.max(20, Math.ceil(ex + 3.5 * Math.sqrt(vx))));
+      for (var kp = r; kp <= kMax; kp++) {
+        var pk = comb(kp - 1, r - 1) * Math.pow(pp, r) * Math.pow(1 - pp, kp - r);
+        probs.push({ k: kp, p: pk });
+      }
+      note = r === 1
+        ? "<b>Geométrica(" + fmt(pp, 2) + "):</b> la barra más alta siempre está en k = 1, aunque el promedio sea " + fmt(ex, 1) + " ensayos."
+        : "<b>Pascal(r=" + r + "; p=" + fmt(pp, 2) + "):</b> X arranca en k = " + r + " (imposible lograr " + r + " éxitos en menos ensayos).";
+    } else {
+      var lam = parseFloat(sPl.value);
+      document.getElementById("u5-pl-v").textContent = fmt(lam, 2);
+      ex = lam; vx = lam;
+      var kMaxP = Math.max(10, Math.ceil(lam + 4 * Math.sqrt(lam)));
+      var fact = 1;
+      for (var kl = 0; kl <= kMaxP; kl++) {
+        if (kl > 0) fact *= kl;
+        probs.push({ k: kl, p: Math.exp(-lam) * Math.pow(lam, kl) / fact });
+      }
+      note = "<b>Poisson(λ=" + fmt(lam, 2) + "):</b> E[X] y Var(X) valen exactamente " + fmt(lam, 2) + ".";
+    }
+
+    elEx.textContent = fmt(ex, 2);
+    elVx.textContent = fmt(vx, 2);
+    elSx.textContent = fmt(Math.sqrt(vx), 2);
+    cap.innerHTML = note;
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var top = 0;
+    for (var i = 0; i < probs.length; i++) if (probs[i].p > top) top = probs[i].p;
+    top = Math.max(top * 1.15, 0.05);
+
+    var x0 = 50, x1 = 620, yb = 190, yt = 22;
+    var w = (x1 - x0) / probs.length;
+    add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    add("text", { x: x0 - 6, y: yb + 4, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, fill: "#4A4F5C" }, "0");
+    add("text", { x: x0 - 6, y: yt + 4, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, fill: "#4A4F5C" }, fmt(top, 2));
+
+    var stepLbl = Math.max(1, Math.ceil(probs.length / 12));
+    for (var b = 0; b < probs.length; b++) {
+      var h = (yb - yt) * probs[b].p / top;
+      var bx = x0 + b * w;
+      add("rect", { x: bx + 1, y: yb - h, width: Math.max(w - 2, 1.5), height: h, rx: w > 10 ? 2 : 0, fill: "#3E8E5F" });
+      if (b % stepLbl === 0) {
+        add("text", { x: bx + w / 2, y: 208, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, fill: "#4A4F5C" }, String(probs[b].k));
+      }
+    }
+    // Línea de esperanza
+    var kMin = probs[0].k;
+    var exPos = x0 + (ex - kMin + 0.5) * w;
+    if (exPos >= x0 && exPos <= x1) {
+      add("line", { x1: exPos, y1: yt, x2: exPos, y2: yb, stroke: "#E0972E", "stroke-width": 2.2, "stroke-dasharray": "4 3" });
+      add("text", { x: Math.min(exPos + 4, x1 - 45), y: yt + 12, "font-family": "JetBrains Mono,monospace", "font-size": 10.5, "font-weight": 700, fill: "#8A5A12" }, "E[X]=" + fmt(ex, 2));
+    }
+  }
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener("click", function () {
+      mode = this.getAttribute("data-tab");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === this);
+      for (var k in bodies) bodies[k].classList.toggle("active", k === mode);
+      draw();
+    });
+  }
+
+  [sBn, sBp, sPr, sPp, sPl].forEach(function (el) { el.addEventListener("input", draw); });
+  var lamBtns = document.querySelectorAll("#tab-pois [data-lam]");
+  for (var lb = 0; lb < lamBtns.length; lb++) {
+    lamBtns[lb].addEventListener("click", function () {
+      sPl.value = this.getAttribute("data-lam");
+      draw();
+    });
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>

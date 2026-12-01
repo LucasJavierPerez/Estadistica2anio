@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 2 — Medidas descriptivas y EDA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;}
+.demo-controls label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;flex:1;min-width:220px;font-family:'JetBrains Mono',monospace;font-size:13px;}
+.demo-controls input[type="range"]{flex:1;min-width:120px;accent-color:var(--acento);}
+.demo-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--ink);margin-top:2px;}
+.stat-box.alerta{background:var(--rojo-soft);border-color:rgba(194,65,45,0.35);}
+.stat-box.alerta .s-val{color:var(--rojo-ink);}
+.stat-box.robusta{background:var(--sage-soft);border-color:rgba(62,142,95,0.4);}
+.stat-box.robusta .s-val{color:#255A3B;}
+@media (max-width:600px){.demo-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 2</span>
+    <h1>Medidas descriptivas y EDA</h1>
+    <p class="lede">Resumir miles de filas con pocos números —y detectar cuándo un promedio engaña, dónde hay valores extremos y qué errores esconde una tabla cruda.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tambo</span>
+      <span class="semanas">Semanas 5–8</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Medidas de posición</p>
+    <h2>Dónde está el centro (y qué lo empuja)</h2>
+    <p class="section-lede">Un promedio resume en un número, pero no siempre cuenta la historia del dato típico.</p>
+
+    <div class="teoria">
+      <p>Las <b>medidas de posición</b> ubican dónde se concentran las observaciones o qué valor marca un corte en la distribución ordenada. Las tres medidas de tendencia central más usadas son la <b>media</b>, la <b>mediana</b> y la <b>moda</b>; para describir tramos se suman los <b>cuartiles</b> y los <b>percentiles</b>.</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Media aritmética</span>
+          <div class="f-eq">x̄ = (Σ x<sub>i</sub>) / n</div>
+          <p>Reparte el total en partes iguales. Usa todos los valores, así que un dato extremo la arrastra.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Mediana (Me)</span>
+          <div class="f-eq">valor al 50 % ordenado</div>
+          <p>Deja la mitad de los datos por debajo y la mitad por encima. Es <b>robusta</b> frente a valores extremos.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Cuartiles y percentiles</span>
+          <div class="f-eq">Q<sub>1</sub> (25%) · Q<sub>2</sub> (50%) · Q<sub>3</sub> (75%)</div>
+          <p>Dividen los datos ordenados en cuatro partes iguales. El percentil <code>P<sub>k</sub></code> deja al <code>k %</code> por debajo.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo ilustrativo (9 vacas): la media se deja arrastrar; la mediana resiste</span>
+        <svg viewBox="0 0 740 215" role="img" aria-label="Dos rectas numéricas con 9 vacas: al cambiar un valor de 26 a 71 litros, la mediana queda fija en 22 mientras la media salta de 22 a 27 litros">
+          <!-- Caso A: sin extremo -->
+          <text x="24" y="24" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">SIN VALOR EXTREMO (18 a 26 L)</text>
+          <line x1="24" y1="64" x2="716" y2="64" stroke="#C9C4BA" stroke-width="2"/>
+          <!-- Escala: x = 36 + (v - 16) * 11.5 -->
+          <g fill="#3E8E5F" stroke="#161A22" stroke-width="1.2">
+            <circle cx="59" cy="64" r="5"/>
+            <circle cx="70.5" cy="64" r="5"/>
+            <circle cx="82" cy="64" r="5"/>
+            <circle cx="93.5" cy="64" r="5"/>
+            <circle cx="105" cy="64" r="5.5"/>
+            <circle cx="116.5" cy="64" r="5"/>
+            <circle cx="128" cy="64" r="5"/>
+            <circle cx="139.5" cy="64" r="5"/>
+            <circle cx="151" cy="64" r="5"/>
+          </g>
+          <line x1="105" y1="42" x2="105" y2="88" stroke="#161A22" stroke-width="2.2"/>
+          <text x="166" y="54" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#161A22">Me = 22,0 L</text>
+          <text x="166" y="74" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#2F6B47">x̄ = 22,0 L (coinciden)</text>
+
+          <!-- Separador -->
+          <line x1="24" y1="106" x2="716" y2="106" stroke="rgba(22,26,34,0.12)" stroke-dasharray="4 4"/>
+
+          <!-- Caso B: 26 reemplazado por 71 -->
+          <text x="24" y="128" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8E2B1C">CON UN ERROR DE CARGA (26 L pasa a 71 L)</text>
+          <line x1="24" y1="168" x2="716" y2="168" stroke="#C9C4BA" stroke-width="2"/>
+          <g fill="#3E8E5F" stroke="#161A22" stroke-width="1.2">
+            <circle cx="59" cy="168" r="5"/>
+            <circle cx="70.5" cy="168" r="5"/>
+            <circle cx="82" cy="168" r="5"/>
+            <circle cx="93.5" cy="168" r="5"/>
+            <circle cx="105" cy="168" r="5.5"/>
+            <circle cx="116.5" cy="168" r="5"/>
+            <circle cx="128" cy="168" r="5"/>
+            <circle cx="139.5" cy="168" r="5"/>
+          </g>
+          <!-- Extremo 71 -> x = 36 + (71-16)*11.5 = 668.5 -->
+          <circle cx="668.5" cy="168" r="6.5" fill="#C2412D" stroke="#161A22" stroke-width="1.4"/>
+          <text x="668.5" y="154" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8E2B1C">71 L</text>
+
+          <!-- Mediana fija en 22 (x=105) -->
+          <line x1="105" y1="145" x2="105" y2="192" stroke="#2F6B47" stroke-width="2.5"/>
+          <text x="105" y="206" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">Me = 22,0 L (no se movió)</text>
+
+          <!-- Media desplazada a 27 (x = 36 + 11*11.5 = 162.5) -->
+          <line x1="162.5" y1="145" x2="162.5" y2="192" stroke="#C2412D" stroke-width="2.5"/>
+          <path d="M 110 148 L 158 148" stroke="#C2412D" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="234" y="152" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#8E2B1C">x̄ = 27,0 L (+5 L arrastrada)</text>
+        </svg>
+        <figcaption class="figura-pie">La media actúa como centro de equilibrio físico: un solo registro alejado la mueve hacia su lado, aunque las otras ocho vacas no hayan cambiado.</figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Cuándo conviene la media</h3><span class="pill">simétricas</span></div>
+          <p>Cuando los datos no tienen colas largas ni valores extremos y te interesa el total repartido (por ejemplo, <code>litros_dia</code> en el control lechero: media <code>21,57 L</code> y mediana <code>21,40 L</code>, casi idénticas).</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Moda y mediana</h3><span class="pill amber">robustas</span></div>
+          <p>La <b>moda</b> es el valor más frecuente (la única medida de centro que funciona con variables nominales, como la raza). La <b>mediana</b> resume mejor el caso típico cuando hay asimetría fuerte o outliers.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Cargá <code>control_lechero.csv</code> limpio y calculá la media, la mediana y los cuartiles de <code>litros_dia</code> y <code>rcs_miles_ml</code>.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de calcular</span>
+      <p>Antes de calcular: ¿la media del RCS va a dar mayor, menor o parecida a la mediana?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Media (<code>x̄</code>): usa todos los valores, sensible a extremos. Mediana (<code>Me</code>): valor central ordenado, robusta.</li>
+        <li>Moda (<code>Mo</code>): el valor más frecuente; sirve también para categorías.</li>
+        <li>Cuartiles (<code>Q₁, Q₂, Q₃</code>) y percentiles (<code>Pₖ</code>) ubican cada observación dentro de la distribución ordenada.</li>
+        <li>Si media y mediana se separan mucho, desconfiá de usar solo el promedio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Medidas de dispersión</p>
+    <h2>Mismo centro, distinta realidad</h2>
+    <p class="section-lede">Dos rodeos pueden dar 21,6 litros promedio y comportarse de manera opuesta según cuánto se desparramen las vacas.</p>
+
+    <div class="teoria">
+      <p>La posición no alcanza: necesitamos medir qué tan alejados están los datos respecto del centro o entre sí.</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Desvío estándar (s)</span>
+          <div class="f-eq">s = √[ Σ(x<sub>i</sub> − x̄)² / (n − 1) ]</div>
+          <p>Distancia típica a la media, en las mismas unidades que la variable. Su cuadrado es la <b>varianza</b> (<code>s²</code>).</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Coef. de variación (CV)</span>
+          <div class="f-eq">CV = (s / x̄) · 100 %</div>
+          <p>Sin unidades. Permite comparar la variabilidad relativa de variables medidas en distintas escalas.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Rango intercuartílico</span>
+          <div class="f-eq">IQR = Q<sub>3</sub> − Q<sub>1</sub></div>
+          <p>Ancho del 50 % central de los datos. Frente al <b>rango</b> (<code>máx − mín</code>), el IQR no se rompe por un outlier.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Misma media (21,6 L), distinta dispersión</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Comparación de dos distribuciones con media 21,6 L: una muy concentrada con desvío 2,1 L y otra dispersa con desvío 6,2 L como El Ombú">
+          <!-- Eje común -->
+          <line x1="48" y1="158" x2="692" y2="158" stroke="#161A22" stroke-width="1.3"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C" text-anchor="middle">
+            <text x="80" y="176">5 L</text>
+            <text x="225" y="176">15 L</text>
+            <text x="321" y="176" font-weight="700" fill="#161A22">21,6 L (x̄)</text>
+            <text x="442" y="176">30 L</text>
+            <text x="659" y="176">45 L</text>
+          </g>
+          <!-- Línea de media común -->
+          <line x1="321" y1="16" x2="321" y2="158" stroke="#161A22" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+          <!-- Curva concentrada (s = 2.1 L) -->
+          <path d="M 240 158 C 275 158, 290 34, 321 34 C 352 34, 367 158, 402 158" fill="#E1F0E5" fill-opacity="0.7" stroke="#2F6B47" stroke-width="2.4"/>
+          <rect x="430" y="28" width="256" height="44" rx="8" fill="#E1F0E5" stroke="#3E8E5F"/>
+          <text x="444" y="47" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">Rodeo parejo</text>
+          <text x="444" y="63" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#161A22">s = 2,1 L · CV = 9,7 %</text>
+
+          <!-- Curva dispersa (s = 6.2 L como El Ombú) -->
+          <path d="M 92 158 C 175 156, 238 92, 321 92 C 404 92, 470 154, 645 158" fill="#FBEFD9" fill-opacity="0.6" stroke="#B57414" stroke-width="2.4"/>
+          <rect x="430" y="86" width="256" height="44" rx="8" fill="#FBEFD9" stroke="#E0972E"/>
+          <text x="444" y="105" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">El Ombú (litros_dia)</text>
+          <text x="444" y="121" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#161A22">s = 6,17 L · CV = 28,6 % · IQR = 9,5</text>
+        </svg>
+        <figcaption class="figura-pie">Comparar solo medias oculta cuánta heterogeneidad hay adentro. Por eso toda medida de posición se acompaña con una medida de dispersión.</figcaption>
+      </figure>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Sensibles a extremos</span><span>rango · s · CV</span></div>
+          <p>El <b>rango</b> depende solo de dos datos (mínimo y máximo). El <b>desvío estándar</b> eleva las distancias al cuadrado, así que un valor diez veces mayor pesa muchísimo.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Robusta</span><span>IQR = Q₃ − Q₁</span></div>
+          <p>Ignora el 25 % más bajo y el 25 % más alto. Para variables muy asimétricas, el par coherente es <b>mediana + IQR</b>, no media + desvío.</p>
+        </div>
+      </div>
+
+      <p><b>Para qué sirve el CV:</b> en <code>control_lechero.csv</code>, <code>proteina_pct</code> tiene <code>s = 0,21 %</code> y <code>litros_dia</code> tiene <code>s = 6,17 L</code>. Como están en unidades distintas, no podés comparar <code>0,21</code> con <code>6,17</code> directo; con el CV sí: <code>proteina_pct</code> varía <b>6,33 %</b> respecto de su media (<code>3,37 %</code>), mientras que <code>litros_dia</code> varía <b>28,63 %</b>.</p>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Simulador: outlier en acción</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Muestra de 15 vacas (14 registros reales entre 14,6 y 26,4 L + 1 registro que vos movés). Probá arrastrar ese registro a un error de carga para ver qué medidas cambian y cuáles resisten.</p>
+        <div class="demo-controls">
+          <label for="u2-slider">
+            <span>Vaca #15 = <b id="u2-val">24,0</b> L</span>
+            <input type="range" id="u2-slider" min="10" max="275" step="0.5" value="24">
+          </label>
+          <button type="button" class="btn" id="u2-reset">Normal (24 L)</button>
+          <button type="button" class="btn" id="u2-typo">Error carga (271 L)</button>
+        </div>
+        <svg id="u2-svg" viewBox="0 0 640 165" width="100%" role="img" aria-label="Gráfico interactivo de puntos y boxplot comparando media y mediana al mover un valor extremo" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box alerta"><span class="s-lbl">Media (x̄)</span><span class="s-val" id="u2-mean">-</span></div>
+          <div class="stat-box robusta"><span class="s-lbl">Mediana (Me)</span><span class="s-val" id="u2-med">-</span></div>
+          <div class="stat-box alerta"><span class="s-lbl">Desvío (s)</span><span class="s-val" id="u2-std">-</span></div>
+          <div class="stat-box robusta"><span class="s-lbl">IQR (Q₃ − Q₁)</span><span class="s-val" id="u2-iqr">-</span></div>
+        </div>
+        <p class="demo-caption" id="u2-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Calculá rango, desvío estándar, CV e IQR para <code>litros_dia</code>, <code>grasa_pct</code> y <code>proteina_pct</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué <code>proteina_pct</code> tiene un desvío estándar de apenas 0,21 y <code>litros_dia</code> de 6,17, pero solo el CV te deja comparar cuál varía más en términos relativos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>s</code> y <code>s²</code> miden dispersión respecto de la media; <code>IQR = Q₃ − Q₁</code> mide el 50 % central y es robusta.</li>
+        <li>El <b>CV = s / x̄</b> es adimensional y permite comparar variables con distinta escala o unidad.</li>
+        <li>Regla práctica: <b>media + desvío</b> cuando hay simetría; <b>mediana + IQR</b> cuando hay asimetría o outliers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Forma y valores atípicos</p>
+    <h2>Colas largas, picos y la regla 1,5 × IQR</h2>
+    <p class="section-lede">No todas las distribuciones son campanas simétricas, y no todo punto alejado es un error para borrar.</p>
+
+    <div class="teoria">
+      <p>Además de dónde está el centro y cuánto se dispersan los datos, importa la <b>forma</b>:</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Tres formas de asimetría (sesgo)</span>
+        <svg viewBox="0 0 740 165" role="img" aria-label="Tres curvas mostrando asimetría negativa con media menor a mediana, simétrica con media igual a mediana, y asimetría positiva con media mayor a mediana">
+          <!-- 1: Negativa -->
+          <line x1="20" y1="120" x2="220" y2="120" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 30 120 C 75 119, 125 98, 155 44 C 175 18, 195 45, 210 120" fill="#E3EDF8" stroke="#4A82C6" stroke-width="2.2"/>
+          <line x1="145" y1="44" x2="145" y2="120" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="165" y1="30" x2="165" y2="120" stroke="#2F6B47" stroke-width="2.2"/>
+          <text x="120" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F5F95">Asimetría negativa (&lt; 0)</text>
+          <text x="120" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#161A22">cola izquierda · x̄ &lt; Me</text>
+
+          <!-- 2: Simétrica -->
+          <line x1="270" y1="120" x2="470" y2="120" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 285 120 C 325 118, 340 28, 370 28 C 400 28, 415 118, 455 120" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="2.2"/>
+          <line x1="370" y1="28" x2="370" y2="120" stroke="#161A22" stroke-width="2.2"/>
+          <text x="370" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">Simétrica (≈ 0)</text>
+          <text x="370" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#161A22">balanceada · x̄ ≈ Me</text>
+
+          <!-- 3: Positiva -->
+          <line x1="520" y1="120" x2="720" y2="120" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 530 120 C 545 45, 565 18, 585 44 C 615 98, 665 119, 710 120" fill="#FBEFD9" stroke="#E0972E" stroke-width="2.2"/>
+          <line x1="575" y1="30" x2="575" y2="120" stroke="#2F6B47" stroke-width="2.2"/>
+          <line x1="595" y1="44" x2="595" y2="120" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="620" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">Asimetría positiva (&gt; 0)</text>
+          <text x="620" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#161A22">cola derecha · x̄ &gt; Me</text>
+
+          <text x="370" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Línea verde sólida = Mediana (Me) · Línea roja punteada = Media (x̄)</text>
+        </svg>
+      </figure>
+
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Curtosis (peso de las colas)</h3><span class="pill">exceso</span></div>
+          <p>Mide si los datos tienen colas más pesadas que una campana normal (<b>curtosis &gt; 0</b>, muchos valores cerca del centro y algunos muy extremos) o hombros anchos y colas livianas (<b>curtosis &lt; 0</b>, como <code>dias_en_leche</code>, con exceso <code>−1,09</code> porque las vacas se reparten parejo a lo largo de la lactancia).</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Regla de Tukey (1,5 × IQR)</h3><span class="pill rojo">outliers</span></div>
+          <p>Un dato es candidato a <b>outlier</b> si cae por debajo de <code>Q₁ − 1,5·IQR</code> o por encima de <code>Q₃ + 1,5·IQR</code>. Los bigotes del boxplot se frenan en la observación más extrema que todavía entra dentro de esas cercas.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Cómo traza el boxplot las cercas 1,5 × IQR</span>
+        <svg viewBox="0 0 740 155" role="img" aria-label="Boxplot mostrando Q1, mediana, Q3, bigotes dentro de las cercas Q1 menos 1,5 IQR y Q3 más 1,5 IQR, y puntos fuera de la cerca como outliers">
+          <line x1="40" y1="120" x2="700" y2="120" stroke="#C9C4BA" stroke-width="1.4"/>
+          <!-- Cercas teóricas -->
+          <line x1="90" y1="30" x2="90" y2="120" stroke="#C2412D" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="560" y1="30" x2="560" y2="120" stroke="#C2412D" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="90" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">Q₁ − 1,5·IQR</text>
+          <text x="560" y="22" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">Q₃ + 1,5·IQR</text>
+
+          <!-- Bigotes y caja -->
+          <line x1="130" y1="78" x2="250" y2="78" stroke="#161A22" stroke-width="2"/>
+          <line x1="130" y1="64" x2="130" y2="92" stroke="#161A22" stroke-width="2"/>
+          <rect x="250" y="50" width="160" height="56" rx="5" fill="#E1F0E5" stroke="#2F6B47" stroke-width="2.2"/>
+          <line x1="315" y1="50" x2="315" y2="106" stroke="#161A22" stroke-width="3"/>
+          <line x1="410" y1="78" x2="515" y2="78" stroke="#161A22" stroke-width="2"/>
+          <line x1="515" y1="64" x2="515" y2="92" stroke="#161A22" stroke-width="2"/>
+
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#161A22" text-anchor="middle">
+            <text x="250" y="138">Q₁</text>
+            <text x="315" y="138" font-weight="700">Me</text>
+            <text x="410" y="138">Q₃</text>
+          </g>
+          <text x="362" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="#2F6B47">IQR</text>
+
+          <!-- Outliers -->
+          <circle cx="605" cy="78" r="5.5" fill="#FBECE8" stroke="#C2412D" stroke-width="2"/>
+          <circle cx="655" cy="78" r="5.5" fill="#FBECE8" stroke="#C2412D" stroke-width="2"/>
+          <text x="630" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8E2B1C">Outliers</text>
+        </svg>
+        <figcaption class="figura-pie">Que un punto caiga afuera de la cerca es una <b>señal de alerta</b>, no una orden automática de borrado: primero se averigua por qué está ahí.</figcaption>
+      </figure>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>Error de carga</span><span>corregir o descartar</span></div>
+          <p>En <code>crudo/tambo/control_lechero.csv</code> aparece una vaca con <b>271 L/día</b> (y otras con 205 y 270 L). Ninguna vaca da 271 litros en un día: falta una coma decimal (27,1 L) o es un error de tipeo.</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>Fenómeno real</span><span>conservar y explicar</span></div>
+          <p>En <code>agro/campanas.csv</code>, el lote <code>L04</code> de maíz en <code>2020/21</code> tuvo <code>773 mm</code> de lluvia y rindió apenas <b>3.811 kg/ha</b> (el resto rindió ~9.500). La columna <code>observaciones</code> explica por qué: <b>granizo</b>.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Calculá asimetría, curtosis y la cantidad de outliers según <code>1,5 × IQR</code> en <code>control_lechero.csv</code>, y revisá las filas con <code>observaciones</code> no vacías en <code>agro/campanas.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si eliminaras automáticamente todo punto fuera de <code>1,5 × IQR</code>, ¿qué estarías borrando en el campo y qué estarías corrigiendo en el tambo?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Asimetría positiva: cola larga a la derecha y <code>x̄ &gt; Me</code>. Asimetría negativa: cola a la izquierda y <code>x̄ &lt; Me</code>.</li>
+        <li>La regla <code>1,5 × IQR</code> marca candidatos a outliers, pero no distingue errores de hechos reales.</li>
+        <li>Antes de borrar un valor atípico, revisá el contexto y las columnas de notas o dominio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Análisis exploratorio (EDA)</p>
+    <h2>Mirar la tabla antes de sacar conclusiones</h2>
+    <p class="section-lede">Un buen EDA revisa primero la salud del archivo —faltantes visibles y ocultos, duplicados, formatos— y recién después mira distribuciones y cruces.</p>
+
+    <div class="teoria">
+      <p>Cuando te pasan un CSV, antes de ajustar cualquier modelo conviene seguir un orden fijo:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">1. Estructura y tipos</h3><span class="pill">shape · dtypes</span></div>
+          <p>¿Cuántas filas y columnas hay? ¿Las fechas entraron como fecha o como texto? ¿Hay formatos mezclados?</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">2. Faltantes y duplicados</h3><span class="pill amber">visibles y ocultos</span></div>
+          <p>Contar <code>NaN</code>, buscar filas repetidas y chequear huecos en el calendario que <code>isna()</code> no detecta.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">3. Rangos y cruces</h3><span class="pill">mín · máx · pares</span></div>
+          <p>Mirar mínimos, máximos, outliers y primeras relaciones cruzando tablas (por ejemplo, por raza o por fecha).</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Lo que .isna().sum() = 0 no ve: el mes ausente en El Ombú</span>
+        <svg viewBox="0 0 740 138" role="img" aria-label="Línea temporal de 36 meses desde julio 2022 a junio 2025 mostrando 35 controles mensuales presentes y un hueco faltante en agosto 2023">
+          <text x="24" y="24" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#4A4F5C">36 MESES ESPERADOS (JUL 2022 – JUN 2025) → 35 CONTROLES REGISTRADOS</text>
+          <line x1="28" y1="68" x2="712" y2="68" stroke="#C9C4BA" stroke-width="2"/>
+          <!-- 36 puntos: x = 34 + i*19 -->
+          <!-- Meses 0..12 (2022-07 a 2023-07) -->
+          <g fill="#3E8E5F">
+            <circle cx="34" cy="68" r="5"/><circle cx="53" cy="68" r="5"/><circle cx="72" cy="68" r="5"/><circle cx="91" cy="68" r="5"/><circle cx="110" cy="68" r="5"/><circle cx="129" cy="68" r="5"/>
+            <circle cx="148" cy="68" r="5"/><circle cx="167" cy="68" r="5"/><circle cx="186" cy="68" r="5"/><circle cx="205" cy="68" r="5"/><circle cx="224" cy="68" r="5"/><circle cx="243" cy="68" r="5"/><circle cx="262" cy="68" r="5"/>
+          </g>
+          <!-- Mes 13 = 2023-08 (x = 281): FALTANTE IMPLÍCITO -->
+          <circle cx="281" cy="68" r="8" fill="#FBECE8" stroke="#C2412D" stroke-width="2.4" stroke-dasharray="3 2"/>
+          <line x1="281" y1="36" x2="281" y2="56" stroke="#C2412D" stroke-width="1.5"/>
+          <rect x="218" y="30" width="126" height="22" rx="11" fill="#FBECE8" stroke="#C2412D"/>
+          <text x="281" y="45" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">2023-08 ausente</text>
+
+          <!-- Meses 14..35 (2023-09 a 2025-06) -->
+          <g fill="#3E8E5F">
+            <circle cx="300" cy="68" r="5"/><circle cx="319" cy="68" r="5"/><circle cx="338" cy="68" r="5"/><circle cx="357" cy="68" r="5"/><circle cx="376" cy="68" r="5"/><circle cx="395" cy="68" r="5"/>
+            <circle cx="414" cy="68" r="5"/><circle cx="433" cy="68" r="5"/><circle cx="452" cy="68" r="5"/><circle cx="471" cy="68" r="5"/><circle cx="490" cy="68" r="5"/><circle cx="509" cy="68" r="5"/>
+            <circle cx="528" cy="68" r="5"/><circle cx="547" cy="68" r="5"/><circle cx="566" cy="68" r="5"/><circle cx="585" cy="68" r="5"/><circle cx="604" cy="68" r="5"/><circle cx="623" cy="68" r="5"/>
+            <circle cx="642" cy="68" r="5"/><circle cx="661" cy="68" r="5"/><circle cx="680" cy="68" r="5"/><circle cx="699" cy="68" r="5"/>
+          </g>
+
+          <g font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">
+            <text x="34" y="96" text-anchor="start">2022-07</text>
+            <text x="281" y="96" text-anchor="middle" fill="#8E2B1C" font-weight="700">hueco sin filas</text>
+            <text x="699" y="96" text-anchor="end">2025-06</text>
+          </g>
+          <text x="24" y="124" font-family="Inter,sans-serif" font-size="12" fill="#4A4F5C">Tanto en el archivo crudo como en el limpio hay 0 valores NaN, pero agosto de 2023 directamente no se registró.</text>
+        </svg>
+      </figure>
+
+      <div class="comparar">
+        <div class="lado mal">
+          <div class="lado-tit"><span>control_lechero (crudo)</span><span>7.859 filas</span></div>
+          <p>Tiene <b>91 filas duplicadas</b> exactas, <b>2.403 fechas</b> escritas como <code>dd/mm/aaaa</code> mezcladas con <code>aaaa-mm-dd</code>, y <b>3 valores imposibles</b> de <code>litros_dia</code> (<code>205</code>, <code>270</code> y <code>271 L</code>).</p>
+        </div>
+        <div class="lado bien">
+          <div class="lado-tit"><span>control_lechero (limpio)</span><span>7.705 filas</span></div>
+          <p>Sin duplicados, fechas unificadas y sin errores de carga (<code>máx = 44,4 L</code>). Aun así, <b>2023-08</b> sigue faltando porque nunca existió el control de ese mes.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Compará <code>crudo/tambo/control_lechero.csv</code> contra <code>limpio/tambo/control_lechero.csv</code> y verificá qué meses faltan entre julio de 2022 y junio de 2025.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si <code>isna().sum()</code> da cero en todas las columnas de <code>control_lechero.csv</code>, ¿por qué igual falta información en la serie mensual?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Un EDA revisa estructura, tipos, duplicados, faltantes explícitos e implícitos, rangos y primeras relaciones.</li>
+        <li><code>isna().sum() == 0</code> no garantiza que no falten registros (un mes entero ausente no deja <code>NaN</code>).</li>
+        <li>Mezclar formatos de fecha, filas repetidas y errores de escala distorsiona promedios y series si no se detecta a tiempo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Pedir un EDA y auditar qué medidas eligió</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Hacé un EDA completo de crudo/tambo/control_lechero.csv (https://lucasjavierperez.github.io/CuencaDatos/datos/crudo/tambo/control_lechero.csv). Resumí cada variable numérica con posición y dispersión, detectá errores de carga, duplicados y faltantes (visibles y ocultos).</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Eligió <b>mediana + IQR</b> para las variables muy asimétricas o usó solo media + desvío?</li>
+            <li>¿Detectó los <code>91</code> duplicados, las fechas mezcladas (<code>dd/mm/aaaa</code>) y los <code>3</code> errores &gt; 200 L?</li>
+            <li>¿Se dio cuenta de que falta todo el mes <code>2023-08</code> aunque <code>isna()</code> dé 0?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio · Hito semana 8</p>
+      <h2>EDA de tu propio dataset</h2>
+      <p>Ya validaste tu dataset en Ciencia de Datos (semana 7). Ahora hacé su <b>EDA completo</b>: revisá tipos, duplicados, faltantes explícitos e implícitos, outliers (explicando cuáles son errores y cuáles hechos reales de tu negocio) y armá la tabla de resumen eligiendo media + desvío o mediana + IQR según la forma de cada variable.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook calculás posición, dispersión, forma y outliers sobre <code>control_lechero.csv</code>, comparás la versión cruda contra la limpia y revisás el caso de granizo en <code>campanas.csv</code>.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u2/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u2.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u2.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var base = [14.6, 14.7, 15.5, 16.5, 16.6, 19.7, 19.8, 20.4, 21.4, 21.4, 21.6, 22.8, 23.4, 26.4];
+  var slider = document.getElementById("u2-slider");
+  var valLbl = document.getElementById("u2-val");
+  var svg = document.getElementById("u2-svg");
+  var elMean = document.getElementById("u2-mean");
+  var elMed = document.getElementById("u2-med");
+  var elStd = document.getElementById("u2-std");
+  var elIqr = document.getElementById("u2-iqr");
+  var cap = document.getElementById("u2-cap");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function quantile(sorted, p) {
+    var idx = (sorted.length - 1) * p;
+    var lo = Math.floor(idx), hi = Math.ceil(idx);
+    if (lo === hi) return sorted[lo];
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+  }
+
+  function add(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function draw() {
+    var x15 = parseFloat(slider.value);
+    valLbl.textContent = fmt(x15, 1);
+    var arr = base.concat([x15]);
+    var sorted = arr.slice().sort(function (a, b) { return a - b; });
+    var n = arr.length;
+    var mean = arr.reduce(function (s, v) { return s + v; }, 0) / n;
+    var variance = arr.reduce(function (s, v) { return s + (v - mean) * (v - mean); }, 0) / (n - 1);
+    var std = Math.sqrt(variance);
+    var q1 = quantile(sorted, 0.25);
+    var med = quantile(sorted, 0.5);
+    var q3 = quantile(sorted, 0.75);
+    var iqr = q3 - q1;
+
+    elMean.textContent = fmt(mean, 2) + " L";
+    elMed.textContent = fmt(med, 2) + " L";
+    elStd.textContent = fmt(std, 2) + " L";
+    elIqr.textContent = fmt(iqr, 2) + " L";
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var maxAxis = Math.max(40, Math.ceil((Math.max(x15, 35) + 10) / 10) * 10);
+    var x0 = 36, x1 = 604;
+    function px(v) { return x0 + ((v - 10) / (maxAxis - 10)) * (x1 - x0); }
+
+    add("line", { x1: x0, y1: 122, x2: x1, y2: 122, stroke: "#C9C4BA", "stroke-width": 1.6 });
+    var ticks = [10, Math.round((10 + maxAxis) / 2), maxAxis];
+    for (var t = 0; t < ticks.length; t++) {
+      var tx = px(ticks[t]);
+      add("line", { x1: tx, y1: 118, x2: tx, y2: 126, stroke: "#4A4F5C", "stroke-width": 1.2 });
+      add("text", { x: tx, y: 142, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 11, fill: "#4A4F5C" }, ticks[t] + " L");
+    }
+
+    // Boxplot IQR
+    add("rect", { x: px(q1), y: 58, width: Math.max(px(q3) - px(q1), 3), height: 34, rx: 4, fill: "#E1F0E5", stroke: "#2F6B47", "stroke-width": 2 });
+    // Mediana
+    add("line", { x1: px(med), y1: 48, x2: px(med), y2: 100, stroke: "#2F6B47", "stroke-width": 3 });
+    add("text", { x: px(med), y: 40, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 11, "font-weight": 700, fill: "#2F6B47" }, "Me " + fmt(med, 1));
+
+    // Media
+    add("line", { x1: px(mean), y1: 48, x2: px(mean), y2: 108, stroke: "#C2412D", "stroke-width": 2.4, "stroke-dasharray": "4 2" });
+    var meanAnchor = px(mean) > 530 ? "end" : "start";
+    add("text", { x: px(mean) + (meanAnchor === "start" ? 5 : -5), y: 24, "text-anchor": meanAnchor, "font-family": "JetBrains Mono,monospace", "font-size": 11, "font-weight": 700, fill: "#8E2B1C" }, "x̄ " + fmt(mean, 1));
+
+    // Puntos base
+    for (var i = 0; i < base.length; i++) {
+      add("circle", { cx: px(base[i]), cy: 110, r: 4, fill: "#3E8E5F", stroke: "#161A22", "stroke-width": 0.9 });
+    }
+    // Punto móvil
+    var isOutlier = x15 > q3 + 1.5 * iqr || x15 < q1 - 1.5 * iqr;
+    add("circle", { cx: px(x15), cy: 110, r: 6.5, fill: isOutlier ? "#C2412D" : "#E0972E", stroke: "#161A22", "stroke-width": 1.4 });
+    add("text", { x: px(x15), y: 158, "text-anchor": px(x15) > 560 ? "end" : "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, "font-weight": 700, fill: isOutlier ? "#8E2B1C" : "#8A5A12" }, "Vaca #15: " + fmt(x15, 1) + " L");
+
+    cap.innerHTML = isOutlier
+      ? "<b>Outlier detectado</b> (fuera de 1,5 × IQR): mirá cuánto subieron la media y el desvío, mientras la mediana y el IQR casi no se movieron."
+      : "<b>Dentro del rango normal:</b> media y mediana están cerca y la caja del 50 % central resume bien el grupo.";
+  }
+
+  slider.addEventListener("input", draw);
+  document.getElementById("u2-reset").addEventListener("click", function () { slider.value = 24; draw(); });
+  document.getElementById("u2-typo").addEventListener("click", function () { slider.value = 271; draw(); });
+  draw();
+})();
+</script>
+
+</body>
+</html>

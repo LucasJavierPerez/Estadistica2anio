@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 9 — Regresión múltiple y ANOVA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;}
+.demo-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:185px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.demo-controls input[type="range"]{width:100%;accent-color:var(--acento);}
+.demo-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;}
+@media (max-width:600px){.demo-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 9</span>
+    <h1>Regresión múltiple y ANOVA</h1>
+    <p class="lede">Varias variables explicativas a la vez, cómo detectar predictores redundantes, nociones de econometría y comparación de múltiples grupos con ANOVA en Los Talas y Lácteos del Arroyo.</p>
+    <div class="hero-meta">
+      <span class="dominio">Agro · Industria</span>
+      <span class="semanas">Semanas 29–32</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Inferencia y regresión múltiple</p>
+    <h2>De una recta descriptiva a varios predictores a la vez</h2>
+    <p class="section-lede">En la Unidad 3 ajustamos una recta para resumir; ahora evaluamos si cada pendiente es distinta de cero y sumamos más explicativas.</p>
+
+    <div class="teoria">
+      <p>En la regresión lineal simple (<code>ŷ = b₀ + b₁x</code>), el paso inferencial pone a prueba si la pendiente observada <code>b₁</code> podría venir del azar: <code>H₀: β₁ = 0</code> usando un estadístico <code>t = b₁ / SE(b₁)</code> y un intervalo de confianza para la pendiente poblacional.</p>
+
+      <p>Cuando un resultado depende de más de un factor —como el rinde del maíz según lluvia, fertilización y calidad de suelo—, pasamos a la <b>regresión lineal múltiple</b>:</p>
+
+      <div class="formula">ŷ = b₀ + b₁x₁ + b₂x₂ + … + b<sub>k</sub>x<sub>k</sub></div>
+
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Lectura ceteris paribus</h3><span class="pill">a igualdad de lo demás</span></div>
+          <p>Cada coeficiente <code>b<sub>j</sub></code> mide cuánto cambia <code>ŷ</code> al subir 1 unidad de <code>x<sub>j</sub></code> <b>manteniendo fijas todas las demás variables</b> del modelo. Por eso una pendiente cambia al agregar otros predictores.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">R² vs R² ajustado</h3><span class="pill amber">penaliza k</span></div>
+          <p>Agregar cualquier columna (incluso ruido aleatorio) siempre sube <code>R²</code>. El <b>R² ajustado</b> = <code>1 − (1 − R²)(n − 1)/(n − k − 1)</code> solo sube si el predictor nuevo mejora más de lo esperado por azar.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Sumar predictores reales achica los residuos (maíz en Los Talas, n = 50)</span>
+        <svg viewBox="0 0 740 185" role="img" aria-label="Comparación entre regresión simple con lluvia (R cuadrado 0,586 y residuos más grandes) y regresión múltiple con lluvia, nitrógeno e índice de productividad (R cuadrado 0,726 y residuos más chicos)">
+          <!-- Izquierda: simple -->
+          <rect x="16" y="14" width="336" height="156" rx="12" fill="#FBEFD9" fill-opacity="0.45" stroke="#E0972E"/>
+          <text x="184" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Modelo simple (1 predictor)</text>
+          <text x="184" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#8A5A12">rinde ~ lluvia · R² = 0,586</text>
+          <line x1="56" y1="138" x2="312" y2="68" stroke="#8A5A12" stroke-width="2.4"/>
+          <g stroke="#C2412D" stroke-width="1.2" stroke-dasharray="2 2">
+            <line x1="90" y1="92" x2="90" y2="128"/>
+            <line x1="150" y1="134" x2="150" y2="112"/>
+            <line x1="220" y1="62" x2="220" y2="93"/>
+            <line x1="275" y1="108" x2="275" y2="78"/>
+          </g>
+          <g fill="#E0972E" stroke="#161A22" stroke-width="1">
+            <circle cx="90" cy="92" r="4.5"/><circle cx="150" cy="134" r="4.5"/><circle cx="220" cy="62" r="4.5"/><circle cx="275" cy="108" r="4.5"/>
+          </g>
+          <text x="184" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">residuos grandes por factores omitidos</text>
+
+          <!-- Derecha: múltiple -->
+          <rect x="388" y="14" width="336" height="156" rx="12" fill="#E1F0E5" fill-opacity="0.5" stroke="#3E8E5F"/>
+          <text x="556" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Modelo múltiple (3 predictores)</text>
+          <text x="556" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#2F6B47">lluvia + fert_n + IP · R² adj = 0,708</text>
+          <line x1="428" y1="138" x2="684" y2="68" stroke="#2F6B47" stroke-width="2.4"/>
+          <g stroke="#2F6B47" stroke-width="1.2" stroke-dasharray="2 2">
+            <line x1="462" y1="118" x2="462" y2="128"/>
+            <line x1="522" y1="120" x2="522" y2="112"/>
+            <line x1="592" y1="84" x2="592" y2="93"/>
+            <line x1="647" y1="86" x2="647" y2="78"/>
+          </g>
+          <g fill="#3E8E5F" stroke="#161A22" stroke-width="1">
+            <circle cx="462" cy="118" r="4.5"/><circle cx="522" cy="120" r="4.5"/><circle cx="592" cy="84" r="4.5"/><circle cx="647" cy="86" r="4.5"/>
+          </g>
+          <text x="556" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2F6B47">parte de esa variación ahora queda explicada</text>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Cargá <code>agro/campanas.csv</code> + <code>agro/lotes.csv</code> (filtrando <code>cultivo == "maiz"</code>), ajustá primero <code>rinde_kg_ha ~ lluvia_ciclo_mm</code> y luego el modelo múltiple con <code>lluvia_ciclo_mm</code>, <code>fert_n_kg_ha</code> e <code>indice_productividad</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué <code>R²</code> siempre sube (o nunca baja) cuando agregás una columna nueva al modelo, aunque contenga números aleatorios, y cómo corrige eso el <code>R²</code> ajustado?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Cada coeficiente de regresión múltiple se interpreta manteniendo constantes las demás variables del modelo.</li>
+        <li>Usá <code>R²</code> ajustado para comparar modelos con distinta cantidad de predictores <code>k</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Supuestos y multicolinealidad</p>
+    <h2>Mirar los residuos y detectar predictores repetidos</h2>
+    <p class="section-lede">Un R² alto no garantiza un modelo sano: hay que revisar los residuos y verificar si dos variables dicen casi lo mismo.</p>
+
+    <div class="teoria">
+      <p>Los intervalos y <code>p</code>-valores de mínimos cuadrados ordinarios (OLS) descansan en cuatro supuestos sobre los errores: <b>linealidad</b> (los residuos oscilan alrededor de 0 sin curvatura), <b>independencia</b>, <b>homocedasticidad</b> (dispersión pareja en todo el rango) y <b>normalidad aproximada</b>.</p>
+
+      <p>Además, en regresión múltiple aparece un problema propio: la <b>multicolinealidad</b>. Cuando dos predictores están muy correlacionados entre sí, el modelo no distingue cuánto aporta cada uno por separado; los errores estándar de sus coeficientes se inflan y sus <code>p</code>-valores individuales se vuelven inestables. Se mide con el <b>VIF</b> (Factor de Inflación de la Varianza):</p>
+
+      <div class="formula">VIF<sub>j</sub> = 1 / (1 − R<sub>j</sub>²) &nbsp;&nbsp;·&nbsp;&nbsp; (R<sub>j</sub>² = cuánto explican las otras x a x<sub>j</sub> · alerta si VIF &gt; 5)</div>
+
+      <figure class="figura">
+        <span class="figura-tit">Predictores independientes vs predictores superpuestos (multicolinealidad)</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Dos diagramas tipo Venn comparando la varianza explicada del rinde: a la izquierda lluvia casi ortogonal a fertilizante; a la derecha fertilizante e índice de productividad muy superpuestos con r igual a 0,808">
+          <!-- Izquierda: baja colinealidad -->
+          <rect x="16" y="14" width="336" height="162" rx="12" fill="#E1F0E5" fill-opacity="0.4" stroke="#3E8E5F"/>
+          <text x="184" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">BAJA COLINEALIDAD (VIF ≈ 1)</text>
+          <circle cx="184" cy="106" r="44" fill="#ffffff" stroke="#161A22" stroke-width="1.6"/>
+          <text x="184" y="110" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">rinde</text>
+          <circle cx="122" cy="106" r="34" fill="#3E8E5F" fill-opacity="0.32" stroke="#2F6B47" stroke-width="1.5"/>
+          <text x="92" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F6B47">lluvia</text>
+          <circle cx="246" cy="106" r="34" fill="#4A82C6" fill-opacity="0.32" stroke="#2F5F95" stroke-width="1.5"/>
+          <text x="276" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F5F95">fert_n</text>
+
+          <!-- Derecha: alta superposición -->
+          <rect x="388" y="14" width="336" height="162" rx="12" fill="#FBEFD9" fill-opacity="0.5" stroke="#E0972E"/>
+          <text x="556" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">PREDICTORES SUPERPUESTOS</text>
+          <circle cx="556" cy="106" r="44" fill="#ffffff" stroke="#161A22" stroke-width="1.6"/>
+          <text x="556" y="100" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="13.5" font-weight="600" fill="#161A22">rinde</text>
+          <circle cx="536" cy="112" r="35" fill="#E0972E" fill-opacity="0.38" stroke="#8A5A12" stroke-width="1.5"/>
+          <circle cx="576" cy="112" r="35" fill="#C2412D" fill-opacity="0.32" stroke="#8E2B1C" stroke-width="1.5"/>
+          <text x="488" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8A5A12">fert_n</text>
+          <text x="624" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8E2B1C">indice_prod (r=0,81)</text>
+        </svg>
+        <figcaption class="figura-pie">Cuando dos predictores comparten mucha variación, repartirse el crédito entre ambos vuelve imprecisa cada pendiente estimada.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Calculá los gráficos de residuos y el <code>VIF</code> de <code>lluvia_ciclo_mm</code>, <code>fert_n_kg_ha</code> e <code>indice_productividad</code> en el modelo múltiple de maíz, y mirá los <code>p</code>-valores de cada coeficiente.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>Como en Los Talas <code>fert_n_kg_ha</code> e <code>indice_productividad</code> tienen correlación <code>r = 0,808</code>, ¿qué creés que pasa con el <code>p</code>-valor de <code>indice_productividad</code> cuando lo ponés junto con <code>fert_n_kg_ha</code> en la misma regresión?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Diagnosticá todo modelo mirando residuos vs ajustados y Q-Q plot, no solo <code>R²</code>.</li>
+        <li>La multicolinealidad (<code>VIF</code> alto) no rompe la predicción global, pero vuelve inestables las pendientes individuales y sus <code>p</code>-valores.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Modelos econométricos</p>
+    <h2>Variable omitida, dummies y elasticidades</h2>
+    <p class="section-lede">Tres ideas centrales de la econometría aplicada para interpretar coeficientes en decisiones de negocio y producción.</p>
+
+    <div class="teoria">
+      <div class="grid-3">
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Variable omitida</h3><span class="pill rojo">sesgo</span></div>
+          <p>Si dejás afuera una variable que afecta a <code>y</code> y además está correlacionada con <code>x</code> (como la calidad del suelo respecto del fertilizante), la pendiente de <code>x</code> absorbe parte de ese efecto omitido y queda sesgada.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Variables dummy</h3><span class="pill">0 o 1</span></div>
+          <p>Codifican categorías como indicadores binarios (ej. <code>sequia = 1</code> en 2022/23, <code>0</code> en el resto; o <code>turno_noche = 1</code>). Su coeficiente mide el salto promedio respecto de la categoría de referencia.</p>
+        </div>
+        <div class="tarjeta ok">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Elasticidad (log–log)</h3><span class="pill verde">% vs %</span></div>
+          <p>Al modelar <code>ln(y) = b₀ + b₁·ln(x)</code>, el coeficiente <code>b₁</code> es una <b>elasticidad</b>: cuántos puntos porcentuales cambia <code>y</code> cuando <code>x</code> aumenta un <code>1 %</code> (clave para precios y dosis de insumos).</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Sumá una variable <i>dummy</i> para la campaña de sequía (<code>campana == "2022/23"</code>) al modelo de maíz y observá cómo cambian el coeficiente de <code>lluvia_ciclo_mm</code> y el <code>R²</code> ajustado.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>En un modelo de rinde con <code>fert_n_kg_ha</code>, si omitís la calidad del suelo (<code>indice_productividad</code>), ¿el coeficiente estimado del fertilizante tiende a sobreestimar o a subestimar su efecto real?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Omitir un confusor sesga las pendientes estimadas; incluirlo (o usar variables dummy) controla ese salto.</li>
+        <li>La transformación <code>log–log</code> convierte pendientes en elasticidades porcentuales fáciles de leer en negocios.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">ANOVA de un factor</p>
+    <h2>Comparar tres o más grupos mirando señal contra ruido</h2>
+    <p class="section-lede">¿Las diferencias entre medias de grupos superan lo que esperaríamos por la dispersión interna de cada grupo?</p>
+
+    <div class="teoria">
+      <p>Cuando querés comparar las medias de <code>k ≥ 3</code> grupos a la vez (como los 4 híbridos en <code>agro/ensayo_hibridos.csv</code> o los 3 turnos en <code>planta/produccion_turnos.csv</code>), hacer muchos tests <code>t</code> por pares multiplica los falsos positivos. El <b>Análisis de la Varianza (ANOVA)</b> de un factor resuelve todo en una sola prueba comparando dos fuentes de variación:</p>
+
+      <div class="formula">F = Variabilidad ENTRE grupos (MSB) / Variabilidad DENTRO de grupos (MSW)</div>
+
+      <p>Bajo <code>H₀: μ₁ = μ₂ = … = μ<sub>k</sub></code>, <code>F ≈ 1</code>. Si las medias están bien separadas respecto del ruido interno, <code>F</code> crece y el <code>p</code>-valor cae. Si ANOVA rechaza <code>H₀</code>, aplicás comparaciones múltiples (como <b>Tukey HSD</b>) para saber qué pares concretos difieren controlando el error global.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Cómo decide el estadístico F en ANOVA</span>
+        <svg viewBox="0 0 740 185" role="img" aria-label="Dos escenarios con tres grupos: arriba con F cercano a 1 las tres campanas se superponen casi por completo; abajo con F grande las tres campanas están separadas porque la variación entre medias supera al ruido interno">
+          <!-- Escenario F pequeño -->
+          <rect x="16" y="14" width="336" height="156" rx="12" fill="#FAF8F5" stroke="rgba(22,26,34,0.18)"/>
+          <text x="184" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#4A4F5C">F ≈ 1 (se confunden con el ruido)</text>
+          <line x1="44" y1="138" x2="324" y2="138" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 56 138 C 90 138, 118 58, 152 58 C 186 58, 214 138, 248 138" fill="none" stroke="#4A82C6" stroke-width="2.2"/>
+          <path d="M 88 138 C 122 138, 150 58, 184 58 C 218 58, 246 138, 280 138" fill="none" stroke="#3E8E5F" stroke-width="2.2"/>
+          <path d="M 120 138 C 154 138, 182 58, 216 58 C 250 58, 278 138, 312 138" fill="none" stroke="#E0972E" stroke-width="2.2"/>
+          <text x="184" y="156" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">poco entre grupos / mucho dentro</text>
+
+          <!-- Escenario F grande -->
+          <rect x="388" y="14" width="336" height="156" rx="12" fill="#E1F0E5" fill-opacity="0.45" stroke="#3E8E5F"/>
+          <text x="556" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">F grande (diferencia clara)</text>
+          <line x1="416" y1="138" x2="696" y2="138" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 426 138 C 446 138, 454 58, 470 58 C 486 58, 494 138, 514 138" fill="#E3EDF8" fill-opacity="0.7" stroke="#4A82C6" stroke-width="2.2"/>
+          <path d="M 512 138 C 532 138, 540 58, 556 58 C 572 58, 580 138, 600 138" fill="#E1F0E5" fill-opacity="0.7" stroke="#2F6B47" stroke-width="2.2"/>
+          <path d="M 598 138 C 618 138, 626 58, 642 58 C 658 58, 666 138, 686 138" fill="#FBEFD9" fill-opacity="0.7" stroke="#E0972E" stroke-width="2.2"/>
+          <text x="556" y="156" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2F6B47">señal entre medias supera al ruido interno</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Explorador visual de ANOVA (F = entre grupos / dentro de grupos)</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Mové la separación entre las medias de 3 grupos (<code>Δ</code>), el ruido interno (<code>σ</code>) y el tamaño por grupo (<code>n</code>) para ver en vivo cómo cambian <code>MSB</code>, <code>MSW</code>, el estadístico <code>F</code> y la decisión estadística.</p>
+        <div class="demo-controls">
+          <label for="u9-sep"><span>Separación entre medias Δ = <b id="u9-sep-v">400</b></span><input type="range" id="u9-sep" min="0" max="1000" step="25" value="400"></label>
+          <label for="u9-sig"><span>Dispersión interna σ = <b id="u9-sig-v">300</b></span><input type="range" id="u9-sig" min="100" max="600" step="25" value="300"></label>
+          <label for="u9-n"><span>Tamaño por grupo n = <b id="u9-n-v">10</b></span><input type="range" id="u9-n" min="4" max="30" step="1" value="10"></label>
+        </div>
+        <svg id="u9-svg" viewBox="0 0 640 205" width="100%" role="img" aria-label="Tres distribuciones de grupos cuya separación y ancho varían según los deslizadores de ANOVA" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Entre grupos (MSB)</span><span class="s-val" id="u9-msb">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Dentro (MSW = σ²)</span><span class="s-val" id="u9-msw">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Estadístico F</span><span class="s-val" id="u9-f">-</span></div>
+          <div class="stat-box"><span class="s-lbl">p-valor aprox.</span><span class="s-val" id="u9-p">-</span></div>
+        </div>
+        <p class="demo-caption" id="u9-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Ejecutá el ANOVA de un factor + Tukey HSD sobre <code>agro/ensayo_hibridos.csv</code> (<code>20</code> parcelas en 4 híbridos A–D) y el ANOVA de tasa de defectos por turno en <code>planta/produccion_turnos.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué no conviene hacer 6 tests <code>t</code> separados para comparar 4 híbridos entre sí en lugar de usar ANOVA + Tukey HSD?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>ANOVA compara variación entre grupos contra variación dentro de grupos mediante el cociente <code>F</code>.</li>
+        <li>Tukey HSD identifica qué pares difieren después de rechazar <code>H₀</code>, controlando los falsos positivos globales.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Auditar multicolinealidad y supuestos en regresión múltiple</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Uní agro/campanas.csv y agro/lotes.csv (https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/agro/) para maíz y armá una regresión múltiple para explicar rinde_kg_ha usando lluvia_ciclo_mm, fert_n_kg_ha, densidad_pl_ha e indice_productividad. Interpretá qué variables causan más rinde.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Calculó el <b>VIF</b> de los predictores y advirtió la colinealidad entre <code>fert_n_kg_ha</code> e <code>indice_productividad</code>?</li>
+            <li>¿Graficó y revisó los <b>residuos</b> (linealidad y homocedasticidad) antes de dar por bueno el modelo?</li>
+            <li>¿Reportó el <b>R² ajustado</b> y evitó interpretar coeficientes observacionales colineales como impacto causal directo?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio · Hito final ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio · Hito final</p>
+      <h2>Informe estadístico final de tu negocio</h2>
+      <p>Integrá todo el año sobre tu propio dataset en un informe claro y reproducible: (1) descripción y <b>EDA</b> de las variables clave (Unidad 2); (2) <b>gráfico de control</b> de un indicador crítico con Fase I y II (Unidad 7); (3) una <b>prueba de hipótesis</b> formal con tamaño del efecto e IC (Unidad 8); y (4) un modelo de <b>regresión múltiple o ANOVA</b> con chequeo completo de supuestos y <b>VIF</b> (Unidad 9). Todo resultado calculado con IA debe traer su verificación.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook ajustás la regresión múltiple del maíz en <code>campanas.csv</code> + <code>lotes.csv</code>, calculás <code>VIF</code>, revisás residuos, probás una dummy de sequía y aplicás ANOVA + Tukey HSD en <code>ensayo_hibridos.csv</code> y <code>produccion_turnos.csv</code>.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u9/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u9.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u9.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var sSep = document.getElementById("u9-sep");
+  var sSig = document.getElementById("u9-sig");
+  var sN = document.getElementById("u9-n");
+  var svg = document.getElementById("u9-svg");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  // Regularized incomplete beta for exact F-distribution p-value
+  function lgamma(z) {
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+    var x = z, y = z, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+  function betacf(a, b, x) {
+    var qab = a + b, qap = a + 1, qam = a - 1;
+    var c = 1, d = 1 - qab * x / qap;
+    if (Math.abs(d) < 1e-30) d = 1e-30;
+    d = 1 / d;
+    var h = d;
+    for (var m = 1; m <= 100; m++) {
+      var m2 = 2 * m;
+      var aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30;
+      c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+      d = 1 + aa * d; if (Math.abs(d) < 1e-30) d = 1e-30;
+      c = 1 + aa / c; if (Math.abs(c) < 1e-30) c = 1e-30;
+      d = 1 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 1e-8) break;
+    }
+    return h;
+  }
+  function betainc(a, b, x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    if (x < (a + 1) / (a + b + 2)) return bt * betacf(a, b, x) / a;
+    return 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function fPvalue(f, df1, df2) {
+    if (f <= 0) return 1;
+    var x = df2 / (df2 + df1 * f);
+    return betainc(df2 / 2, df1 / 2, x);
+  }
+
+  function add(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function draw() {
+    var sep = parseFloat(sSep.value);
+    var sig = parseFloat(sSig.value);
+    var n = parseInt(sN.value, 10);
+    document.getElementById("u9-sep-v").textContent = sep;
+    document.getElementById("u9-sig-v").textContent = sig;
+    document.getElementById("u9-n-v").textContent = n;
+
+    // 3 grupos con medias -sep, 0, +sep (centradas en 9500)
+    var m0 = 9500;
+    var means = [m0 - sep, m0, m0 + sep];
+    var ssb = n * (sep * sep + 0 + sep * sep); // sum n*(mi - m0)^2
+    var msb = ssb / 2; // df1 = 3 - 1 = 2
+    var msw = sig * sig; // df2 = 3*(n-1)
+    var F = msb / msw;
+    var pval = fPvalue(F, 2, 3 * (n - 1));
+
+    document.getElementById("u9-msb").textContent = Math.round(msb).toLocaleString("es-AR");
+    document.getElementById("u9-msw").textContent = Math.round(msw).toLocaleString("es-AR");
+    document.getElementById("u9-f").textContent = fmt(F, 2);
+    document.getElementById("u9-p").textContent = pval < 0.0001 ? "< 0,0001" : fmt(pval, 4);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var lo = 7200, hi = 11800;
+    var x0 = 40, x1 = 616, yb = 176, yt = 20;
+    function px(v) { return x0 + ((v - lo) / (hi - lo)) * (x1 - x0); }
+    var peak = 1 / (sig * Math.sqrt(2 * Math.PI));
+    var maxY = peak * 1.18;
+    function py(d) { return yb - (d / maxY) * (yb - yt); }
+
+    var cols = ["#4A82C6", "#2F6B47", "#E0972E"];
+    var fills = ["#E3EDF8", "#E1F0E5", "#FBEFD9"];
+    for (var g = 0; g < 3; g++) {
+      var pts = [];
+      for (var i = 0; i <= 120; i++) {
+        var xv = lo + (i / 120) * (hi - lo);
+        var yv = Math.exp(-0.5 * Math.pow((xv - means[g]) / sig, 2)) / (sig * Math.sqrt(2 * Math.PI));
+        pts.push(px(xv).toFixed(1) + "," + py(yv).toFixed(1));
+      }
+      var poly = [px(lo).toFixed(1) + "," + yb].concat(pts).concat([px(hi).toFixed(1) + "," + yb]);
+      add("polygon", { points: poly.join(" "), fill: fills[g], opacity: "0.5" });
+      add("polyline", { points: pts.join(" "), fill: "none", stroke: cols[g], "stroke-width": 2.3 });
+      add("line", { x1: px(means[g]), y1: yt + 14, x2: px(means[g]), y2: yb, stroke: cols[g], "stroke-width": 1.4, "stroke-dasharray": "4 3" });
+    }
+    add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    [7500, 8500, 9500, 10500, 11500].forEach(function (tk) {
+      add("text", { x: px(tk), y: 194, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10, fill: "#4A4F5C" }, String(tk));
+    });
+
+    document.getElementById("u9-cap").innerHTML = pval < 0.05
+      ? "<b>Se rechaza H₀ (p &lt; 0,05):</b> con F = " + fmt(F, 2) + ", la separación entre medias supera al ruido interno para n = " + n + "."
+      : "<b>No se rechaza H₀ (p ≥ 0,05):</b> con F = " + fmt(F, 2) + ", las diferencias observadas se confunden con la dispersión interna.";
+  }
+
+  [sSep, sSig, sN].forEach(function (el) { el.addEventListener("input", draw); });
+  draw();
+})();
+</script>
+
+</body>
+</html>

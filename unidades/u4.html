@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 4 — Probabilidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;}
+.demo-controls label{display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.demo-controls input[type="range"]{width:100%;accent-color:var(--acento);}
+.bayes-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;}
+.bayes-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.b-card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.b-card .b-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;}
+.b-card .b-val{display:block;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;margin-top:2px;}
+.b-card.vp{background:var(--sage-soft);border-color:rgba(62,142,95,0.45);}
+.b-card.vp .b-val{color:#255A3B;}
+.b-card.fp{background:var(--rojo-soft);border-color:rgba(194,65,45,0.4);}
+.b-card.fp .b-val{color:var(--rojo-ink);}
+.b-card.res{grid-column:1 / -1;background:var(--amber-soft);border-color:rgba(224,151,46,0.5);}
+.b-card.res .b-val{font-size:21px;color:#8A5A12;}
+@media (max-width:700px){.demo-controls,.bayes-layout{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 4</span>
+    <h1>Probabilidad</h1>
+    <p class="lede">Un test da positivo: ¿qué tan probable es que la vaca esté enferma? De eventos e independencia al teorema de Bayes, comprobado con simulación.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tambo</span>
+      <span class="semanas">Semanas 12–14</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Fundamentos de probabilidad</p>
+    <h2>Todo lo que puede pasar, y cómo repartir el 1</h2>
+    <p class="section-lede">La probabilidad asigna un número entre 0 y 1 a cada resultado posible, siguiendo tres reglas mínimas.</p>
+
+    <div class="teoria">
+      <p>Un <b>experimento aleatorio</b> es un proceso cuyo resultado no conocemos de antemano (por ejemplo, hacer el test CMT a una vaca elegida al azar). El conjunto de todos los resultados posibles se llama <b>espacio muestral (Ω)</b>, y cualquier subconjunto de resultados que nos interese es un <b>evento (A, B)</b>.</p>
+
+      <p>Toda asignación de probabilidades cumple tres axiomas: <code>P(A) ≥ 0</code>, <code>P(Ω) = 1</code>, y si dos eventos no pueden ocurrir juntos (<code>A ∩ B = ∅</code>), sus probabilidades se suman. De ahí salen las dos reglas básicas de cálculo:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Complemento</span>
+          <div class="f-eq">P(A<sup>c</sup>) = 1 − P(A)</div>
+          <p>La probabilidad de que <b>no</b> ocurra <code>A</code> es lo que falta para llegar a 1.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Suma general</span>
+          <div class="f-eq">P(A∪B) = P(A)+P(B)−P(A∩B)</div>
+          <p>Al sumar <code>P(A)</code> y <code>P(B)</code>, la intersección se cuenta dos veces: por eso se resta una vez.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Disjuntos (excluyentes)</span>
+          <div class="f-eq">A∩B = ∅ ⇒ P(A∪B)=P(A)+P(B)</div>
+          <p>Si no comparten ningún resultado, no hay doble conteo y se suman directo.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Espacio muestral Ω y por qué se resta la intersección</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Diagrama de Venn dentro del espacio muestral omega mostrando los eventos A y B superpuestos en A intersección B y el complemento afuera">
+          <rect x="20" y="14" width="440" height="162" rx="14" fill="#FAF8F5" stroke="#161A22" stroke-width="1.5"/>
+          <text x="38" y="38" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="700" fill="#161A22">Ω (100 %)</text>
+
+          <!-- Círculo A -->
+          <circle cx="195" cy="98" r="62" fill="#3E8E5F" fill-opacity="0.24" stroke="#2F6B47" stroke-width="2.2"/>
+          <!-- Círculo B -->
+          <circle cx="285" cy="98" r="62" fill="#E0972E" fill-opacity="0.24" stroke="#8A5A12" stroke-width="2.2"/>
+
+          <text x="158" y="96" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="700" fill="#2F6B47">A</text>
+          <text x="322" y="96" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="700" fill="#8A5A12">B</text>
+          <text x="240" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="#161A22">A ∩ B</text>
+          <text x="240" y="114" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">doble conteo</text>
+
+          <!-- Explicación lateral -->
+          <rect x="486" y="24" width="234" height="66" rx="10" fill="#E1F0E5" stroke="#3E8E5F"/>
+          <text x="502" y="47" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">Enfoque frecuentista</text>
+          <text x="502" y="66" font-family="Inter,sans-serif" font-size="12" fill="#161A22">En n repeticiones, P(A) ≈ veces(A)/n</text>
+
+          <rect x="486" y="102" width="234" height="66" rx="10" fill="#FBEFD9" stroke="#E0972E"/>
+          <text x="502" y="125" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">Enfoque clásico</text>
+          <text x="502" y="144" font-family="Inter,sans-serif" font-size="12" fill="#161A22">Si son equiprobables: fav / posibles</text>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Cargá <code>sanidad.csv</code>, filtrá los registros de tipo <code>test CMT</code> y calculá las proporciones de <code>resultado_cmt == "positivo"</code> y <code>diagnostico_laboratorio == "positivo"</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si sumaras el porcentaje de vacas con CMT positivo y el porcentaje con diagnóstico de laboratorio positivo, ¿por qué no te da la proporción de vacas con al menos uno de los dos positivos?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>0 ≤ P(A) ≤ 1</code>, <code>P(Ω) = 1</code>, y el complemento vale <code>P(Aᶜ) = 1 − P(A)</code>.</li>
+        <li>Regla de la suma: <code>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</code>; solo se suma directo si son disjuntos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Combinatoria básica</p>
+    <h2>Contar sin listar uno por uno</h2>
+    <p class="section-lede">Cuando todos los resultados son equiprobables, calcular una probabilidad es contar bien.</p>
+
+    <div class="teoria">
+      <p>Por el <b>principio multiplicativo</b>, si una etapa tiene <code>m</code> opciones y la siguiente <code>n</code>, en conjunto hay <code>m · n</code> combinaciones. Para elegir <code>k</code> elementos entre <code>n</code> sin repetir, todo se decide con dos preguntas:</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Árbol de decisión: ¿qué fórmula de conteo usar?</span>
+        <svg viewBox="0 0 740 215" role="img" aria-label="Árbol de combinatoria: si importa el orden se elige entre permutaciones n factorial cuando se usan todos y variaciones cuando se eligen k; si no importa el orden se usan combinaciones">
+          <rect x="260" y="10" width="220" height="36" rx="18" fill="#161A22"/>
+          <text x="370" y="33" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#EDEAE4">¿Importa el orden?</text>
+
+          <path d="M 370 46 L 370 66 M 200 66 L 560 66 M 200 66 L 200 84 M 560 66 L 560 84" fill="none" stroke="#4A4F5C" stroke-width="1.6"/>
+          <text x="275" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">SÍ importa</text>
+          <text x="470" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">NO importa</text>
+
+          <!-- Rama Sí: ¿usás todos? -->
+          <rect x="115" y="84" width="170" height="32" rx="8" fill="#E1F0E5" stroke="#3E8E5F"/>
+          <text x="200" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#161A22">¿Usás los n elementos?</text>
+          <path d="M 200 116 L 200 132 M 105 132 L 295 132 M 105 132 L 105 148 M 295 132 L 295 148" fill="none" stroke="#3E8E5F" stroke-width="1.4"/>
+
+          <rect x="20" y="148" width="170" height="58" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.22)"/>
+          <text x="105" y="168" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Permutaciones</text>
+          <text x="105" y="187" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="#2F6B47">Pₙ = n!</text>
+          <text x="105" y="201" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ordenar 4 vacas: 4! = 24</text>
+
+          <rect x="210" y="148" width="170" height="58" rx="10" fill="#ffffff" stroke="rgba(22,26,34,0.22)"/>
+          <text x="295" y="168" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#161A22">Variaciones (k &lt; n)</text>
+          <text x="295" y="187" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#2F6B47">Vₙ,ₖ = n! / (n−k)!</text>
+          <text x="295" y="201" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">podio de 2 en 10: 90</text>
+
+          <!-- Rama No: Combinaciones -->
+          <rect x="440" y="84" width="240" height="122" rx="12" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="560" y="110" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Combinaciones</text>
+          <text x="560" y="138" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#8A5A12">Cₙ,ₖ = n! / [k! (n−k)!]</text>
+          <text x="560" y="162" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">Se escribe (n sobre k)</text>
+          <text x="560" y="186" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#161A22">muestra de 3 en 10: 120</text>
+        </svg>
+        <figcaption class="figura-pie">Si además se permite <b>repetir</b> en cada posición (como una patente o tiradas independientes), hay <code>n<sup>k</sup></code> secuencias posibles.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Calculá con Python (<code>math.comb</code> y <code>math.perm</code>) cuántas muestras distintas de 5 vacas se pueden formar de un lote de 20, y cuántas filas ordenadas de 5 vacas habría.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Cuando sorteás una muestra aleatoria simple de <code>n</code> vacas del rodeo, ¿tenés que contar con variaciones o con combinaciones? ¿Por qué?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Orden importa y usás todos: permutaciones <code>n!</code>. Orden importa y elegís <code>k</code>: variaciones.</li>
+        <li>Orden no importa: combinaciones <code>C(n, k)</code>, clave también para el modelo Binomial en la Unidad 5.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Condicional e independencia</p>
+    <h2>Cambiar el universo cuando ya sabés algo</h2>
+    <p class="section-lede">La probabilidad condicional restringe el espacio muestral al evento que ya sabemos que ocurrió.</p>
+
+    <div class="teoria">
+      <p>La probabilidad de <code>A</code> dado que ocurrió <code>B</code> (con <code>P(B) &gt; 0</code>) se define dividiendo la parte compartida por el tamaño del nuevo universo <code>B</code>:</p>
+
+      <div class="formula">P(A | B) = P(A ∩ B) / P(B) &nbsp;&nbsp;·&nbsp;&nbsp; Regla del producto: P(A ∩ B) = P(B) · P(A | B)</div>
+
+      <figure class="figura">
+        <span class="figura-tit">Qué hace la barra «| B»: achica el universo de Ω a B</span>
+        <svg viewBox="0 0 740 175" role="img" aria-label="A la izquierda el espacio muestral completo omega con A y B; una flecha indica sabemos que ocurrió B; a la derecha solo queda B como nuevo universo con A intersección B adentro">
+          <defs>
+            <marker id="arr-u4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1,2 L8,5 L1,8 z" fill="#2F6B47"/>
+            </marker>
+          </defs>
+          <!-- Izquierda: Omega completo -->
+          <rect x="20" y="18" width="260" height="140" rx="12" fill="#FAF8F5" stroke="#161A22" stroke-width="1.4"/>
+          <text x="34" y="40" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#4A4F5C">Ω completo</text>
+          <circle cx="122" cy="96" r="44" fill="#E0972E" fill-opacity="0.25" stroke="#8A5A12" stroke-width="1.8"/>
+          <circle cx="178" cy="96" r="44" fill="#3E8E5F" fill-opacity="0.3" stroke="#2F6B47" stroke-width="2"/>
+          <text x="102" y="98" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="700" fill="#8A5A12">A</text>
+          <text x="198" y="98" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-weight="700" fill="#2F6B47">B</text>
+
+          <!-- Flecha -->
+          <line x1="296" y1="88" x2="430" y2="88" stroke="#2F6B47" stroke-width="2.2" marker-end="url(#arr-u4)"/>
+          <text x="363" y="76" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">Sabemos que</text>
+          <text x="363" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">ocurrió B</text>
+
+          <!-- Derecha: Nuevo universo B -->
+          <rect x="446" y="18" width="274" height="140" rx="12" fill="#E1F0E5" stroke="#2F6B47" stroke-width="2"/>
+          <text x="462" y="40" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#2F6B47">Nuevo universo = B (100 %)</text>
+          <circle cx="583" cy="98" r="44" fill="#3E8E5F" fill-opacity="0.35" stroke="#2F6B47" stroke-width="2"/>
+          <path d="M 556 64 A 44 44 0 0 0 556 132 A 44 44 0 0 0 556 64 Z" fill="#E0972E" fill-opacity="0.55" stroke="#8A5A12" stroke-width="1.6"/>
+          <text x="554" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#161A22">A∩B</text>
+          <text x="646" y="96" font-family="JetBrains Mono,monospace" font-size="11" fill="#2F6B47">P(A|B) =</text>
+          <text x="646" y="114" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">A∩B / B</text>
+        </svg>
+      </figure>
+
+      <div class="comparar">
+        <div class="lado bien">
+          <div class="lado-tit"><span>Independientes</span><span>P(A | B) = P(A)</span></div>
+          <p>Saber que ocurrió <code>B</code> <b>no cambia</b> la probabilidad de <code>A</code>. Equivale a <code>P(A ∩ B) = P(A)·P(B)</code>. Por ejemplo, el resultado del test en dos vacas distintas elegidas al azar.</p>
+        </div>
+        <div class="lado mal">
+          <div class="lado-tit"><span>Mutuamente excluyentes</span><span>A ∩ B = ∅</span></div>
+          <p>No son independientes (salvo que alguno tenga probabilidad 0): si ocurre <code>B</code>, ya sabemos con certeza que <code>A</code> <b>no ocurrió</b> (<code>P(A | B) = 0 ≠ P(A)</code>).</p>
+        </div>
+      </div>
+
+      <p><b>Atención al orden de la barra:</b> en un test diagnóstico, la <b>sensibilidad</b> es <code>P(positivo | enferma)</code> y la <b>especificidad</b> es <code>P(negativo | sana)</code>. Ambas miden cómo funciona el test cuando ya sabemos el estado real. Pero el tambero quiere lo opuesto: <code>P(enferma | positivo)</code>.</p>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Armá la tabla cruzada de <code>resultado_cmt</code> vs <code>diagnostico_laboratorio</code> en <code>sanidad.csv</code> y calculá sensibilidad y especificidad.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Es lo mismo <code>P(CMT+ | enferma)</code> que <code>P(enferma | CMT+)</code>? Pensá cuál mide al test y cuál responde a la pregunta del tambero cuando mira la paleta.</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>P(A | B) = P(A ∩ B) / P(B)</code>; en general <code>P(A | B) ≠ P(B | A)</code>.</li>
+        <li>Independencia significa que saber <code>B</code> no altera la probabilidad de <code>A</code>; mutuamente excluyentes son eventos incompatibles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Probabilidad total y Bayes</p>
+    <h2>De la sensibilidad al valor predictivo</h2>
+    <p class="section-lede">Para dar vuelta la condicional hace falta combinar qué tan bueno es el test con qué tan frecuente es la enfermedad.</p>
+
+    <div class="teoria">
+      <p>Si dividimos el rodeo en dos grupos excluyentes —enfermas (<code>E</code>, con prevalencia <code>P(E)</code>) y sanas (<code>Eᶜ</code>)—, un resultado positivo (<code>+</code>) puede venir de cualquiera de los dos caminos:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Probabilidad total</span>
+          <div class="f-eq">P(+) = P(+|E)P(E) + P(+|E<sup>c</sup>)P(E<sup>c</sup>)</div>
+          <p>Suma todos los positivos: los verdaderos positivos más los falsos positivos.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Teorema de Bayes</span>
+          <div class="f-eq">P(E | +) = P(+|E)P(E) / P(+)</div>
+          <p>Fracción de todos los tests positivos que corresponde a vacas realmente enfermas.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Frecuencias naturales</span>
+          <div class="f-eq">VP / (VP + FP)</div>
+          <p>Pensar en 1.000 casos concretos evita errores de álgebra y hace visible el peso de los falsos positivos.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Ejemplo ilustrativo con 1.000 casos (prevalencia 5 %, sens. 90 %, esp. 90 %)</span>
+        <svg viewBox="0 0 740 220" role="img" aria-label="Árbol de frecuencias naturales sobre 1000 casos con prevalencia 5 por ciento: 50 enfermas dan 45 verdaderos positivos y 5 falsos negativos; 950 sanas dan 95 falsos positivos y 855 verdaderos negativos; P de enferma dado positivo es 45 sobre 140 igual 32,1 por ciento">
+          <!-- Raíz -->
+          <rect x="20" y="84" width="128" height="44" rx="10" fill="#161A22"/>
+          <text x="84" y="103" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#EDEAE4">1.000 casos</text>
+          <text x="84" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#C9C4BA">población inicial</text>
+
+          <!-- Ramas estado -->
+          <path d="M 148 96 L 222 52 M 148 116 L 222 162" fill="none" stroke="#4A4F5C" stroke-width="1.8"/>
+          <text x="178" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">5 %</text>
+          <text x="178" y="156" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">95 %</text>
+
+          <!-- Enfermas -->
+          <rect x="222" y="24" width="145" height="48" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.5"/>
+          <text x="294" y="45" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">50 enfermas (E)</text>
+          <text x="294" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#8A5A12">prevalencia baja</text>
+
+          <!-- Sanas -->
+          <rect x="222" y="140" width="145" height="48" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.5"/>
+          <text x="294" y="161" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">950 sanas (Eᶜ)</text>
+          <text x="294" y="178" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#2F6B47">mayoría del grupo</text>
+
+          <!-- Ramas test -->
+          <path d="M 367 40 L 444 28 M 367 56 L 444 74" fill="none" stroke="#8A5A12" stroke-width="1.5"/>
+          <path d="M 367 154 L 444 134 M 367 170 L 444 184" fill="none" stroke="#2F6B47" stroke-width="1.5"/>
+
+          <!-- 4 hojas -->
+          <rect x="444" y="10" width="148" height="32" rx="7" fill="#E1F0E5" stroke="#2F6B47" stroke-width="1.6"/>
+          <text x="518" y="30" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">45 (+) VP (90%)</text>
+
+          <rect x="444" y="56" width="148" height="32" rx="7" fill="#FAF8F5" stroke="#C9C4BA"/>
+          <text x="518" y="76" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C">5 (−) FN (10%)</text>
+
+          <rect x="444" y="116" width="148" height="32" rx="7" fill="#FBECE8" stroke="#C2412D" stroke-width="1.6"/>
+          <text x="518" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8E2B1C">95 (+) FP (10%)</text>
+
+          <rect x="444" y="166" width="148" height="32" rx="7" fill="#FAF8F5" stroke="#C9C4BA"/>
+          <text x="518" y="186" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C">855 (−) VN (90%)</text>
+
+          <!-- Resultado Bayes -->
+          <rect x="606" y="42" width="122" height="104" rx="10" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.6"/>
+          <text x="667" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">POSITIVOS = 140</text>
+          <text x="667" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#161A22">45 VP + 95 FP</text>
+          <line x1="622" y1="96" x2="712" y2="96" stroke="#E0972E"/>
+          <text x="667" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C">P(E | +) = 45/140</text>
+          <text x="667" y="135" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#8E2B1C">32,1 %</text>
+        </svg>
+        <figcaption class="figura-pie">Este ejemplo usa parámetros genéricos (5 %, 90 %, 90 %). Ahora vas a probar con la simulación interactiva y después con los datos reales del tambo.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Simulador de Bayes y falsos positivos (100 casos)</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Cada cuadrado representa 1 caso (sobre 100). Ajustá prevalencia, sensibilidad y especificidad para ver cómo cambian los verdaderos positivos frente a los falsos positivos.</p>
+        <div class="demo-controls">
+          <label for="u4-prev">
+            <span>Prevalencia P(E): <b id="u4-prev-v">5 %</b></span>
+            <input type="range" id="u4-prev" min="1" max="50" step="1" value="5">
+          </label>
+          <label for="u4-sens">
+            <span>Sensibilidad P(+|E): <b id="u4-sens-v">90 %</b></span>
+            <input type="range" id="u4-sens" min="50" max="99" step="1" value="90">
+          </label>
+          <label for="u4-spec">
+            <span>Especificidad P(−|Eᶜ): <b id="u4-spec-v">90 %</b></span>
+            <input type="range" id="u4-spec" min="50" max="99" step="1" value="90">
+          </label>
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+          <button type="button" class="btn" data-p="1" data-se="90" data-sp="90">Caso raro (1 %)</button>
+          <button type="button" class="btn" data-p="5" data-se="90" data-sp="90">Ejemplo guía (5 %)</button>
+          <button type="button" class="btn" data-p="30" data-se="90" data-sp="90">Brote (30 %)</button>
+        </div>
+        <div class="bayes-layout">
+          <svg id="u4-svg" viewBox="0 0 260 260" width="100%" role="img" aria-label="Grilla de 100 casos clasificados en verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos" style="max-width:280px;margin:0 auto;display:block;"></svg>
+          <div class="bayes-cards">
+            <div class="b-card vp"><span class="b-lbl">Verdaderos + (VP)</span><span class="b-val" id="u4-vp">-</span></div>
+            <div class="b-card fp"><span class="b-lbl">Falsos + (FP)</span><span class="b-val" id="u4-fp">-</span></div>
+            <div class="b-card"><span class="b-lbl">Falsos − (FN)</span><span class="b-val" id="u4-fn">-</span></div>
+            <div class="b-card"><span class="b-lbl">Verdaderos − (VN)</span><span class="b-val" id="u4-vn">-</span></div>
+            <div class="b-card res"><span class="b-lbl">P(enferma | positivo) = VP / (VP + FP)</span><span class="b-val" id="u4-ppv">-</span></div>
+          </div>
+        </div>
+        <p class="demo-caption" id="u4-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Calculá <code>P(enferma | CMT+)</code> con Bayes usando las tasas de <code>sanidad.csv</code>, y comprobá el resultado simulando 10.000 vacas.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Por qué</span>
+      <p>¿Por qué esa probabilidad da mucho menor que la sensibilidad del test?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Probabilidad total suma un evento por todos los escenarios posibles: <code>P(+) = P(+|E)P(E) + P(+|Eᶜ)P(Eᶜ)</code>.</li>
+        <li>Bayes invierte la condicional: <code>P(E | +)</code> depende tanto del test como de la prevalencia previa <code>P(E)</code>.</li>
+        <li>Simular miles de casos con números aleatorios es una forma directa de verificar un cálculo de Bayes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Bayes calculado por el agente, verificado por simulación</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Con tambo/sanidad.csv (https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/sanidad.csv), filtrá los registros de tipo "test CMT" y calculá prevalencia, sensibilidad, especificidad y P(enferma | CMT positivo) usando el teorema de Bayes.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Separó solo las filas <code>test CMT</code> (1.440) sin mezclarlas con las 191 de <code>mastitis clínica</code>?</li>
+            <li>¿Distinguió bien sensibilidad <code>P(+|E)</code> de valor predictivo <code>P(E|+)</code>?</li>
+            <li>Corré vos una simulación de 10.000 vacas con la prevalencia, sensibilidad y especificidad que informó el agente: la proporción simulada de enfermas entre las positivas tiene que coincidir con su resultado.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Falsos positivos en tu negocio</h2>
+      <p>Pensá en una regla de alerta, clasificación o detección dentro de tu negocio (por ejemplo: detectar una falla, marcar un cliente en riesgo o rechazar un lote). Estimá cuál sería la tasa base real del problema y usá Bayes para analizar cuántos falsos positivos genera una alarma aunque tenga 90 % de sensibilidad.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook trabajás con <code>sanidad.csv</code>, construís la tabla cruzada del CMT, aplicás Bayes y verificás el número simulando 10.000 vacas.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u4/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u4.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u4.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var sPrev = document.getElementById("u4-prev");
+  var sSens = document.getElementById("u4-sens");
+  var sSpec = document.getElementById("u4-spec");
+  var vPrev = document.getElementById("u4-prev-v");
+  var vSens = document.getElementById("u4-sens-v");
+  var vSpec = document.getElementById("u4-spec-v");
+  var svg = document.getElementById("u4-svg");
+  var elVp = document.getElementById("u4-vp");
+  var elFp = document.getElementById("u4-fp");
+  var elFn = document.getElementById("u4-fn");
+  var elVn = document.getElementById("u4-vn");
+  var elPpv = document.getElementById("u4-ppv");
+  var cap = document.getElementById("u4-cap");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function draw() {
+    var prev = parseInt(sPrev.value, 10) / 100;
+    var sens = parseInt(sSens.value, 10) / 100;
+    var spec = parseInt(sSpec.value, 10) / 100;
+    vPrev.textContent = Math.round(prev * 100) + " %";
+    vSens.textContent = Math.round(sens * 100) + " %";
+    vSpec.textContent = Math.round(spec * 100) + " %";
+
+    var vpExact = 100 * prev * sens;
+    var fnExact = 100 * prev * (1 - sens);
+    var fpExact = 100 * (1 - prev) * (1 - spec);
+    var vnExact = 100 * (1 - prev) * spec;
+    var ppv = (prev * sens) / (prev * sens + (1 - prev) * (1 - spec));
+
+    elVp.textContent = fmt(vpExact, 1);
+    elFp.textContent = fmt(fpExact, 1);
+    elFn.textContent = fmt(fnExact, 1);
+    elVn.textContent = fmt(vnExact, 1);
+    elPpv.textContent = fmt(ppv * 100, 1) + " %";
+
+    // Round counts to 100 tiles for visual grid
+    var nVp = Math.round(vpExact);
+    var nFn = Math.round(fnExact);
+    var nFp = Math.round(fpExact);
+    var nVn = 100 - nVp - nFn - nFp;
+    if (nVn < 0) { nFp += nVn; nVn = 0; }
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var types = [];
+    for (var i = 0; i < nVp; i++) types.push("vp");
+    for (var j = 0; j < nFn; j++) types.push("fn");
+    for (var k = 0; k < nFp; k++) types.push("fp");
+    while (types.length < 100) types.push("vn");
+
+    var colors = { vp: "#2F6B47", fn: "#E0972E", fp: "#C2412D", vn: "#D7D2C8" };
+    for (var idx = 0; idx < 100; idx++) {
+      var r = Math.floor(idx / 10), c = idx % 10;
+      var rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", 10 + c * 24);
+      rect.setAttribute("y", 10 + r * 24);
+      rect.setAttribute("width", 20);
+      rect.setAttribute("height", 20);
+      rect.setAttribute("rx", 4);
+      rect.setAttribute("fill", colors[types[idx]]);
+      svg.appendChild(rect);
+    }
+
+    cap.innerHTML = "<b>Verde = VP · Rojo = FP · Ámbar = FN · Gris = VN.</b> Con prevalencia del " + Math.round(prev * 100) + " %, de cada 100 casos hay " + fmt(vpExact, 1) + " verdaderos positivos y " + fmt(fpExact, 1) + " falsos positivos.";
+  }
+
+  sPrev.addEventListener("input", draw);
+  sSens.addEventListener("input", draw);
+  sSpec.addEventListener("input", draw);
+  var presets = document.querySelectorAll("#demo [data-p]");
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener("click", function () {
+      sPrev.value = this.getAttribute("data-p");
+      sSens.value = this.getAttribute("data-se");
+      sSpec.value = this.getAttribute("data-sp");
+      draw();
+    });
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>

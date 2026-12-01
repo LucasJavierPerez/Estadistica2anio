@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 3 — Correlación y regresión descriptiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.demo-controls label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.demo-controls input[type="range"]{flex:1;min-width:110px;accent-color:var(--acento);}
+.demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;}
+.btn.activo{background:var(--acento-soft);border-color:var(--acento);color:var(--acento-ink);font-weight:600;}
+@media (max-width:600px){.demo-controls{grid-template-columns:1fr;}.demo-stats{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 3</span>
+    <h1>Correlación y regresión descriptiva</h1>
+    <p class="lede">¿Cuánto rinde el maíz según la lluvia? Medir la fuerza de una relación, ajustar una recta por mínimos cuadrados y mirar lo que queda afuera de la línea.</p>
+    <div class="hero-meta">
+      <span class="dominio">Agro</span>
+      <span class="semanas">Semanas 9–11</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Asociación entre variables</p>
+    <h2>Si sube una, ¿sube o baja la otra?</h2>
+    <p class="section-lede">Primero medimos si dos variables cuantitativas se mueven juntas —y si lo hacen en línea recta o en curva.</p>
+
+    <div class="teoria">
+      <p>La <b>covarianza</b> indica el sentido en que varían juntas dos variables respecto de sus medias, pero su número cambia si pasás de milímetros a centímetros o de kilos a toneladas. Para comparar sin depender de las unidades se usan dos coeficientes entre <code>−1</code> y <code>+1</code>:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Covarianza</span>
+          <div class="f-eq">s<sub>xy</sub> = Σ(x<sub>i</sub>−x̄)(y<sub>i</sub>−ȳ) / (n−1)</div>
+          <p>Positiva si suben juntas; negativa si una sube cuando la otra baja. Depende de las unidades.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Pearson (r)</span>
+          <div class="f-eq">r = s<sub>xy</sub> / (s<sub>x</sub> · s<sub>y</sub>)</div>
+          <p>Entre <code>−1</code> y <code>+1</code>. Mide la fuerza de una relación <b>lineal</b>. Sensible a valores extremos.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Spearman (ρ)</span>
+          <div class="f-eq">Pearson sobre los rangos</div>
+          <p>Ordena cada variable del 1 al <code>n</code>. Mide toda relación <b>monótona</b> (aunque sea curva) y resiste outliers.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Cuatro relaciones distintas vistas en dispersión</span>
+        <svg viewBox="0 0 740 180" role="img" aria-label="Cuatro gráficos de dispersión: asociación lineal positiva, lineal negativa como tanque diario, sin relación con r cerca de cero, y curva monótona donde Spearman supera a Pearson">
+          <!-- Panel 1: Positiva -->
+          <rect x="14" y="18" width="166" height="128" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="28" y1="132" x2="166" y2="132" stroke="#4A4F5C"/><line x1="28" y1="34" x2="28" y2="132" stroke="#4A4F5C"/>
+          <g fill="#3E8E5F">
+            <circle cx="42" cy="120" r="3.5"/><circle cx="56" cy="108" r="3.5"/><circle cx="68" cy="112" r="3.5"/><circle cx="82" cy="92" r="3.5"/>
+            <circle cx="96" cy="84" r="3.5"/><circle cx="110" cy="78" r="3.5"/><circle cx="122" cy="64" r="3.5"/><circle cx="136" cy="56" r="3.5"/><circle cx="150" cy="46" r="3.5"/>
+          </g>
+          <text x="97" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">Lineal positiva (r ≈ +0,9)</text>
+
+          <!-- Panel 2: Negativa -->
+          <rect x="196" y="18" width="166" height="128" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="210" y1="132" x2="348" y2="132" stroke="#4A4F5C"/><line x1="210" y1="34" x2="210" y2="132" stroke="#4A4F5C"/>
+          <g fill="#C2412D">
+            <circle cx="224" cy="46" r="3.5"/><circle cx="238" cy="58" r="3.5"/><circle cx="252" cy="62" r="3.5"/><circle cx="266" cy="76" r="3.5"/>
+            <circle cx="280" cy="84" r="3.5"/><circle cx="294" cy="96" r="3.5"/><circle cx="308" cy="102" r="3.5"/><circle cx="322" cy="116" r="3.5"/><circle cx="336" cy="122" r="3.5"/>
+          </g>
+          <text x="279" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">Lineal negativa (r ≈ −0,9)</text>
+
+          <!-- Panel 3: Ruido -->
+          <rect x="378" y="18" width="166" height="128" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="392" y1="132" x2="530" y2="132" stroke="#4A4F5C"/><line x1="392" y1="34" x2="392" y2="132" stroke="#4A4F5C"/>
+          <g fill="#4A4F5C">
+            <circle cx="406" cy="56" r="3.5"/><circle cx="420" cy="112" r="3.5"/><circle cx="434" cy="74" r="3.5"/><circle cx="448" cy="48" r="3.5"/>
+            <circle cx="462" cy="104" r="3.5"/><circle cx="476" cy="62" r="3.5"/><circle cx="490" cy="118" r="3.5"/><circle cx="504" cy="82" r="3.5"/><circle cx="518" cy="54" r="3.5"/>
+          </g>
+          <text x="461" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#4A4F5C">Sin patrón (r ≈ 0)</text>
+
+          <!-- Panel 4: Monótona no lineal -->
+          <rect x="560" y="18" width="166" height="128" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="574" y1="132" x2="712" y2="132" stroke="#4A4F5C"/><line x1="574" y1="34" x2="574" y2="132" stroke="#4A4F5C"/>
+          <g fill="#E0972E">
+            <circle cx="588" cy="122" r="3.5"/><circle cx="604" cy="120" r="3.5"/><circle cx="620" cy="116" r="3.5"/><circle cx="636" cy="110" r="3.5"/>
+            <circle cx="652" cy="100" r="3.5"/><circle cx="668" cy="84" r="3.5"/><circle cx="684" cy="64" r="3.5"/><circle cx="700" cy="40" r="3.5"/>
+          </g>
+          <text x="643" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">Curva monótona (ρ = 1 &gt; r)</text>
+        </svg>
+        <figcaption class="figura-pie">En <code>tanque_diario.csv</code> del tambo, el calor reduce la producción por estrés térmico: <code>temp_max</code> y <code>litros_remitidos</code> tienen <b>r = −0,744</b>.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Calculá Pearson y Spearman entre <code>lluvia_ciclo_mm</code> y <code>rinde_kg_ha</code> para el maíz de <code>campanas.csv</code>, y entre <code>temp_max</code> y <code>litros_remitidos</code> en <code>tanque_diario.csv</code>.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>En la relación entre <code>dias_en_leche</code> y <code>litros_dia</code> del tambo, ¿esperás que Pearson y Spearman den iguales o distintos? ¿Por qué?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Pearson (<code>r</code>) mide asociación <b>lineal</b>; Spearman (<code>ρ</code>) mide asociación <b>monótona</b> sobre los rangos.</li>
+        <li>Ambos van de <code>−1</code> a <code>+1</code> y no tienen unidades.</li>
+        <li>Un <code>r ≈ 0</code> solo descarta relación lineal: puede haber una curva fuerte (como una U).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Causalidad vs asociación</p>
+    <h2>Que caminen juntas no prueba quién empuja</h2>
+    <p class="section-lede">Dos variables pueden correlacionar fuerte porque una tercera variable mueve a las dos al mismo tiempo.</p>
+
+    <div class="teoria">
+      <p>Encontrar <code>r = 0,7</code> o <code>r = −0,7</code> no demuestra que una variable cause a la otra. Hay tres explicaciones posibles para una correlación observada:</p>
+
+      <div class="grid-3">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Causa directa</h3><span class="pill">X → Y</span></div>
+          <p>Cambiar <code>X</code> produce un cambio en <code>Y</code> (por ejemplo, lluvia disponible durante el ciclo y rinde del cultivo).</p>
+        </div>
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Variable confusora</h3><span class="pill rojo">Z → X, Y</span></div>
+          <p>Una tercera variable <code>Z</code> empuja a ambas. Si no la medís, atribuís el efecto de <code>Z</code> a <code>X</code>.</p>
+        </div>
+        <div class="tarjeta suave">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Causalidad inversa o azar</h3><span class="pill amber">Y → X</span></div>
+          <p><code>Y</code> provoca <code>X</code>, o las dos crecen a la vez a lo largo del tiempo sin conectarse entre sí.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">El confusor en Los Talas: fertilización, calidad de suelo y rinde</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Diagrama triangular donde el índice de productividad del suelo apunta tanto a la fertilización nitrogenada con r=0,808 como al rinde, explicando parte de la correlación r=0,492 entre fertilización y rinde">
+          <defs>
+            <marker id="arr-u3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1,2 L8,5 L1,8 z" fill="#161A22"/>
+            </marker>
+          </defs>
+          <!-- Nodo superior: Confusor -->
+          <rect x="235" y="16" width="270" height="48" rx="12" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.8"/>
+          <text x="370" y="37" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Índice de productividad (Z)</text>
+          <text x="370" y="54" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8A5A12">calidad de suelo del lote (lotes.csv)</text>
+
+          <!-- Flechas Z -> X y Z -> Y -->
+          <line x1="295" y1="64" x2="188" y2="118" stroke="#161A22" stroke-width="2" marker-end="url(#arr-u3)"/>
+          <text x="206" y="88" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">r = 0,808</text>
+          <line x1="445" y1="64" x2="552" y2="118" stroke="#161A22" stroke-width="2" marker-end="url(#arr-u3)"/>
+          <text x="534" y="88" text-anchor="start" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#2F6B47">mejor suelo → más rinde</text>
+
+          <!-- Nodo izq: fert_n -->
+          <rect x="40" y="122" width="220" height="50" rx="10" fill="#ffffff" stroke="#161A22" stroke-width="1.4"/>
+          <text x="150" y="144" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#161A22">fert_n_kg_ha (X)</text>
+          <text x="150" y="161" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">en lotes mejores se aplica más N</text>
+
+          <!-- Nodo der: rinde -->
+          <rect x="480" y="122" width="220" height="50" rx="10" fill="#E1F0E5" stroke="#3E8E5F" stroke-width="1.6"/>
+          <text x="590" y="144" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" fill="#161A22">rinde_kg_ha (Y)</text>
+          <text x="590" y="161" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2F6B47">cosecha del maíz</text>
+
+          <!-- Relación observada -->
+          <line x1="266" y1="147" x2="472" y2="147" stroke="#C2412D" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <rect x="305" y="135" width="130" height="24" rx="12" fill="#FBECE8" stroke="#C2412D"/>
+          <text x="370" y="151" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8E2B1C">r observada = 0,492</text>
+        </svg>
+        <figcaption class="figura-pie">En datos observacionales (sin experimento aleatorio), el productor fertiliza más los lotes con mejor <code>indice_productividad</code>. La correlación simple mezcla el efecto real del nitrógeno con el potencial previo del suelo.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Uní <code>campanas.csv</code> con <code>lotes.csv</code> por <code>lote_id</code> y calculá las correlaciones entre <code>fert_n_kg_ha</code>, <code>indice_productividad</code> y <code>rinde_kg_ha</code> en maíz.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si le recomendás a un lote pobre duplicar el nitrógeno mirando solo la correlación entre <code>fert_n_kg_ha</code> y <code>rinde_kg_ha</code>, ¿qué factor del terreno estás pasando por alto?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Correlación ≠ causalidad: siempre buscá posibles variables confusoras antes de concluir causa-efecto.</li>
+        <li>En datos observacionales, las decisiones previas (como fertilizar más los mejores lotes) crean correlaciones engañosas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Recta de mínimos cuadrados</p>
+    <h2>Ajustar la recta y leer sus dos números</h2>
+    <p class="section-lede">La regresión lineal simple resume una nube de puntos con una recta: acá la usamos para describir; en Unidad 9 viene la inferencia.</p>
+
+    <div class="teoria">
+      <p>Dado un predictor <code>x</code> (como <code>lluvia_ciclo_mm</code>) y una respuesta <code>y</code> (como <code>rinde_kg_ha</code>), proponemos una recta descriptiva <code>ŷ = b₀ + b₁·x</code>. Cada punto observado <code>(xᵢ, yᵢ)</code> queda a una distancia vertical <code>eᵢ = yᵢ − ŷᵢ</code> llamada <b>residuo</b>.</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Recta ajustada</span>
+          <div class="f-eq">ŷ = b<sub>0</sub> + b<sub>1</sub> · x</div>
+          <p>Siempre pasa por el punto medio <code>(x̄, ȳ)</code>. Minimiza <code>Σ e<sub>i</sub>²</code> (mínimos cuadrados).</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Pendiente (b₁)</span>
+          <div class="f-eq">b<sub>1</sub> = s<sub>xy</sub> / s<sub>x</sub>² = r · (s<sub>y</sub> / s<sub>x</sub>)</div>
+          <p>Cuánto cambia <code>ŷ</code> en promedio por cada unidad adicional de <code>x</code>, dentro del rango observado.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Ordenada (b₀)</span>
+          <div class="f-eq">b<sub>0</sub> = ȳ − b<sub>1</sub> · x̄</div>
+          <p>Valor predicho en <code>x = 0</code>. Cuidado con extrapolar: 0 mm de lluvia no da maíz.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Mínimos cuadrados: minimizar la suma de los residuos al cuadrado</span>
+        <svg viewBox="0 0 740 200" role="img" aria-label="Nube de puntos con recta ajustada y barra, mostrando las distancias verticales e_i llamadas residuos y el centro (x barra, y barra)">
+          <line x1="64" y1="168" x2="680" y2="168" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="64" y1="22" x2="64" y2="168" stroke="#161A22" stroke-width="1.3"/>
+          <text x="372" y="190" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#4A4F5C">x (lluvia_ciclo_mm)</text>
+          <text x="24" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#4A4F5C" transform="rotate(-90 24 96)">y (rinde)</text>
+
+          <!-- Recta: y = 148 - 0.19*(x - 90) -->
+          <line x1="90" y1="148" x2="640" y2="43.5" stroke="#2F6B47" stroke-width="2.6"/>
+
+          <!-- Residuos verticales -->
+          <line x1="140" y1="138.5" x2="140" y2="112" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="230" y1="121.4" x2="230" y2="144" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="330" y1="102.4" x2="330" y2="76" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="450" y1="79.6" x2="450" y2="124" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+          <line x1="570" y1="56.8" x2="570" y2="38" stroke="#C2412D" stroke-width="2" stroke-dasharray="3 2"/>
+
+          <!-- Puntos -->
+          <g fill="#3E8E5F" stroke="#161A22" stroke-width="1.2">
+            <circle cx="140" cy="112" r="5"/>
+            <circle cx="230" cy="144" r="5"/>
+            <circle cx="330" cy="76" r="5"/>
+            <circle cx="450" cy="124" r="5"/>
+            <circle cx="570" cy="38" r="5"/>
+          </g>
+          <!-- Centro (x̄, ȳ) -->
+          <circle cx="365" cy="95.75" r="6" fill="#E0972E" stroke="#161A22" stroke-width="1.5"/>
+          <text x="378" y="114" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">(x̄, ȳ)</text>
+
+          <text x="462" y="106" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8E2B1C">eᵢ = yᵢ − ŷᵢ (negativo)</text>
+          <text x="340" y="70" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8E2B1C">eᵢ &gt; 0</text>
+          <text x="580" y="64" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">ŷ = b₀ + b₁x</text>
+        </svg>
+        <figcaption class="figura-pie">Elevar los residuos al cuadrado evita que errores positivos y negativos se cancelen y castiga más los desvíos grandes.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Ajuste interactivo: maíz en Los Talas (n = 50)</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Datos reales de <code>campanas.csv</code> (maíz: lluvia del ciclo vs rinde). Probá ajustar vos la recta moviendo los controles, o comparala con mínimos cuadrados.</p>
+        <div class="demo-controls">
+          <label for="u3-b0">
+            <span>Ordenada b₀ = <b id="u3-b0-val">3500</b></span>
+            <input type="range" id="u3-b0" min="0" max="9000" step="50" value="3500">
+          </label>
+          <label for="u3-b1">
+            <span>Pendiente b₁ = <b id="u3-b1-val">8,0</b></span>
+            <input type="range" id="u3-b1" min="-2" max="15" step="0.1" value="8">
+          </label>
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+          <button type="button" class="btn" id="u3-ols">Ajustar mínimos cuadrados (OLS)</button>
+          <button type="button" class="btn" id="u3-drought">Excluir sequía 2022/23</button>
+        </div>
+        <svg id="u3-svg" viewBox="0 0 640 270" width="100%" role="img" aria-label="Diagrama de dispersión interactivo de lluvia del ciclo contra rinde en maíz de Los Talas" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Recta actual</span><span class="s-val" id="u3-eq">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Error cuadrático medio</span><span class="s-val" id="u3-rmse">-</span></div>
+          <div class="stat-box"><span class="s-lbl">R² sobre los puntos activos</span><span class="s-val" id="u3-r2">-</span></div>
+        </div>
+        <p class="demo-caption" id="u3-cap" aria-live="polite">Mové b₀ y b₁ para bajar el error cuadrático o tocá «Ajustar mínimos cuadrados». Los puntos en rojo oscuro son la campaña de sequía 2022/23.</p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Ajustá la recta <code>rinde_kg_ha ~ lluvia_ciclo_mm</code> para las 50 campañas de maíz de Los Talas y leé su pendiente y su ordenada.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Qué pasaría si</span>
+      <p>¿Qué pasaría con la pendiente si sacaras la campaña 2022/23?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>ŷ = b₀ + b₁·x</code> resume la tendencia lineal; <code>b₁</code> es el cambio promedio en <code>y</code> por unidad de <code>x</code>.</li>
+        <li>Mínimos cuadrados elige la recta que minimiza <code>Σ (yᵢ − ŷᵢ)²</code>.</li>
+        <li>Nunca interpretes <code>b₀</code> fuera del rango de tus datos ni confundas regresión descriptiva con prueba de causalidad.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Diagnóstico de la recta</p>
+    <h2>Cuánto explica R² y qué cuentan los residuos</h2>
+    <p class="section-lede">Un R² alto no garantiza que la recta sea el modelo correcto; siempre hay que graficar los residuos.</p>
+
+    <div class="teoria">
+      <div class="formula">R² = 1 − [ Σ(y<sub>i</sub> − ŷ<sub>i</sub>)² / Σ(y<sub>i</sub> − ȳ)² ] <span style="font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink-soft);display:block;margin-top:4px;">En regresión lineal simple coincide con r²: proporción de la variación de y explicada por la recta.</span></div>
+
+      <p>Si el modelo lineal describe bien los datos, el gráfico de <b>residuos vs predichos</b> tiene que verse como una nube sin estructura alrededor del cero. Si aparece un patrón, la recta está escondiendo algo importante:</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Tres diagnósticos leyendo los residuos eᵢ = yᵢ − ŷᵢ</span>
+        <svg viewBox="0 0 740 165" role="img" aria-label="Tres gráficos de residuos contra valores predichos: nube aleatoria sin patrón, curvatura en U como la curva de lactancia, y punto extremo aislado como granizo">
+          <!-- 1: Buen ajuste -->
+          <rect x="14" y="16" width="222" height="118" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="28" y1="75" x2="222" y2="75" stroke="#2F6B47" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g fill="#3E8E5F">
+            <circle cx="44" cy="60" r="3.5"/><circle cx="66" cy="92" r="3.5"/><circle cx="88" cy="52" r="3.5"/><circle cx="110" cy="88" r="3.5"/>
+            <circle cx="132" cy="64" r="3.5"/><circle cx="154" cy="94" r="3.5"/><circle cx="176" cy="58" r="3.5"/><circle cx="198" cy="82" r="3.5"/>
+          </g>
+          <text x="125" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">Nube pareja: relación lineal OK</text>
+
+          <!-- 2: Curvatura -->
+          <rect x="259" y="16" width="222" height="118" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="273" y1="75" x2="467" y2="75" stroke="#4A4F5C" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <g fill="#E0972E">
+            <circle cx="288" cy="98" r="3.5"/><circle cx="312" cy="70" r="3.5"/><circle cx="336" cy="50" r="3.5"/><circle cx="360" cy="42" r="3.5"/>
+            <circle cx="384" cy="46" r="3.5"/><circle cx="408" cy="64" r="3.5"/><circle cx="432" cy="88" r="3.5"/><circle cx="456" cy="112" r="3.5"/>
+          </g>
+          <text x="370" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">Arco: falta una curva (lactancia)</text>
+
+          <!-- 3: Residuo extremo / influyente -->
+          <rect x="504" y="16" width="222" height="118" rx="8" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <line x1="518" y1="75" x2="712" y2="75" stroke="#4A4F5C" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <g fill="#3E8E5F">
+            <circle cx="534" cy="68" r="3.5"/><circle cx="556" cy="82" r="3.5"/><circle cx="578" cy="64" r="3.5"/><circle cx="600" cy="79" r="3.5"/>
+            <circle cx="644" cy="72" r="3.5"/><circle cx="666" cy="84" r="3.5"/><circle cx="688" cy="67" r="3.5"/>
+          </g>
+          <circle cx="622" cy="118" r="5" fill="#C2412D" stroke="#161A22" stroke-width="1.2"/>
+          <text x="642" y="121" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8E2B1C">granizo</text>
+          <text x="615" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">Residuo extremo / influyente</text>
+        </svg>
+      </figure>
+
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Residuo grande vs punto influyente</h3><span class="pill amber">palanca</span></div>
+          <p>El lote <code>L04</code> con <b>granizo</b> (<code>773 mm</code>, <code>3.811 kg/ha</code>) está en el medio de las lluvias: deja un residuo vertical enorme sin inclinar mucho la recta. En cambio, un grupo de puntos muy alejado en el eje <code>x</code> tiene <b>alta palanca</b>: puede arrastrar la pendiente entera.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Curvatura oculta</h3><span class="pill">no lineal</span></div>
+          <p>En <code>control_lechero.csv</code>, la producción sube al inicio de la lactancia hasta un pico cerca del día 50 y luego cae suavemente: una recta capta la baja general (<code>r = −0,743</code>), pero los residuos revelan esa curva.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Graficá los residuos de la regresión de maíz y comparalos con los de ajustar una recta a <code>litros_dia ~ dias_en_leche</code> en el tambo.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si el R² de una recta da 0,55 pero el gráfico de residuos dibuja un arco claro en U, ¿alcanza con el R² para decir que la recta es un buen resumen?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>R²</code> mide qué fracción de la variación de <code>y</code> captura la recta, pero nunca reemplaza mirar el gráfico.</li>
+        <li>Un gráfico de residuos con forma de arco indica relación no lineal; puntos alejados en <code>x</code> pueden ser influyentes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Auditar causalidad y residuos</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Con campanas.csv y lotes.csv de Los Talas (https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/agro/), analizá qué explica el rinde del maíz (lluvia_ciclo_mm y fert_n_kg_ha) y ajustá una regresión lineal simple para rinde ~ lluvia.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Interpretó la correlación de <code>fert_n_kg_ha</code> como causalidad directa o revisó el confusor <code>indice_productividad</code>?</li>
+            <li>¿Graficó los residuos de la recta? ¿Mencionó el lote con <code>granizo</code> y la influencia de <code>2022/23</code>?</li>
+            <li>¿Aclaró que el análisis es descriptivo y evitó extrapolar a <code>0 mm</code>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Una regresión simple en tu negocio</h2>
+      <p>Elegí dos variables cuantitativas de tu propio dataset donde sospeches una relación. Calculá Pearson y Spearman, ajustá una recta descriptiva por mínimos cuadrados, interpretá su pendiente y su <code>R²</code>, graficá los residuos y discutí si existe alguna variable confusora que explique parte de la asociación.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook calculás correlaciones en agro y tambo, chequeás el confusor de suelo en Los Talas, ajustás la recta de maíz con y sin sequía y examinás sus residuos.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u3/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u3.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u3.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Real maize observations from CuencaDatos limpio/agro/campanas.csv: [lluvia_ciclo_mm, rinde_kg_ha, is_2022_23]
+  var MAIZ = [
+    [841,10817,0],[774,8956,0],[732,10847,0],[784,10786,0],[759,10408,0],
+    [730,8904,0],[753,10409,0],[768,10967,0],[713,9550,0],[773,3811,0],
+    [794,9282,0],[801,9823,0],[755,8851,0],[815,12071,0],[782,9193,0],
+    [733,10450,0],[787,8450,0],[735,11540,0],[800,10628,0],[798,10749,0],
+    [790,10440,0],[730,8644,0],[766,9803,0],[771,10485,0],[787,9681,0],
+    [242,5229,1],[211,4377,1],[230,6471,1],[229,6535,1],[232,5948,1],
+    [232,3417,1],[232,4994,1],[213,6346,1],[617,10058,0],[633,9700,0],
+    [604,9457,0],[565,9022,0],[577,8279,0],[643,10681,0],[637,8138,0],
+    [644,9630,0],[665,9450,0],[1038,11506,0],[1005,9832,0],[1072,11893,0],
+    [1000,11188,0],[1104,8978,0],[1032,10638,0],[1102,10837,0],[1082,10935,0]
+  ];
+
+  var sB0 = document.getElementById("u3-b0");
+  var sB1 = document.getElementById("u3-b1");
+  var lB0 = document.getElementById("u3-b0-val");
+  var lB1 = document.getElementById("u3-b1-val");
+  var btnOls = document.getElementById("u3-ols");
+  var btnDrought = document.getElementById("u3-drought");
+  var svg = document.getElementById("u3-svg");
+  var elEq = document.getElementById("u3-eq");
+  var elRmse = document.getElementById("u3-rmse");
+  var elR2 = document.getElementById("u3-r2");
+  var cap = document.getElementById("u3-cap");
+  var NS = "http://www.w3.org/2000/svg";
+  var excludeDrought = false;
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function add(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function activeData() {
+    return excludeDrought ? MAIZ.filter(function (p) { return p[2] === 0; }) : MAIZ;
+  }
+
+  function computeOLS(pts) {
+    var n = pts.length, sx = 0, sy = 0;
+    for (var i = 0; i < n; i++) { sx += pts[i][0]; sy += pts[i][1]; }
+    var mx = sx / n, my = sy / n, num = 0, den = 0;
+    for (var j = 0; j < n; j++) {
+      num += (pts[j][0] - mx) * (pts[j][1] - my);
+      den += (pts[j][0] - mx) * (pts[j][0] - mx);
+    }
+    var b1 = num / den;
+    var b0 = my - b1 * mx;
+    return { b0: b0, b1: b1 };
+  }
+
+  function draw() {
+    var b0 = parseFloat(sB0.value);
+    var b1 = parseFloat(sB1.value);
+    lB0.textContent = Math.round(b0);
+    lB1.textContent = fmt(b1, 1);
+
+    var pts = activeData();
+    var sy = 0;
+    for (var i = 0; i < pts.length; i++) sy += pts[i][1];
+    var my = sy / pts.length;
+    var sse = 0, sst = 0;
+    for (var j = 0; j < pts.length; j++) {
+      var yhat = b0 + b1 * pts[j][0];
+      var e = pts[j][1] - yhat;
+      sse += e * e;
+      sst += (pts[j][1] - my) * (pts[j][1] - my);
+    }
+    var rmse = Math.sqrt(sse / pts.length);
+    var r2 = 1 - sse / sst;
+
+    elEq.textContent = "ŷ = " + Math.round(b0) + " + " + fmt(b1, 2) + "·x";
+    elRmse.textContent = Math.round(rmse) + " kg/ha";
+    elR2.textContent = fmt(r2, 3);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var x0 = 60, x1 = 616, y0 = 228, y1 = 20;
+    function px(x) { return x0 + ((x - 150) / 1000) * (x1 - x0); }
+    function py(y) { return y0 - ((y - 2000) / 11000) * (y0 - y1); }
+
+    // Grid
+    for (var gy = 4000; gy <= 12000; gy += 2000) {
+      add("line", { x1: x0, y1: py(gy), x2: x1, y2: py(gy), stroke: "rgba(22,26,34,0.08)" });
+      add("text", { x: x0 - 8, y: py(gy) + 4, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, fill: "#4A4F5C" }, String(gy));
+    }
+    for (var gx = 200; gx <= 1100; gx += 200) {
+      add("text", { x: px(gx), y: y0 + 18, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, fill: "#4A4F5C" }, gx + " mm");
+    }
+    add("line", { x1: x0, y1: y0, x2: x1, y2: y0, stroke: "#161A22", "stroke-width": 1.3 });
+    add("line", { x1: x0, y1: y1, x2: x0, y2: y0, stroke: "#161A22", "stroke-width": 1.3 });
+
+    // Residuos de puntos activos
+    for (var k = 0; k < pts.length; k++) {
+      var xk = pts[k][0], yk = pts[k][1], yh = b0 + b1 * xk;
+      var py1 = Math.max(y1, Math.min(y0, py(yk)));
+      var py2 = Math.max(y1, Math.min(y0, py(yh)));
+      add("line", { x1: px(xk), y1: py1, x2: px(xk), y2: py2, stroke: "rgba(194,65,45,0.28)", "stroke-width": 1.2 });
+    }
+
+    // Recta del usuario / OLS
+    var lx1 = 180, lx2 = 1120;
+    add("line", {
+      x1: px(lx1), y1: Math.max(y1, Math.min(y0, py(b0 + b1 * lx1))),
+      x2: px(lx2), y2: Math.max(y1, Math.min(y0, py(b0 + b1 * lx2))),
+      stroke: "#2F6B47", "stroke-width": 2.6
+    });
+
+    // Todos los puntos (sequía atenuada si está excluida)
+    for (var m = 0; m < MAIZ.length; m++) {
+      var isD = MAIZ[m][2] === 1;
+      if (isD && excludeDrought) {
+        add("circle", { cx: px(MAIZ[m][0]), cy: py(MAIZ[m][1]), r: 4, fill: "none", stroke: "#C9C4BA", "stroke-width": 1.2, "stroke-dasharray": "2 2" });
+      } else {
+        add("circle", {
+          cx: px(MAIZ[m][0]), cy: py(MAIZ[m][1]),
+          r: isD ? 5 : 4.2,
+          fill: isD ? "#C2412D" : "#3E8E5F",
+          stroke: "#161A22", "stroke-width": 0.9, opacity: 0.9
+        });
+      }
+    }
+
+    // Etiquetas discretas
+    add("text", { x: x1, y: y0 + 34, "text-anchor": "end", "font-family": "Inter,sans-serif", "font-size": 11, fill: "#4A4F5C" }, "lluvia_ciclo_mm · rojo = 2022/23 · verde = resto");
+  }
+
+  sB0.addEventListener("input", draw);
+  sB1.addEventListener("input", draw);
+
+  btnOls.addEventListener("click", function () {
+    var ols = computeOLS(activeData());
+    sB0.value = Math.round(ols.b0);
+    sB1.value = ols.b1.toFixed(2);
+    draw();
+    cap.innerHTML = excludeDrought
+      ? "<b>Mínimos cuadrados sin 2022/23 (n = 42):</b> mirá cómo cambió la pendiente respecto del ajuste con las 50 campañas."
+      : "<b>Mínimos cuadrados con las 50 campañas:</b> probá ahora alternar la campaña 2022/23 para ver qué le pasa a la recta.";
+  });
+
+  btnDrought.addEventListener("click", function () {
+    excludeDrought = !excludeDrought;
+    btnDrought.classList.toggle("activo", excludeDrought);
+    btnDrought.textContent = excludeDrought ? "Incluir sequía 2022/23" : "Excluir sequía 2022/23";
+    var ols = computeOLS(activeData());
+    sB0.value = Math.round(ols.b0);
+    sB1.value = ols.b1.toFixed(2);
+    draw();
+    cap.innerHTML = excludeDrought
+      ? "<b>Sequía 2022/23 excluida (n = 42):</b> compará esta pendiente y R² con los de la serie completa."
+      : "<b>Las 50 campañas incluidas:</b> la sequía 2022/23 tira el extremo izquierdo hacia abajo.";
+  });
+
+  draw();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="../assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="../assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="../assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>u7</title>
+    <script type="module" crossorigin src="../assets/index-CA2sQKnW.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-DdZsAcJe.js">
+    <link rel="modulepreload" crossorigin href="../assets/chunk-LvLJmgfZ.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-Bj1aDYRI.js">
+    <link rel="modulepreload" crossorigin href="../assets/compiler-runtime-B3qBwwSJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/jsx-runtime-BqBOg78p.js">
+    <link rel="modulepreload" crossorigin href="../assets/useEventListener-DvoEXWke.js">
+    <link rel="modulepreload" crossorigin href="../assets/defaultLocale-DPBdGRrH.js">
+    <link rel="modulepreload" crossorigin href="../assets/precisionRound-NX56vp6K.js">
+    <link rel="modulepreload" crossorigin href="../assets/defaultLocale-Lfi0pexn.js">
+    <link rel="modulepreload" crossorigin href="../assets/vega-loader.browser-xq8miGHn.js">
+    <link rel="modulepreload" crossorigin href="../assets/utils-DQRuLEof.js">
+    <link rel="modulepreload" crossorigin href="../assets/clsx-Dz_KRrWq.js">
+    <link rel="modulepreload" crossorigin href="../assets/cn-DCUzRj2J.js">
+    <link rel="modulepreload" crossorigin href="../assets/badge-DOX1Xxa9.js">
+    <link rel="modulepreload" crossorigin href="../assets/button-BbCh-29a.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-dom-CSu739Rf.js">
+    <link rel="modulepreload" crossorigin href="../assets/fullscreen-eipL3i3Y.js">
+    <link rel="modulepreload" crossorigin href="../assets/menu-items-DcP01QzW.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BdyjRhEt.js">
+    <link rel="modulepreload" crossorigin href="../assets/createLucideIcon-D5guW7EU.js">
+    <link rel="modulepreload" crossorigin href="../assets/check-BH35Ndha.js">
+    <link rel="modulepreload" crossorigin href="../assets/x-C-6liIBr.js">
+    <link rel="modulepreload" crossorigin href="../assets/select-DZcFyKFQ.js">
+    <link rel="modulepreload" crossorigin href="../assets/tooltip-DTV9tlSr.js">
+    <link rel="modulepreload" crossorigin href="../assets/use-toast-ERM44-k9.js">
+    <link rel="modulepreload" crossorigin href="../assets/useEvent-D91BmmQi.js">
+    <link rel="modulepreload" crossorigin href="../assets/invariant-BUdrueMv.js">
+    <link rel="modulepreload" crossorigin href="../assets/isObject-DvLSfCY5.js">
+    <link rel="modulepreload" crossorigin href="../assets/_baseFor-DKD1r8uL.js">
+    <link rel="modulepreload" crossorigin href="../assets/merge-_9WLTEyt.js">
+    <link rel="modulepreload" crossorigin href="../assets/zod-H_cgTO0M.js">
+    <link rel="modulepreload" crossorigin href="../assets/utils-Wvjk_Y4h.js">
+    <link rel="modulepreload" crossorigin href="../assets/Deferred-DWBqOhWa.js">
+    <link rel="modulepreload" crossorigin href="../assets/uuid-D_zLHhNi.js">
+    <link rel="modulepreload" crossorigin href="../assets/DeferredRequestRegistry-CzVJLtsG.js">
+    <link rel="modulepreload" crossorigin href="../assets/constants-DMpttj8Q.js">
+    <link rel="modulepreload" crossorigin href="../assets/session-DGdfs0bJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/config-C2lTvbuU.js">
+    <link rel="modulepreload" crossorigin href="../assets/requests-DIwGYs0l.js">
+    <link rel="modulepreload" crossorigin href="../assets/useLifecycle-DieWOfXE.js">
+    <link rel="modulepreload" crossorigin href="../assets/useNonce-DfoVjkkH.js">
+    <link rel="modulepreload" crossorigin href="../assets/useTheme-Kwyx4PvL.js">
+    <link rel="modulepreload" crossorigin href="../assets/arrays-DYDL-3-i.js">
+    <link rel="modulepreload" crossorigin href="../assets/strings-wdPMRf6Z.js">
+    <link rel="modulepreload" crossorigin href="../assets/once-DRroIaBz.js">
+    <link rel="modulepreload" crossorigin href="../assets/capabilities-A_KhFcGV.js">
+    <link rel="modulepreload" crossorigin href="../assets/createReducer-CI9qeK_X.js">
+    <link rel="modulepreload" crossorigin href="../assets/paths-SFhaqGlE.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BrR4M-k3.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-HlsDto3K.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-CHcznzB-.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BU26XwgJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-COs9gIu5.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BZr6MMV-.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-DCqxOggh.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-DkA__6UI.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-C9ZB41s2.js">
+    <link rel="modulepreload" crossorigin href="../assets/stex-lcoTi-7o.js">
+    <link rel="modulepreload" crossorigin href="../assets/toDate-B5A0DFEz.js">
+    <link rel="modulepreload" crossorigin href="../assets/purify.es-DvRMX74T.js">
+    <link rel="modulepreload" crossorigin href="../assets/cjs-BRGiG41H.js">
+    <link rel="modulepreload" crossorigin href="../assets/isSymbol-BT6B8Bon.js">
+    <link rel="modulepreload" crossorigin href="../assets/now-CsYTPAhW.js">
+    <link rel="modulepreload" crossorigin href="../assets/debounce-DhnxH9Rh.js">
+    <link rel="modulepreload" crossorigin href="../assets/database-zap-kIkTfzTX.js">
+    <link rel="modulepreload" crossorigin href="../assets/main-B0OX4z33.js">
+    <link rel="modulepreload" crossorigin href="../assets/cells-Dnu4nDoy.js">
+    <link rel="modulepreload" crossorigin href="../assets/ErrorBoundary-DyYDV0HI.js">
+    <link rel="modulepreload" crossorigin href="../assets/kbd-BJB2rf7K.js">
+    <link rel="modulepreload" crossorigin href="../assets/useInstallPackage-hKfTes-m.js">
+    <link rel="modulepreload" crossorigin href="../assets/alert-dialog-BqFLkbUc.js">
+    <link rel="modulepreload" crossorigin href="../assets/dialog-DqOQT_n4.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDebounce-_BZcy6gx.js">
+    <link rel="modulepreload" crossorigin href="../assets/numbers-mY4EY0yG.js">
+    <link rel="modulepreload" crossorigin href="../assets/SSRProvider-BIDQNg9Q.js">
+    <link rel="modulepreload" crossorigin href="../assets/context-C1Tm_47t.js">
+    <link rel="modulepreload" crossorigin href="../assets/useNumberFormatter-CW4V-fpE.js">
+    <link rel="modulepreload" crossorigin href="../assets/usePress-jH2RfcUG.js">
+    <link rel="modulepreload" crossorigin href="../assets/input-CVE-gIjt.js">
+    <link rel="modulepreload" crossorigin href="../assets/ImperativeModal-DEC1mXgV.js">
+    <link rel="modulepreload" crossorigin href="../assets/cell-link-PQYiMZw1.js">
+    <link rel="modulepreload" crossorigin href="../assets/multi-map-CUuNtzHt.js">
+    <link rel="modulepreload" crossorigin href="../assets/alert-DrHguQlr.js">
+    <link rel="modulepreload" crossorigin href="../assets/chevron-right-CG5QYXYk.js">
+    <link rel="modulepreload" crossorigin href="../assets/dropdown-menu-CR7cnzLX.js">
+    <link rel="modulepreload" crossorigin href="../assets/links-B8WzCnbo.js">
+    <link rel="modulepreload" crossorigin href="../assets/useRunCells-C0BPo9m1.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-Ch48HVPK.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-BwrPA9zQ.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-icon-BdZPgXgo.js">
+    <link rel="modulepreload" crossorigin href="../assets/RenderHTML-B5r25cP5.js">
+    <link rel="modulepreload" crossorigin href="../assets/datasource-I-LOgxeP.js">
+    <link rel="modulepreload" crossorigin href="../assets/state-D9EoHCkz.js">
+    <link rel="modulepreload" crossorigin href="../assets/package-B8oXOUM-.js">
+    <link rel="modulepreload" crossorigin href="../assets/sparkles-CC9Bko6a.js">
+    <link rel="modulepreload" crossorigin href="../assets/MarimoErrorOutput-XWqnhvJ6.js">
+    <link rel="modulepreload" crossorigin href="../assets/spinner-UuZAUjoP.js">
+    <link rel="modulepreload" crossorigin href="../assets/html-to-image-D6SgvARi.js">
+    <link rel="modulepreload" crossorigin href="../assets/focus-BaOnnMs-.js">
+    <link rel="modulepreload" crossorigin href="../assets/useAsyncData-C5i0IRVM.js">
+    <link rel="modulepreload" crossorigin href="../assets/LazyAnyLanguageCodeMirror-GdhQ07zA.js">
+    <link rel="modulepreload" crossorigin href="../assets/micromark-factory-space-BUQpMdx2.js">
+    <link rel="modulepreload" crossorigin href="../assets/chunk-5FQGJX7Z-BSzccEgu.js">
+    <link rel="modulepreload" crossorigin href="../assets/markdown-renderer-BQ-BQLiJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/command-2NPJCYDa.js">
+    <link rel="modulepreload" crossorigin href="../assets/field-DNlzfMKW.js">
+    <link rel="modulepreload" crossorigin href="../assets/popover-Bz_0Vkyf.js">
+    <link rel="modulepreload" crossorigin href="../assets/errors-iwK4b4VF.js">
+    <link rel="modulepreload" crossorigin href="../assets/download-B1QFVDP-.js">
+    <link rel="modulepreload" crossorigin href="../assets/table-DQE9hQzM.js">
+    <link rel="modulepreload" crossorigin href="../assets/useIframeCapabilities-DPVTppnD.js">
+    <link rel="modulepreload" crossorigin href="../assets/error-banner-CLO6LFll.js">
+    <link rel="modulepreload" crossorigin href="../assets/formats-BRq458WH.js">
+    <link rel="modulepreload" crossorigin href="../assets/en-US-C7vnqfgk.js">
+    <link rel="modulepreload" crossorigin href="../assets/isValid-DdlR4-BY.js">
+    <link rel="modulepreload" crossorigin href="../assets/dates-DI1TvEEK.js">
+    <link rel="modulepreload" crossorigin href="../assets/maps-n3GaPJwv.js">
+    <link rel="modulepreload" crossorigin href="../assets/extends-Dqvpuc10.js">
+    <link rel="modulepreload" crossorigin href="../assets/emotion-is-prop-valid.esm-Dangy3Bv.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDateFormatter-d3yglQmW.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-icons.esm--O4lBTlZ.js">
+    <link rel="modulepreload" crossorigin href="../assets/RSPContexts-Bk1r00gJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/table-6NxtGaCm.js">
+    <link rel="modulepreload" crossorigin href="../assets/ellipsis-KAhMaCIV.js">
+    <link rel="modulepreload" crossorigin href="../assets/external-link-BTNxSavU.js">
+    <link rel="modulepreload" crossorigin href="../assets/message-circle-1YLdnr8A.js">
+    <link rel="modulepreload" crossorigin href="../assets/trash-2-BJLYnZpG.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-resizable-panels.browser.esm-Ce2ksurd.js">
+    <link rel="modulepreload" crossorigin href="../assets/JsonOutput-05-R3eil.js">
+    <link rel="modulepreload" crossorigin href="../assets/chart-no-axes-column-nqk474t8.js">
+    <link rel="modulepreload" crossorigin href="../assets/square-function-blYaQso8.js">
+    <link rel="modulepreload" crossorigin href="../assets/spec-D1ptWKg6.js">
+    <link rel="modulepreload" crossorigin href="../assets/ellipsis-vertical-CkwWkOQL.js">
+    <link rel="modulepreload" crossorigin href="../assets/refresh-cw-a_9k9BK7.js">
+    <link rel="modulepreload" crossorigin href="../assets/tree-actions-DY8FUp3V.js">
+    <link rel="modulepreload" crossorigin href="../assets/components-zB5yT_R8.js">
+    <link rel="modulepreload" crossorigin href="../assets/column-preview-BLIWbdOX.js">
+    <link rel="modulepreload" crossorigin href="../assets/icons-8tfAri2V.js">
+    <link rel="modulepreload" crossorigin href="../assets/radio-group-rsi1ibXY.js">
+    <link rel="modulepreload" crossorigin href="../assets/floating-outline-DbOtUfo-.js">
+    <link rel="modulepreload" crossorigin href="../assets/objectWithoutPropertiesLoose-DoKw85w0.js">
+    <link rel="modulepreload" crossorigin href="../assets/esm-Cb2bnV6o.js">
+    <link rel="modulepreload" crossorigin href="../assets/eye-off-BT-KOYV5.js">
+    <link rel="modulepreload" crossorigin href="../assets/plus-CxkHs8QM.js">
+    <link rel="modulepreload" crossorigin href="../assets/readonly-python-code-BKYj8PNf.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-headphone-B3fuktN0.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-HTLbeC2b.js">
+    <link rel="modulepreload" crossorigin href="../assets/image-BIibSXT6.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-icons-B6DaZdP0.js">
+    <link rel="modulepreload" crossorigin href="../assets/switch-BtkQp293.js">
+    <link rel="modulepreload" crossorigin href="../assets/events-CBm-hwqS.js">
+    <link rel="modulepreload" crossorigin href="../assets/globals-CpVAcN9Z.js">
+    <link rel="modulepreload" crossorigin href="../assets/share-oorMPghT.js">
+    <link rel="modulepreload" crossorigin href="../assets/blob-3_FN0u9S.js">
+    <link rel="modulepreload" crossorigin href="../assets/memoize-Tp7rARFe.js">
+    <link rel="modulepreload" crossorigin href="../assets/get-C-qh_et5.js">
+    <link rel="modulepreload" crossorigin href="../assets/_baseSet-CxV9N1bc.js">
+    <link rel="modulepreload" crossorigin href="../assets/state-BXNNuw9g.js">
+    <link rel="modulepreload" crossorigin href="../assets/label-xHqFtfdz.js">
+    <link rel="modulepreload" crossorigin href="../assets/textarea-BBTcSr-i.js">
+    <link rel="modulepreload" crossorigin href="../assets/refresh-ccw-DLc784Sj.js">
+    <link rel="modulepreload" crossorigin href="../assets/form-BjUJP6PJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/renderShortcut-DK-VjfaX.js">
+    <link rel="modulepreload" crossorigin href="../assets/useBoolean-B8LMGUHl.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDeepCompareMemoize-CWcgQCbT.js">
+    <link rel="modulepreload" crossorigin href="../assets/types-BYwxXaSY.js">
+    <link rel="modulepreload" crossorigin href="../assets/semaphore-X3ApuO41.js">
+    <link rel="modulepreload" crossorigin href="../assets/fileToBase64-BeYUTUzO.js">
+    <link rel="modulepreload" crossorigin href="../assets/pathUtils-vgBYIo5B.js">
+    <link rel="modulepreload" crossorigin href="../assets/prop-types-DVDiRdwc.js">
+    <link rel="modulepreload" crossorigin href="../assets/es-au8YY-8E.js">
+    <link rel="modulepreload" crossorigin href="../assets/hasIn-DiS_ryrS.js">
+    <link rel="modulepreload" crossorigin href="../assets/flatten-Dl4V1ub3.js">
+    <link rel="modulepreload" crossorigin href="../assets/pick-DqWUNly1.js">
+    <link rel="modulepreload" crossorigin href="../assets/code-xml-CZN6vNxu.js">
+    <link rel="modulepreload" crossorigin href="../assets/house-D2ldnAB9.js">
+    <link rel="modulepreload" crossorigin href="../assets/square-rACnnz-q.js">
+    <link rel="modulepreload" crossorigin href="../assets/triangle-alert-CJ0ZIqcz.js">
+    <link rel="modulepreload" crossorigin href="../assets/bundle.esm-BXIlAZ6T.js">
+    <link rel="stylesheet" crossorigin href="../assets/cells-jmgGt1lS.css">
+    <link rel="stylesheet" crossorigin href="../assets/markdown-renderer-DdDKmWlR.css">
+    <link rel="stylesheet" crossorigin href="../assets/JsonOutput-B7vuddcd.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-DH00kbhV.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.23.8\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n    import numpy as np\n    import pandas as pd\n    import matplotlib.pyplot as plt\n\n    return mo, pd, plt\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    # Unidad 7 \u00b7 Control estad\u00edstico de procesos\n\n    Versi\u00f3n interactiva para comparar l\u00edmites de **Fase I vs todo el per\u00edodo** en el tanque de El Omb\u00fa (`tanque_diario.csv`) y revisar los gr\u00e1ficos **$\\bar{X}$, $R$** de `control_peso.csv`.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(pd):\n    import gzip\n    import io\n    from urllib.request import urlopen\n\n    BASE = \"https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/\"\n\n    def leer_csv(url, **kw):\n        data = urlopen(url).read()\n        if data[:2] == b\"\\x1f\\x8b\":\n            data = gzip.decompress(data)\n        return pd.read_csv(io.BytesIO(data), **kw)\n\n    tanque = leer_csv(BASE + \"tambo/tanque_diario.csv\", parse_dates=[\"fecha\"])\n    peso = leer_csv(BASE + \"planta/control_peso.csv\", parse_dates=[\"fecha_hora\"])\n    return peso, tanque\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 1. Gr\u00e1fico de control semanal del tanque (`tanque_diario.csv`)\n\n    Eleg\u00ed c\u00f3mo calcular la l\u00ednea central y los l\u00edmites $\\pm 3\\sigma$ **despu\u00e9s** de pensar la pregunta.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.callout(\n        mo.md(\"**Pensalo:** \u00bfQu\u00e9 pasar\u00eda si calcularas los l\u00edmites de control usando tambi\u00e9n las semanas del brote?\"),\n        kind=\"info\",\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    modo_lim = mo.ui.dropdown(\n        [\"Fase I (hasta 2023-06-30)\", \"Todo el per\u00edodo (incluye el brote)\"],\n        value=None,\n        label=\"Base para calcular los l\u00edmites (eleg\u00ed despu\u00e9s de pensar)\",\n    )\n    mostrar_spec = mo.ui.checkbox(value=True, label=\"Mostrar l\u00edmite de especificaci\u00f3n (400)\")\n    mo.hstack([modo_lim, mostrar_spec])\n    return modo_lim, mostrar_spec\n\n\n@app.cell\ndef _(mo, modo_lim, mostrar_spec, plt, tanque):\n    mo.stop(modo_lim.value is None, mo.md(\"Eleg\u00ed c\u00f3mo calcular los l\u00edmites arriba para ver el gr\u00e1fico de control.\"))\n    w_rcs = tanque.set_index(\"fecha\")[\"rcs_tanque\"].resample(\"W\").mean()\n    base = w_rcs[w_rcs.index \u003C= \"2023-06-30\"] if \"Fase I\" in modo_lim.value else w_rcs\n    lc = float(base.mean())\n    sd = float(base.std(ddof=1))\n    lsc = lc + 3 * sd\n    lic = max(0.0, lc - 3 * sd)\n    fuera = w_rcs[(w_rcs \u003E lsc) | (w_rcs \u003C lic)]\n\n    fig1, ax1 = plt.subplots(figsize=(9, 3.6))\n    ax1.plot(w_rcs.index, w_rcs.values, color=\"#161A22\", linewidth=1.3, label=\"RCS semanal\")\n    ax1.scatter(fuera.index, fuera.values, color=\"#C2412D\", zorder=4, label=f\"Fuera de control ({len(fuera)})\")\n    ax1.axhline(lc, color=\"#2F6B47\", linewidth=1.4, label=f\"LC = {lc:.1f}\")\n    ax1.axhline(lsc, color=\"#C2412D\", linestyle=\"--\", linewidth=1.6, label=f\"LSC = {lsc:.1f}\")\n    ax1.axhline(lic, color=\"#C2412D\", linestyle=\"--\", linewidth=1.2)\n    if mostrar_spec.value:\n        ax1.axhline(400, color=\"#E0972E\", linestyle=\":\", linewidth=1.5, label=\"Especificaci\u00f3n = 400\")\n    ax1.set_title(f\"RCS semanal \u00b7 {modo_lim.value}\")\n    ax1.set_ylabel(\"miles/ml\")\n    ax1.legend(ncol=2, fontsize=8.5)\n    fig1.tight_layout()\n    mo.vstack([\n        fig1,\n        mo.md(f\"**LC:** {lc:.1f} \u00b7 **Desv\u00edo s:** {sd:.1f} \u00b7 **LSC:** {lsc:.1f} \u00b7 **Semanas fuera de control:** {len(fuera)} / {len(w_rcs)}\"),\n    ])\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 2. Gr\u00e1ficos $\\bar{X}$ y $R$ en la l\u00ednea 1 (`control_peso.csv`)\n\n    Subgrupos de $n = 5$ sachets con l\u00edmites calibrados en Fase I (`\u003C= 2023-06-30`). Eleg\u00ed un mes para inspeccionar.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    mes_l1 = mo.ui.dropdown(\n        [\"2023-05 (estable)\", \"2023-10 (descalibraci\u00f3n)\", \"2024-03 (estable)\"],\n        value=\"2023-10 (descalibraci\u00f3n)\",\n        label=\"Mes a inspeccionar en L\u00ednea 1\",\n    )\n    mes_l1\n    return (mes_l1,)\n\n\n@app.cell\ndef _(mes_l1, mo, peso, plt):\n    l1 = peso[peso[\"linea\"] == 1]\n    sub = l1.groupby([\"fecha_hora\", \"muestra_id\"])[\"peso_g\"].agg(\n        xbar=\"mean\",\n        R=lambda s: s.max() - s.min(),\n    ).reset_index()\n    f1 = sub[sub[\"fecha_hora\"] \u003C= \"2023-06-30\"]\n    xbarbar, rbar = float(f1[\"xbar\"].mean()), float(f1[\"R\"].mean())\n    lsc_x, lic_x = xbarbar + 0.577 * rbar, xbarbar - 0.577 * rbar\n    lsc_r = 2.114 * rbar\n\n    ym = mes_l1.value[:7]\n    vista = sub[sub[\"fecha_hora\"].dt.strftime(\"%Y-%m\") == ym]\n\n    fig2, (ax_x, ax_r) = plt.subplots(2, 1, figsize=(9, 4.6), sharex=True)\n    ax_x.plot(vista[\"fecha_hora\"], vista[\"xbar\"], marker=\"o\", markersize=3, color=\"#161A22\")\n    ax_x.axhline(xbarbar, color=\"#2F6B47\")\n    ax_x.axhline(lsc_x, color=\"#C2412D\", linestyle=\"--\")\n    ax_x.axhline(lic_x, color=\"#C2412D\", linestyle=\"--\")\n    ax_x.set_ylabel(\"X\u0304 (g)\")\n    ax_x.set_title(f\"L\u00ednea 1 \u00b7 {mes_l1.value}\")\n\n    ax_r.plot(vista[\"fecha_hora\"], vista[\"R\"], marker=\"o\", markersize=3, color=\"#E0972E\")\n    ax_r.axhline(rbar, color=\"#2F6B47\")\n    ax_r.axhline(lsc_r, color=\"#C2412D\", linestyle=\"--\")\n    ax_r.set_ylabel(\"R (g)\")\n    fig2.tight_layout()\n\n    n_out_x = int(((vista[\"xbar\"] \u003E lsc_x) | (vista[\"xbar\"] \u003C lic_x)).sum())\n    n_out_r = int((vista[\"R\"] \u003E lsc_r).sum())\n    mo.vstack([\n        fig2,\n        mo.md(f\"**L\u00edmites Fase I X\u0304:** [{lic_x:.2f}, {lsc_x:.2f}] g \u00b7 **LSC R:** {lsc_r:.2f} g \u00b7 **Fuera en el mes:** {n_out_x} en X\u0304, {n_out_r} en R\"),\n    ])\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.23.8%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20numpy%20as%20np%0A%20%20%20%20import%20pandas%20as%20pd%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20return%20mo%2C%20pd%2C%20plt%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Unidad%207%20%C2%B7%20Control%20estad%C3%ADstico%20de%20procesos%0A%0A%20%20%20%20Versi%C3%B3n%20interactiva%20para%20comparar%20l%C3%ADmites%20de%20**Fase%20I%20vs%20todo%20el%20per%C3%ADodo**%20en%20el%20tanque%20de%20El%20Omb%C3%BA%20(%60tanque_diario.csv%60)%20y%20revisar%20los%20gr%C3%A1ficos%20**%24%5Cbar%7BX%7D%24%2C%20%24R%24**%20de%20%60control_peso.csv%60.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(pd)%3A%0A%20%20%20%20import%20gzip%0A%20%20%20%20import%20io%0A%20%20%20%20from%20urllib.request%20import%20urlopen%0A%0A%20%20%20%20BASE%20%3D%20%22https%3A%2F%2Flucasjavierperez.github.io%2FCuencaDatos%2Fdatos%2Flimpio%2F%22%0A%0A%20%20%20%20def%20leer_csv(url%2C%20**kw)%3A%0A%20%20%20%20%20%20%20%20data%20%3D%20urlopen(url).read()%0A%20%20%20%20%20%20%20%20if%20data%5B%3A2%5D%20%3D%3D%20b%22%5Cx1f%5Cx8b%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20data%20%3D%20gzip.decompress(data)%0A%20%20%20%20%20%20%20%20return%20pd.read_csv(io.BytesIO(data)%2C%20**kw)%0A%0A%20%20%20%20tanque%20%3D%20leer_csv(BASE%20%2B%20%22tambo%2Ftanque_diario.csv%22%2C%20parse_dates%3D%5B%22fecha%22%5D)%0A%20%20%20%20peso%20%3D%20leer_csv(BASE%20%2B%20%22planta%2Fcontrol_peso.csv%22%2C%20parse_dates%3D%5B%22fecha_hora%22%5D)%0A%20%20%20%20return%20peso%2C%20tanque%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%201.%20Gr%C3%A1fico%20de%20control%20semanal%20del%20tanque%20(%60tanque_diario.csv%60)%0A%0A%20%20%20%20Eleg%C3%AD%20c%C3%B3mo%20calcular%20la%20l%C3%ADnea%20central%20y%20los%20l%C3%ADmites%20%24%5Cpm%203%5Csigma%24%20**despu%C3%A9s**%20de%20pensar%20la%20pregunta.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.callout(%0A%20%20%20%20%20%20%20%20mo.md(%22**Pensalo%3A**%20%C2%BFQu%C3%A9%20pasar%C3%ADa%20si%20calcularas%20los%20l%C3%ADmites%20de%20control%20usando%20tambi%C3%A9n%20las%20semanas%20del%20brote%3F%22)%2C%0A%20%20%20%20%20%20%20%20kind%3D%22info%22%2C%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20modo_lim%20%3D%20mo.ui.dropdown(%0A%20%20%20%20%20%20%20%20%5B%22Fase%20I%20(hasta%202023-06-30)%22%2C%20%22Todo%20el%20per%C3%ADodo%20(incluye%20el%20brote)%22%5D%2C%0A%20%20%20%20%20%20%20%20value%3DNone%2C%0A%20%20%20%20%20%20%20%20label%3D%22Base%20para%20calcular%20los%20l%C3%ADmites%20(eleg%C3%AD%20despu%C3%A9s%20de%20pensar)%22%2C%0A%20%20%20%20)%0A%20%20%20%20mostrar_spec%20%3D%20mo.ui.checkbox(value%3DTrue%2C%20label%3D%22Mostrar%20l%C3%ADmite%20de%20especificaci%C3%B3n%20(400)%22)%0A%20%20%20%20mo.hstack(%5Bmodo_lim%2C%20mostrar_spec%5D)%0A%20%20%20%20return%20modo_lim%2C%20mostrar_spec%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20modo_lim%2C%20mostrar_spec%2C%20plt%2C%20tanque)%3A%0A%20%20%20%20mo.stop(modo_lim.value%20is%20None%2C%20mo.md(%22Eleg%C3%AD%20c%C3%B3mo%20calcular%20los%20l%C3%ADmites%20arriba%20para%20ver%20el%20gr%C3%A1fico%20de%20control.%22))%0A%20%20%20%20w_rcs%20%3D%20tanque.set_index(%22fecha%22)%5B%22rcs_tanque%22%5D.resample(%22W%22).mean()%0A%20%20%20%20base%20%3D%20w_rcs%5Bw_rcs.index%20%3C%3D%20%222023-06-30%22%5D%20if%20%22Fase%20I%22%20in%20modo_lim.value%20else%20w_rcs%0A%20%20%20%20lc%20%3D%20float(base.mean())%0A%20%20%20%20sd%20%3D%20float(base.std(ddof%3D1))%0A%20%20%20%20lsc%20%3D%20lc%20%2B%203%20*%20sd%0A%20%20%20%20lic%20%3D%20max(0.0%2C%20lc%20-%203%20*%20sd)%0A%20%20%20%20fuera%20%3D%20w_rcs%5B(w_rcs%20%3E%20lsc)%20%7C%20(w_rcs%20%3C%20lic)%5D%0A%0A%20%20%20%20fig1%2C%20ax1%20%3D%20plt.subplots(figsize%3D(9%2C%203.6))%0A%20%20%20%20ax1.plot(w_rcs.index%2C%20w_rcs.values%2C%20color%3D%22%23161A22%22%2C%20linewidth%3D1.3%2C%20label%3D%22RCS%20semanal%22)%0A%20%20%20%20ax1.scatter(fuera.index%2C%20fuera.values%2C%20color%3D%22%23C2412D%22%2C%20zorder%3D4%2C%20label%3Df%22Fuera%20de%20control%20(%7Blen(fuera)%7D)%22)%0A%20%20%20%20ax1.axhline(lc%2C%20color%3D%22%232F6B47%22%2C%20linewidth%3D1.4%2C%20label%3Df%22LC%20%3D%20%7Blc%3A.1f%7D%22)%0A%20%20%20%20ax1.axhline(lsc%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22%2C%20linewidth%3D1.6%2C%20label%3Df%22LSC%20%3D%20%7Blsc%3A.1f%7D%22)%0A%20%20%20%20ax1.axhline(lic%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22%2C%20linewidth%3D1.2)%0A%20%20%20%20if%20mostrar_spec.value%3A%0A%20%20%20%20%20%20%20%20ax1.axhline(400%2C%20color%3D%22%23E0972E%22%2C%20linestyle%3D%22%3A%22%2C%20linewidth%3D1.5%2C%20label%3D%22Especificaci%C3%B3n%20%3D%20400%22)%0A%20%20%20%20ax1.set_title(f%22RCS%20semanal%20%C2%B7%20%7Bmodo_lim.value%7D%22)%0A%20%20%20%20ax1.set_ylabel(%22miles%2Fml%22)%0A%20%20%20%20ax1.legend(ncol%3D2%2C%20fontsize%3D8.5)%0A%20%20%20%20fig1.tight_layout()%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20fig1%2C%0A%20%20%20%20%20%20%20%20mo.md(f%22**LC%3A**%20%7Blc%3A.1f%7D%20%C2%B7%20**Desv%C3%ADo%20s%3A**%20%7Bsd%3A.1f%7D%20%C2%B7%20**LSC%3A**%20%7Blsc%3A.1f%7D%20%C2%B7%20**Semanas%20fuera%20de%20control%3A**%20%7Blen(fuera)%7D%20%2F%20%7Blen(w_rcs)%7D%22)%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%202.%20Gr%C3%A1ficos%20%24%5Cbar%7BX%7D%24%20y%20%24R%24%20en%20la%20l%C3%ADnea%201%20(%60control_peso.csv%60)%0A%0A%20%20%20%20Subgrupos%20de%20%24n%20%3D%205%24%20sachets%20con%20l%C3%ADmites%20calibrados%20en%20Fase%20I%20(%60%3C%3D%202023-06-30%60).%20Eleg%C3%AD%20un%20mes%20para%20inspeccionar.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mes_l1%20%3D%20mo.ui.dropdown(%0A%20%20%20%20%20%20%20%20%5B%222023-05%20(estable)%22%2C%20%222023-10%20(descalibraci%C3%B3n)%22%2C%20%222024-03%20(estable)%22%5D%2C%0A%20%20%20%20%20%20%20%20value%3D%222023-10%20(descalibraci%C3%B3n)%22%2C%0A%20%20%20%20%20%20%20%20label%3D%22Mes%20a%20inspeccionar%20en%20L%C3%ADnea%201%22%2C%0A%20%20%20%20)%0A%20%20%20%20mes_l1%0A%20%20%20%20return%20(mes_l1%2C)%0A%0A%0A%40app.cell%0Adef%20_(mes_l1%2C%20mo%2C%20peso%2C%20plt)%3A%0A%20%20%20%20l1%20%3D%20peso%5Bpeso%5B%22linea%22%5D%20%3D%3D%201%5D%0A%20%20%20%20sub%20%3D%20l1.groupby(%5B%22fecha_hora%22%2C%20%22muestra_id%22%5D)%5B%22peso_g%22%5D.agg(%0A%20%20%20%20%20%20%20%20xbar%3D%22mean%22%2C%0A%20%20%20%20%20%20%20%20R%3Dlambda%20s%3A%20s.max()%20-%20s.min()%2C%0A%20%20%20%20).reset_index()%0A%20%20%20%20f1%20%3D%20sub%5Bsub%5B%22fecha_hora%22%5D%20%3C%3D%20%222023-06-30%22%5D%0A%20%20%20%20xbarbar%2C%20rbar%20%3D%20float(f1%5B%22xbar%22%5D.mean())%2C%20float(f1%5B%22R%22%5D.mean())%0A%20%20%20%20lsc_x%2C%20lic_x%20%3D%20xbarbar%20%2B%200.577%20*%20rbar%2C%20xbarbar%20-%200.577%20*%20rbar%0A%20%20%20%20lsc_r%20%3D%202.114%20*%20rbar%0A%0A%20%20%20%20ym%20%3D%20mes_l1.value%5B%3A7%5D%0A%20%20%20%20vista%20%3D%20sub%5Bsub%5B%22fecha_hora%22%5D.dt.strftime(%22%25Y-%25m%22)%20%3D%3D%20ym%5D%0A%0A%20%20%20%20fig2%2C%20(ax_x%2C%20ax_r)%20%3D%20plt.subplots(2%2C%201%2C%20figsize%3D(9%2C%204.6)%2C%20sharex%3DTrue)%0A%20%20%20%20ax_x.plot(vista%5B%22fecha_hora%22%5D%2C%20vista%5B%22xbar%22%5D%2C%20marker%3D%22o%22%2C%20markersize%3D3%2C%20color%3D%22%23161A22%22)%0A%20%20%20%20ax_x.axhline(xbarbar%2C%20color%3D%22%232F6B47%22)%0A%20%20%20%20ax_x.axhline(lsc_x%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22)%0A%20%20%20%20ax_x.axhline(lic_x%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22)%0A%20%20%20%20ax_x.set_ylabel(%22X%CC%84%20(g)%22)%0A%20%20%20%20ax_x.set_title(f%22L%C3%ADnea%201%20%C2%B7%20%7Bmes_l1.value%7D%22)%0A%0A%20%20%20%20ax_r.plot(vista%5B%22fecha_hora%22%5D%2C%20vista%5B%22R%22%5D%2C%20marker%3D%22o%22%2C%20markersize%3D3%2C%20color%3D%22%23E0972E%22)%0A%20%20%20%20ax_r.axhline(rbar%2C%20color%3D%22%232F6B47%22)%0A%20%20%20%20ax_r.axhline(lsc_r%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22)%0A%20%20%20%20ax_r.set_ylabel(%22R%20(g)%22)%0A%20%20%20%20fig2.tight_layout()%0A%0A%20%20%20%20n_out_x%20%3D%20int(((vista%5B%22xbar%22%5D%20%3E%20lsc_x)%20%7C%20(vista%5B%22xbar%22%5D%20%3C%20lic_x)).sum())%0A%20%20%20%20n_out_r%20%3D%20int((vista%5B%22R%22%5D%20%3E%20lsc_r).sum())%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20fig2%2C%0A%20%20%20%20%20%20%20%20mo.md(f%22**L%C3%ADmites%20Fase%20I%20X%CC%84%3A**%20%5B%7Blic_x%3A.2f%7D%2C%20%7Blsc_x%3A.2f%7D%5D%20g%20%C2%B7%20**LSC%20R%3A**%20%7Blsc_r%3A.2f%7D%20g%20%C2%B7%20**Fuera%20en%20el%20mes%3A**%20%7Bn_out_x%7D%20en%20X%CC%84%2C%20%7Bn_out_r%7D%20en%20R%22)%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.23.8",
+            "serverToken": "unused",
+            "config": {"ai": {"custom_providers": {}, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "view": {"showAppCode": true},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

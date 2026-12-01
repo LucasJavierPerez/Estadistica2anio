@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 8 — Inferencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:14px;}
+.demo-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:190px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.demo-controls input[type="range"]{width:100%;accent-color:var(--acento);}
+.demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;}
+@media (max-width:600px){.demo-stats{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 8</span>
+    <h1>Inferencia</h1>
+    <p class="lede">¿La diferencia que ves en los datos es real o es ruido del muestreo? Intervalos de confianza, pruebas de hipótesis, tests no paramétricos, bootstrap, A/B testing y actualización bayesiana.</p>
+    <div class="hero-meta">
+      <span class="dominio">Agro · Tambo · Planta</span>
+      <span class="semanas">Semanas 25–28</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Distribuciones muestrales e IC</p>
+    <h2>Medir la incertidumbre de una estimación</h2>
+    <p class="section-lede">Un promedio muestral solo es un número; un intervalo de confianza dice qué tan preciso es ese número si hubiéramos sorteado otra muestra.</p>
+
+    <div class="teoria">
+      <p>Por el TCL, la distribución muestral de la media tiene desvío <b>SE = σ / √n</b> (el <b>error estándar</b>). Como casi nunca conocemos <code>σ</code>, lo reemplazamos por el desvío muestral <code>s</code> y usamos la distribución <b>t de Student</b> con <code>n − 1</code> grados de libertad (más ancha de colas cuando <code>n</code> es chico):</p>
+
+      <div class="formula">IC<sub>95 %</sub> = x̄ ± t<sub>0,975; n−1</sub> · (s / √n)</div>
+
+      <p><b>Qué significa «95 % de confianza»:</b> no es la probabilidad de que un parámetro fijo <code>μ</code> "se mueva adentro" de este intervalo ya calculado. Significa que si repitiéramos el muestreo muchísimas veces con este mismo procedimiento, aproximadamente el <b>95 % de los intervalos</b> construidos así contendría al verdadero <code>μ</code> (y el 5 % restante lo dejaría afuera por puro azar).</p>
+
+      <figure class="figura">
+        <span class="figura-tit">20 muestras repetidas: qué quiere decir «95 % de confianza»</span>
+        <svg viewBox="0 0 740 230" role="img" aria-label="20 intervalos de confianza horizontales alrededor de la línea vertical del parámetro verdadero mu: 19 intervalos en verde cruzan la línea mu y 1 intervalo en rojo queda afuera">
+          <line x1="370" y1="18" x2="370" y2="205" stroke="#161A22" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="370" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#161A22">μ verdadero (fijo, desconocido)</text>
+
+          <!-- 19 intervalos verdes que cruzan 370 -->
+          <g stroke="#2F6B47" stroke-width="2">
+            <line x1="305" y1="26" x2="415" y2="26"/><circle cx="360" cy="26" r="2.8" fill="#2F6B47"/>
+            <line x1="322" y1="35" x2="432" y2="35"/><circle cx="377" cy="35" r="2.8" fill="#2F6B47"/>
+            <line x1="292" y1="44" x2="402" y2="44"/><circle cx="347" cy="44" r="2.8" fill="#2F6B47"/>
+            <line x1="334" y1="53" x2="444" y2="53"/><circle cx="389" cy="53" r="2.8" fill="#2F6B47"/>
+            <line x1="312" y1="62" x2="422" y2="62"/><circle cx="367" cy="62" r="2.8" fill="#2F6B47"/>
+            <line x1="340" y1="71" x2="450" y2="71"/><circle cx="395" cy="71" r="2.8" fill="#2F6B47"/>
+            <line x1="286" y1="80" x2="396" y2="80"/><circle cx="341" cy="80" r="2.8" fill="#2F6B47"/>
+            <line x1="318" y1="89" x2="428" y2="89"/><circle cx="373" cy="89" r="2.8" fill="#2F6B47"/>
+            <line x1="298" y1="98" x2="408" y2="98"/><circle cx="353" cy="98" r="2.8" fill="#2F6B47"/>
+            <line x1="326" y1="107" x2="436" y2="107"/><circle cx="381" cy="107" r="2.8" fill="#2F6B47"/>
+          </g>
+
+          <!-- Intervalo 11 que queda afuera (rojo) -->
+          <g stroke="#C2412D" stroke-width="2.4">
+            <line x1="402" y1="116" x2="512" y2="116"/><circle cx="457" cy="116" r="3.4" fill="#C2412D"/>
+          </g>
+          <text x="522" y="120" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">1 de cada ~20 falla</text>
+
+          <g stroke="#2F6B47" stroke-width="2">
+            <line x1="310" y1="125" x2="420" y2="125"/><circle cx="365" cy="125" r="2.8" fill="#2F6B47"/>
+            <line x1="330" y1="134" x2="440" y2="134"/><circle cx="385" cy="134" r="2.8" fill="#2F6B47"/>
+            <line x1="295" y1="143" x2="405" y2="143"/><circle cx="350" cy="143" r="2.8" fill="#2F6B47"/>
+            <line x1="320" y1="152" x2="430" y2="152"/><circle cx="375" cy="152" r="2.8" fill="#2F6B47"/>
+            <line x1="302" y1="161" x2="412" y2="161"/><circle cx="357" cy="161" r="2.8" fill="#2F6B47"/>
+            <line x1="336" y1="170" x2="446" y2="170"/><circle cx="391" cy="170" r="2.8" fill="#2F6B47"/>
+            <line x1="288" y1="179" x2="398" y2="179"/><circle cx="343" cy="179" r="2.8" fill="#2F6B47"/>
+            <line x1="314" y1="188" x2="424" y2="188"/><circle cx="369" cy="188" r="2.8" fill="#2F6B47"/>
+            <line x1="306" y1="197" x2="416" y2="197"/><circle cx="361" cy="197" r="2.8" fill="#2F6B47"/>
+          </g>
+
+          <rect x="44" y="88" width="206" height="46" rx="8" fill="#E1F0E5" stroke="#3E8E5F"/>
+          <text x="147" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">19 / 20 = 95 % cubren μ</text>
+          <text x="147" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">la confianza es del método</text>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Cargá <code>agro/ensayo_fungicida.csv</code> (<code>17</code> lotes apareados con y sin fungicida), calculá la diferencia <code>rinde_con − rinde_sin</code> en cada lote y su intervalo de confianza al 95 %.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si repetís el ensayo del fungicida en otra campaña con 17 lotes distintos y armás otro intervalo de confianza al 95 %, ¿qué cambia de una campaña a la otra: el verdadero efecto <code>μ</code> o los extremos del intervalo?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El error estándar <code>SE = s / √n</code> mide cuánto oscila un estimador entre muestras.</li>
+        <li>Un IC al 95 % se refiere a la tasa de acierto del procedimiento al repetir muestreos, no a que <code>μ</code> sea aleatorio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Pruebas de hipótesis</p>
+    <h2>H₀, errores Tipo I / II y qué es (y qué no es) un p-valor</h2>
+    <p class="section-lede">Poner una afirmación a prueba contra el azar exige definir qué pasaría si no hubiera efecto y medir qué tan raro sería observar tus datos.</p>
+
+    <div class="teoria">
+      <p>Una <b>prueba de hipótesis</b> enfrenta dos afirmaciones: la <b>hipótesis nula H₀</b> (no hay diferencia, todo es azar) y la <b>alternativa H₁</b> (hay efecto real). Nunca probamos que <code>H₀</code> sea verdadera: decidimos si los datos la contradicen lo suficiente como para rechazarla.</p>
+
+      <div class="tabla">
+        <table class="dataset">
+          <thead>
+            <tr>
+              <th>Decisión \ Realidad</th>
+              <th>H₀ verdadera (sin efecto real)</th>
+              <th>H₁ verdadera (hay efecto real)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>No rechazar H₀</b></td>
+              <td>Acierto (1 − α)</td>
+              <td><b>Error Tipo II (β)</b> — falso negativo</td>
+            </tr>
+            <tr>
+              <td><b>Rechazar H₀</b></td>
+              <td><b>Error Tipo I (α)</b> — falso positivo</td>
+              <td>Acierto: <b>Potencia (1 − β)</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Distribución nula bajo H₀: región crítica (α) y p-valor observado</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Curva bajo H0 centrada en 0 mostrando la región crítica a la derecha marcada en ámbar con área alfa y el p-valor observado más extremo marcado en rojo">
+          <!-- Curva centrada en 370, base y=148 -->
+          <path d="M 80 148 C 160 148, 220 134, 270 90 C 310 52, 340 32, 370 32 C 400 32, 430 52, 470 90 C 520 134, 580 148, 660 148" fill="#E1F0E5" fill-opacity="0.45" stroke="#161A22" stroke-width="2"/>
+          <!-- Región crítica alpha (x >= 505) -->
+          <path d="M 505 148 L 505 117 C 538 138, 590 148, 660 148 Z" fill="#FBEFD9" stroke="#E0972E" stroke-width="1.2"/>
+          <!-- p-valor más extremo (x >= 542) -->
+          <path d="M 542 148 L 542 135 C 570 144, 610 148, 660 148 Z" fill="#C2412D" fill-opacity="0.7"/>
+
+          <line x1="70" y1="148" x2="670" y2="148" stroke="#161A22" stroke-width="1.4"/>
+          <line x1="370" y1="26" x2="370" y2="148" stroke="#2F6B47" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="505" y1="78" x2="505" y2="154" stroke="#8A5A12" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="542" y1="54" x2="542" y2="154" stroke="#C2412D" stroke-width="2.2"/>
+
+          <text x="370" y="166" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">0 (si H₀ fuera cierta)</text>
+          <text x="505" y="70" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">corte α = 0,05</text>
+          <text x="598" y="48" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">estadístico obs.</text>
+          <text x="590" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">p-valor = área roja</text>
+        </svg>
+        <figcaption class="figura-pie">El <b>p-valor</b> es la probabilidad de obtener un resultado igual o más extremo que el observado <i>suponiendo que H₀ es verdadera</i>. Si <code>p &lt; α</code>, rechazamos <code>H₀</code>.</figcaption>
+      </figure>
+
+      <div class="comparar">
+        <div class="lado bien">
+          <div class="lado-tit"><span>Qué SÍ es un p-valor</span><span>definición exacta</span></div>
+          <p><code>P(estadístico ≥ observado | H₀ cierta)</code>. Mide compatibilidad entre los datos y la hipótesis nula. Conviene acompañarlo siempre con el <b>tamaño del efecto</b> y su <b>IC</b>.</p>
+        </div>
+        <div class="lado mal">
+          <div class="lado-tit"><span>Qué NO es (y p-hacking)</span><span>errores comunes</span></div>
+          <p><b>NO es</b> la probabilidad de que <code>H₀</code> sea cierta, ni mide si el efecto importa en plata. Y si probás 20 hipótesis o cortes distintos hasta que uno dé <code>p &lt; 0,05</code> (<b>p-hacking</b>), la probabilidad de al menos un falso positivo sube a <code>1 − 0,95²⁰ ≈ 64 %</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>Hacé el test <code>t</code> pareado en <code>ensayo_fungicida.csv</code> y el test <code>z</code> / <code>χ²</code> de proporciones en <code>planta/ensayo_film.csv</code> (proveedor A vs B).</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>En <code>ensayo_film.csv</code> la tasa de defectuosos del proveedor A y la del B difieren apenas en ~0,1 punto porcentual, pero el <code>p</code>-valor es minúsculo. ¿Cómo puede una diferencia tan chica dar un <code>p</code>-valor tan extremo, y alcanza solo ese <code>p</code>-valor para decidir cambiar de proveedor?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>α</code> controla los falsos positivos; la potencia <code>1 − β</code> mide la capacidad de detectar efectos reales.</li>
+        <li>Un <code>p</code>-valor chico con <code>n</code> gigante puede corresponder a un efecto minúsculo sin valor práctico.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Tests paramétricos y no paramétricos</p>
+    <h2>Elegir la prueba correcta según tus datos</h2>
+    <p class="section-lede">Cuando una variable tiene asimetría extrema o pocos datos no normales, comparar medias engaña: conviene pasar a rangos.</p>
+
+    <div class="teoria">
+      <p>Los tests <b>paramétricos</b> (<code>t</code>, <code>z</code>, ANOVA) comparan medias asumiendo normalidad aproximada (de los datos o del promedio por el TCL). Cuando hay colas pesadas u outliers genuinos (como <code>rcs_miles_ml</code> en el tambo) o muestras chicas muy asimétricas, los tests <b>no paramétricos</b> ordenan los datos en rangos y comparan posiciones centrales sin exigir normalidad.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Árbol de decisión: ¿qué test usar?</span>
+        <svg viewBox="0 0 740 235" role="img" aria-label="Árbol de decisión de pruebas estadísticas según diseño: dos muestras pareadas usa t pareado o Wilcoxon; dos grupos independientes usa t o Mann-Whitney; tres o más grupos usa ANOVA o Kruskal-Wallis; categóricas usa chi-cuadrado o z de proporciones">
+          <rect x="275" y="10" width="190" height="34" rx="17" fill="#161A22"/>
+          <text x="370" y="32" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14.5" font-weight="600" fill="#EDEAE4">¿Qué comparás?</text>
+
+          <path d="M 370 44 L 370 62 M 94 62 L 646 62 M 94 62 L 94 78 M 278 62 L 278 78 M 462 62 L 462 78 M 646 62 L 646 78" fill="none" stroke="#4A4F5C" stroke-width="1.5"/>
+
+          <!-- Col 1: Pareadas -->
+          <rect x="14" y="78" width="160" height="142" rx="10" fill="#E1F0E5" fill-opacity="0.6" stroke="#3E8E5F"/>
+          <text x="94" y="100" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">2 muestras pareadas</text>
+          <text x="94" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Normal / n grande:</text>
+          <text x="94" y="139" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">t pareado</text>
+          <text x="94" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Asimétrica:</text>
+          <text x="94" y="183" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">Wilcoxon</text>
+          <text x="94" y="207" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: fungicida</text>
+
+          <!-- Col 2: 2 grupos indep -->
+          <rect x="198" y="78" width="160" height="142" rx="10" fill="#E3EDF8" fill-opacity="0.6" stroke="#4A82C6"/>
+          <text x="278" y="100" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">2 grupos indep.</text>
+          <text x="278" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Normal / n grande:</text>
+          <text x="278" y="139" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F5F95">t de Welch</text>
+          <text x="278" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Colas largas:</text>
+          <text x="278" y="183" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">Mann-Whitney U</text>
+          <text x="278" y="207" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: 2 razas o turnos</text>
+
+          <!-- Col 3: 3+ grupos -->
+          <rect x="382" y="78" width="160" height="142" rx="10" fill="#FBEFD9" fill-opacity="0.6" stroke="#E0972E"/>
+          <text x="462" y="100" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">3+ grupos indep.</text>
+          <text x="462" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Normal + igual var:</text>
+          <text x="462" y="139" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">ANOVA (U9)</text>
+          <text x="462" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Muy asimétrica:</text>
+          <text x="462" y="183" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">Kruskal-Wallis</text>
+          <text x="462" y="207" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: RCS por raza</text>
+
+          <!-- Col 4: Categóricas -->
+          <rect x="566" y="78" width="160" height="142" rx="10" fill="#FAF8F5" stroke="#161A22"/>
+          <text x="646" y="100" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="14" font-weight="600" fill="#161A22">Proporciones / tablas</text>
+          <text x="646" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">2 proporciones:</text>
+          <text x="646" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#161A22">Test z / χ²</text>
+          <text x="646" y="172" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">Tabla r × c:</text>
+          <text x="646" y="189" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#161A22">Chi-cuadrado χ²</text>
+          <text x="646" y="207" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#4A4F5C">ej: ensayo_film</text>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Cruzá <code>tambo/control_lechero.csv</code> con <code>vacas.csv</code> y aplicá el test de <b>Kruskal-Wallis</b> sobre <code>rcs_miles_ml</code> entre las razas (Holando, Jersey, Cruza). Luego compará el test <code>t</code> pareado contra <b>Wilcoxon</b> en <code>ensayo_fungicida.csv</code>.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>Mirando los valores típicos del RCS en el tambo, ¿esperás encontrar diferencias estadísticamente significativas en la distribución de RCS entre las tres razas (Holando, Jersey y Cruza)?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Wilcoxon (pareado), Mann-Whitney (2 grupos) y Kruskal-Wallis (3+ grupos) reemplazan a <code>t</code> y ANOVA cuando la asimetría o los outliers rompen el supuesto normal.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Bootstrap, A/B, causalidad y Bayes</p>
+    <h2>Remuestreo, experimentos y actualización de creencias</h2>
+    <p class="section-lede">Más allá de las fórmulas clásicas: simular intervalos sin supuestos, diseñar pruebas A/B con potencia real, no confundir correlación con causa y pensar en bayesiano.</p>
+
+    <div class="teoria">
+      <div class="grid-2">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Bootstrap y permutaciones</h3><span class="pill">sin fórmulas</span></div>
+          <p>En lugar de asumir una distribución teórica, <b>bootstrap</b> remuestrea tus <code>n</code> datos con reemplazo 5.000 veces para obtener un IC empírico (percentiles 2,5 % y 97,5 %). Las <b>pruebas de permutación</b> mezclan etiquetas para simular <code>H₀</code> directamente y verificar cualquier <code>p</code>-valor.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">A/B testing y tamaño n</h3><span class="pill amber">potencia 1−β</span></div>
+          <p>Antes de lanzar un ensayo A/B, fijás la diferencia mínima relevante <code>Δ</code>, <code>α = 0,05</code> y la potencia deseada (ej. <code>80 %</code>) para calcular cuántos casos necesitás. Una mejora chica (como 0,1 % en defectos de film) requiere cientos de miles de unidades.</p>
+        </div>
+        <div class="tarjeta alerta">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Observacional ≠ experimental</h3><span class="pill rojo">confusión</span></div>
+          <p>En <code>agro/campanas.csv</code> el fertilizante <code>fert_n_kg_ha</code> correlaciona con <code>rinde_kg_ha</code> (<code>r = 0,492</code>), pero también con la calidad del suelo <code>indice_productividad</code> (<code>r = 0,808</code>): en los lotes mejores se fertilizó más. En cambio, <code>ensayo_fungicida.csv</code> aparea mitades del mismo lote y campaña, aislando el efecto causal.</p>
+        </div>
+        <div class="tarjeta ok">
+          <div class="tarjeta-cab"><h3 class="tarjeta-tit">Inferencia bayesiana</h3><span class="pill verde">prior → posterior</span></div>
+          <p>En vez de preguntar por <code>P(datos | H₀)</code>, combinás una distribución previa sobre el parámetro (<b>prior</b>) con la evidencia observada (<b>verosimilitud</b>) para obtener la distribución <b>posterior</b>: <code>Posterior ∝ Prior × Verosimilitud</code>. En modelos más complejos (jerárquicos o regresiones) se muestrea con librerías como <b>PyMC</b>.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Actualización bayesiana Beta–Binomial: el dato concentra la creencia previa</span>
+        <svg viewBox="0 0 740 175" role="img" aria-label="Tres curvas sobre tasa de defectos p: prior ancho en gris, verosimilitud de los datos en ámbar y distribución posterior más angosta y desplazada en verde">
+          <line x1="56" y1="142" x2="684" y2="142" stroke="#161A22" stroke-width="1.3"/>
+          <text x="56" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">0,0 %</text>
+          <text x="370" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">0,5 %</text>
+          <text x="684" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#4A4F5C">1,0 %</text>
+
+          <!-- Prior suave -->
+          <path d="M 60 142 C 150 112, 320 108, 480 118 C 570 124, 640 135, 680 142" fill="none" stroke="#9AA0AC" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <text x="155" y="102" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#4A4F5C">Prior Beta(α₀, β₀)</text>
+
+          <!-- Verosimilitud -->
+          <path d="M 220 142 C 275 140, 305 62, 342 62 C 379 62, 409 140, 464 142" fill="#FBEFD9" fill-opacity="0.55" stroke="#E0972E" stroke-width="2.2"/>
+          <text x="278" y="54" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">Datos (k de n)</text>
+
+          <!-- Posterior -->
+          <path d="M 248 142 C 292 140, 318 34, 348 34 C 378 34, 404 140, 448 142" fill="#E1F0E5" fill-opacity="0.7" stroke="#2F6B47" stroke-width="2.6"/>
+          <text x="414" y="34" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">Posterior Beta(α₀+k, β₀+n−k)</text>
+        </svg>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs">
+        <button type="button" class="demo-tab active" data-tab="ab">A/B y tamaño de muestra</button>
+        <button type="button" class="demo-tab" data-tab="bayes">Bayes en vivo (Beta–Binomial)</button>
+      </div>
+
+      <div class="demo-body active" id="tab-ab">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Simulador de prueba A/B para proporciones (tasa base <code>p₀ = 0,50 %</code>, <code>α = 0,05</code> a dos colas). Mové el tamaño de muestra <code>n</code> por grupo y la mejora real <code>Δp</code> para ver cómo cambia la potencia estadística.</p>
+        <div class="demo-controls">
+          <label for="u8-n"><span>Tamaño por grupo n = <b id="u8-n-v">100.000</b></span><input type="range" id="u8-n" min="10000" max="800000" step="10000" value="100000"></label>
+          <label for="u8-dp"><span>Diferencia real Δp = <b id="u8-dp-v">0,10</b> pp</span><input type="range" id="u8-dp" min="0.02" max="0.30" step="0.01" value="0.10"></label>
+        </div>
+        <svg id="u8-ab-svg" viewBox="0 0 640 205" width="100%" role="img" aria-label="Curvas de distribución muestral bajo H0 y H1 mostrando el corte alfa y el área de potencia 1 menos beta" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Error estándar diff</span><span class="s-val" id="u8-ab-se">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Potencia (1 − β)</span><span class="s-val" id="u8-ab-pow">-</span></div>
+          <div class="stat-box"><span class="s-lbl">n p/ 80 % potencia</span><span class="s-val" id="u8-ab-n80">-</span></div>
+        </div>
+        <p class="demo-caption" id="u8-ab-cap" aria-live="polite"></p>
+      </div>
+
+      <div class="demo-body" id="tab-bayes">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Actualización exacta <b>Beta(α₀, β₀) → Beta(α₀ + k, β₀ + n − k)</b> para estimar la tasa de defectos <code>p</code> (en porcentaje).</p>
+        <div class="demo-controls">
+          <label for="u8-bk"><span>Defectos observados k = <b id="u8-bk-v">12</b></span><input type="range" id="u8-bk" min="0" max="60" step="1" value="12"></label>
+          <label for="u8-bn"><span>Unidades revisadas n = <b id="u8-bn-v">2000</b></span><input type="range" id="u8-bn" min="200" max="10000" step="200" value="2000"></label>
+          <label for="u8-bprior"><span>Fuerza del prior (α₀+β₀) = <b id="u8-bp-v">200</b></span><input type="range" id="u8-bprior" min="2" max="2000" step="50" value="200"></label>
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+          <button type="button" class="btn" id="u8-b-chico">Muestra chica (k=1 de 200)</button>
+          <button type="button" class="btn" id="u8-b-grande">Muestra grande (k=42 de 8.000)</button>
+        </div>
+        <svg id="u8-by-svg" viewBox="0 0 640 205" width="100%" role="img" aria-label="Curvas de densidad previa Beta y densidad posterior actualizada tras observar k defectos en n unidades" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Media prior</span><span class="s-val" id="u8-by-mp">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Tasa obs. (k/n)</span><span class="s-val" id="u8-by-obs">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Media posterior</span><span class="s-val" id="u8-by-post">-</span></div>
+        </div>
+        <p class="demo-caption" id="u8-by-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Calculá un IC bootstrap (5.000 remuestras) para <code>ensayo_fungicida.csv</code>, verificá la variable confusora en <code>campanas.csv</code> + <code>lotes.csv</code> y actualizá el modelo Beta–Binomial sobre los proveedores A y B de <code>ensayo_film.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué en <code>campanas.csv</code> no alcanza comparar lotes con mucho y poco nitrógeno para afirmar cuánto rinde agrega cada kilo de fertilizante, mientras que en <code>ensayo_fungicida.csv</code> sí podés atribuir la diferencia al tratamiento?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Bootstrap y permutaciones verifican IC y <code>p</code>-valores sin depender de supuestos normales.</li>
+        <li>Un experimento apareado o aleatorizado aísla causalidad; los datos observacionales sufren variables confusoras.</li>
+        <li>En inferencia bayesiana el posterior pondera prior y datos según cuánta información trae cada uno.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Verificar p-valores y detectar p-hacking</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Analizá agro/ensayo_fungicida.csv y agro/campanas.csv (https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/agro/). Probá qué variables o subgrupos dan p &lt; 0,05 para explicar el rinde y recomendá qué tratamiento o insumo conviene aplicar.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Confirmaste los <code>p</code>-valores del agente con <b>bootstrap</b> o <b>permutaciones</b>?</li>
+            <li>¿Probó muchas combinaciones de filtros/variables hasta encontrar un <code>p &lt; 0,05</code> sin advertir múltiples comparaciones (<b>p-hacking</b>)?</li>
+            <li>¿Distinguió la evidencia experimental (<code>ensayo_fungicida.csv</code>) de la asociación observacional en <code>campanas.csv</code>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Una prueba de hipótesis en tu dataset</h2>
+      <p>Formulá una pregunta de comparación concreta sobre tu propio negocio (dos períodos, dos turnos, dos productos o un grupo contra un objetivo). Elegí el test adecuado según la forma y el diseño de tus datos (paramétrico o no paramétrico), reportá <b>tamaño del efecto + intervalo de confianza</b> (clásico o bootstrap) + <b>p-valor</b>, y aclarará si tu diseño permite hablar de causalidad o solo de asociación.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook aplicás tests <code>t</code> pareado, <code>z</code> de proporciones, Wilcoxon, Kruskal-Wallis, bootstrap, verificación de confusión en <code>campanas.csv</code> y actualización bayesiana Beta–Binomial (con referencia a PyMC).</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u8/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u8.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u8.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll("#demo .demo-tab");
+  var bodies = { ab: document.getElementById("tab-ab"), bayes: document.getElementById("tab-bayes") };
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function normCdf(z) {
+    // Abramowitz & Stegun erf approximation
+    var sign = z < 0 ? -1 : 1;
+    var x = Math.abs(z) / Math.SQRT2;
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return 0.5 * (1 + sign * y);
+  }
+
+  function add(svg, tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  // ---- Tab 1: A/B & sample size ----
+  var sN = document.getElementById("u8-n");
+  var sDp = document.getElementById("u8-dp");
+  var svgAb = document.getElementById("u8-ab-svg");
+
+  function drawAb() {
+    var n = parseInt(sN.value, 10);
+    var dpPct = parseFloat(sDp.value);
+    document.getElementById("u8-n-v").textContent = n.toLocaleString("es-AR");
+    document.getElementById("u8-dp-v").textContent = fmt(dpPct, 2);
+
+    var p0 = 0.005;
+    var dp = dpPct / 100;
+    var p1 = Math.max(0.0005, p0 - dp);
+    var se0 = Math.sqrt(2 * p0 * (1 - p0) / n);
+    var se1 = Math.sqrt((p0 * (1 - p0) + p1 * (1 - p1)) / n);
+    var crit = 1.96 * se0;
+    var pow = 1 - normCdf((crit - dp) / se1) + normCdf((-crit - dp) / se1);
+    var n80 = Math.ceil(Math.pow(1.96 * Math.sqrt(2 * p0 * (1 - p0)) + 0.8416 * Math.sqrt(p0 * (1 - p0) + p1 * (1 - p1)), 2) / (dp * dp));
+
+    document.getElementById("u8-ab-se").textContent = fmt(se0 * 100, 3) + " pp";
+    document.getElementById("u8-ab-pow").textContent = fmt(pow * 100, 1) + " %";
+    document.getElementById("u8-ab-n80").textContent = n80.toLocaleString("es-AR");
+
+    while (svgAb.firstChild) svgAb.removeChild(svgAb.firstChild);
+    var lo = -0.15, hi = 0.40;
+    var x0 = 42, x1 = 616, yb = 175, yt = 20;
+    function px(v) { return x0 + ((v - lo) / (hi - lo)) * (x1 - x0); }
+    var peak = 1 / (se0 * 100 * Math.sqrt(2 * Math.PI));
+    var maxY = peak * 1.18;
+    function py(d) { return yb - (d / maxY) * (yb - yt); }
+
+    // Curvas en pp
+    var se0p = se0 * 100, se1p = se1 * 100, critp = crit * 100;
+    var pts0 = [], pts1 = [], powPts = [px(critp).toFixed(1) + "," + yb];
+    for (var i = 0; i <= 140; i++) {
+      var xv = lo + (i / 140) * (hi - lo);
+      var y0 = Math.exp(-0.5 * Math.pow(xv / se0p, 2)) / (se0p * Math.sqrt(2 * Math.PI));
+      var y1 = Math.exp(-0.5 * Math.pow((xv - dpPct) / se1p, 2)) / (se1p * Math.sqrt(2 * Math.PI));
+      pts0.push(px(xv).toFixed(1) + "," + py(y0).toFixed(1));
+      pts1.push(px(xv).toFixed(1) + "," + py(y1).toFixed(1));
+      if (xv >= critp) powPts.push(px(xv).toFixed(1) + "," + py(y1).toFixed(1));
+    }
+    powPts.push(px(hi).toFixed(1) + "," + yb);
+
+    add(svgAb, "polygon", { points: powPts.join(" "), fill: "#E1F0E5", opacity: "0.8" });
+    add(svgAb, "polyline", { points: pts0.join(" "), fill: "none", stroke: "#4A4F5C", "stroke-width": 2, "stroke-dasharray": "4 3" });
+    add(svgAb, "polyline", { points: pts1.join(" "), fill: "none", stroke: "#2F6B47", "stroke-width": 2.4 });
+    add(svgAb, "line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    add(svgAb, "line", { x1: px(critp), y1: yt, x2: px(critp), y2: yb, stroke: "#C2412D", "stroke-width": 1.8, "stroke-dasharray": "5 3" });
+
+    [-0.1, 0, 0.1, 0.2, 0.3, 0.4].forEach(function (tk) {
+      add(svgAb, "text", { x: px(tk), y: 193, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10, fill: "#4A4F5C" }, fmt(tk, 1) + " pp");
+    });
+    add(svgAb, "text", { x: px(0), y: yt + 12, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, "font-weight": 700, fill: "#4A4F5C" }, "H₀ (Δ=0)");
+    add(svgAb, "text", { x: Math.min(px(dpPct), x1 - 40), y: yt + 12, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, "font-weight": 700, fill: "#2F6B47" }, "H₁ (Δ=" + fmt(dpPct, 2) + ")");
+
+    document.getElementById("u8-ab-cap").innerHTML = pow >= 0.8
+      ? "<b>Potencia suficiente (" + fmt(pow * 100, 1) + " %):</b> con <code>n = " + n.toLocaleString("es-AR") + "</code> por grupo, el test detecta una mejora de " + fmt(dpPct, 2) + " pp la gran mayoría de las veces."
+      : "<b>Test subpotenciado (" + fmt(pow * 100, 1) + " %):</b> necesitás al menos <b>" + n80.toLocaleString("es-AR") + "</b> por grupo para llegar al 80 % de potencia.";
+  }
+
+  // ---- Tab 2: Bayes Beta-Binomial ----
+  var sBk = document.getElementById("u8-bk");
+  var sBn = document.getElementById("u8-bn");
+  var sBp = document.getElementById("u8-bprior");
+  var svgBy = document.getElementById("u8-by-svg");
+
+  function lgamma(z) {
+    // Lanczos approximation
+    var c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+    var x = z, y = z, tmp = x + 5.5;
+    tmp -= (x + 0.5) * Math.log(tmp);
+    var ser = 1.000000000190015;
+    for (var j = 0; j < 6; j++) ser += c[j] / ++y;
+    return -tmp + Math.log(2.5066282746310005 * ser / x);
+  }
+
+  function betaPdf(x, a, b) {
+    if (x <= 0 || x >= 1) return 0;
+    var lnB = lgamma(a) + lgamma(b) - lgamma(a + b);
+    return Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - lnB);
+  }
+
+  function drawBayes() {
+    var k = parseInt(sBk.value, 10);
+    var n = parseInt(sBn.value, 10);
+    if (k > n) k = n;
+    var strength = parseInt(sBp.value, 10);
+    var a0 = Math.max(1, 0.005 * strength);
+    var b0 = Math.max(1, strength - a0);
+    var a1 = a0 + k, b1 = b0 + (n - k);
+
+    document.getElementById("u8-bk-v").textContent = k;
+    document.getElementById("u8-bn-v").textContent = n.toLocaleString("es-AR");
+    document.getElementById("u8-bp-v").textContent = strength;
+
+    document.getElementById("u8-by-mp").textContent = fmt(100 * a0 / (a0 + b0), 3) + " %";
+    document.getElementById("u8-by-obs").textContent = fmt(100 * k / n, 3) + " %";
+    document.getElementById("u8-by-post").textContent = fmt(100 * a1 / (a1 + b1), 3) + " %";
+
+    while (svgBy.firstChild) svgBy.removeChild(svgBy.firstChild);
+    var lo = 0.0002, hi = 0.015; // 0.02% to 1.5%
+    var priorVals = [], postVals = [];
+    var maxY = 0;
+    for (var i = 0; i <= 140; i++) {
+      var xv = lo + (i / 140) * (hi - lo);
+      var y0 = betaPdf(xv, a0, b0);
+      var y1 = betaPdf(xv, a1, b1);
+      priorVals.push([xv, y0]);
+      postVals.push([xv, y1]);
+      if (y0 > maxY) maxY = y0;
+      if (y1 > maxY) maxY = y1;
+    }
+    maxY = Math.max(maxY * 1.12, 10);
+
+    var x0 = 42, x1 = 616, yb = 175, yt = 20;
+    function px(v) { return x0 + ((v - lo) / (hi - lo)) * (x1 - x0); }
+    function py(d) { return yb - (d / maxY) * (yb - yt); }
+
+    var pts0 = priorVals.map(function (pt) { return px(pt[0]).toFixed(1) + "," + py(pt[1]).toFixed(1); });
+    var pts1 = postVals.map(function (pt) { return px(pt[0]).toFixed(1) + "," + py(pt[1]).toFixed(1); });
+    var poly1 = [px(lo).toFixed(1) + "," + yb].concat(pts1).concat([px(hi).toFixed(1) + "," + yb]);
+
+    add(svgBy, "polygon", { points: poly1.join(" "), fill: "#E1F0E5", opacity: "0.75" });
+    add(svgBy, "polyline", { points: pts0.join(" "), fill: "none", stroke: "#8A5A12", "stroke-width": 2, "stroke-dasharray": "5 3" });
+    add(svgBy, "polyline", { points: pts1.join(" "), fill: "none", stroke: "#2F6B47", "stroke-width": 2.5 });
+    add(svgBy, "line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+
+    [0.002, 0.005, 0.008, 0.011, 0.014].forEach(function (tk) {
+      add(svgBy, "text", { x: px(tk), y: 193, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10, fill: "#4A4F5C" }, fmt(tk * 100, 1) + "%");
+    });
+
+    add(svgBy, "text", { x: x1 - 6, y: yt + 14, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, "font-weight": 700, fill: "#8A5A12" }, "--- Prior centrado en 0,50 %");
+    add(svgBy, "text", { x: x1 - 6, y: yt + 30, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, "font-weight": 700, fill: "#2F6B47" }, "— Posterior Beta(" + fmt(a1, 1) + ", " + fmt(b1, 0) + ")");
+
+    document.getElementById("u8-by-cap").innerHTML = "<b>Prior vs datos:</b> con <code>n = " + n.toLocaleString("es-AR") + "</code> y fuerza previa <code>" + strength + "</code>, la media posterior queda entre tu creencia inicial y el dato observado.";
+  }
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener("click", function () {
+      var id = this.getAttribute("data-tab");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === this);
+      for (var k in bodies) bodies[k].classList.toggle("active", k === id);
+    });
+  }
+
+  [sN, sDp].forEach(function (el) { el.addEventListener("input", drawAb); });
+  [sBk, sBn, sBp].forEach(function (el) { el.addEventListener("input", drawBayes); });
+  document.getElementById("u8-b-chico").addEventListener("click", function () { sBk.value = 1; sBn.value = 200; sBp.value = 1000; drawBayes(); });
+  document.getElementById("u8-b-grande").addEventListener("click", function () { sBk.value = 42; sBn.value = 8000; sBp.value = 200; drawBayes(); });
+
+  drawAb();
+  drawBayes();
+})();
+</script>
+
+</body>
+</html>

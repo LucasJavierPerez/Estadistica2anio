@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 6 — Continuas, fiabilidad y TCL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:14px;}
+.demo-controls label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:190px;font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.demo-controls select{font-family:'JetBrains Mono',monospace;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);}
+.demo-controls input[type="range"]{width:100%;accent-color:var(--acento);}
+.demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;}
+@media (max-width:600px){.demo-stats{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 6</span>
+    <h1>Continuas, fiabilidad y TCL</h1>
+    <p class="lede">Del peso de cada sachet al tiempo hasta la próxima falla en Lácteos del Arroyo: densidades continuas, curvas de supervivencia y por qué los promedios siempre tienden a formar una campana.</p>
+    <div class="hero-meta">
+      <span class="dominio">Industria</span>
+      <span class="semanas">Semanas 19–22</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Densidad, Uniforme y Normal</p>
+    <h2>Cuando la probabilidad se mide como un área</h2>
+    <p class="section-lede">En una variable continua hay infinitos valores posibles: la probabilidad no vive en un punto aislado sino en el área bajo la curva.</p>
+
+    <div class="teoria">
+      <p>Una <b>variable aleatoria continua</b> <code>X</code> (como el peso en gramos de un sachet o las horas hasta una falla) se describe con una <b>función de densidad</b> <code>f(x) ≥ 0</code> cuya área total bajo la curva vale <code>1</code>. Como un punto exacto tiene ancho cero, <code>P(X = x) = 0</code>: solo tienen probabilidad positiva los <b>intervalos</b> <code>P(a ≤ X ≤ b) = ∫<sub>a</sub><sup>b</sup> f(x) dx</code>.</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Uniforme U(a, b)</span>
+          <div class="f-eq">f(x) = 1 / (b − a)</div>
+          <p>Todos los valores entre <code>a</code> y <code>b</code> son igual de plausibles. <code>E[X] = (a+b)/2</code> y <code>Var(X) = (b−a)²/12</code>.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Normal N(μ, σ)</span>
+          <div class="f-eq">campana simétrica</div>
+          <p>Media, mediana y moda coinciden en <code>μ</code>; el desvío <code>σ</code> fija qué tan ancha es la campana.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Estandarización</span>
+          <div class="f-eq">Z = (X − μ) / σ</div>
+          <p>Convierte cualquier Normal a <code>N(0, 1)</code>: mide a cuántos desvíos estándar está un valor de su media.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Campana Normal N(μ, σ): regla empírica 68 – 95 – 99,7 %</span>
+        <svg viewBox="0 0 740 235" role="img" aria-label="Curva Normal simétrica centrada en mu con bandas sombreadas a más menos 1 sigma (68,3%), más menos 2 sigma (95,4%) y más menos 3 sigma (99,7%)">
+          <!-- Bandas bajo la curva (y base = 175, pico = 38, ancho sigma = 82, centro = 370) -->
+          <!-- ±3 sigma -->
+          <path d="M 124 175 L 124 173 C 165 171, 188 158, 206 140 L 206 175 Z" fill="#FBEFD9"/>
+          <path d="M 534 175 L 534 140 C 552 158, 575 171, 616 173 L 616 175 Z" fill="#FBEFD9"/>
+          <!-- ±2 sigma -->
+          <path d="M 206 175 L 206 140 C 235 110, 260 66, 288 58 L 288 175 Z" fill="#E3EDF8"/>
+          <path d="M 452 175 L 452 58 C 480 66, 505 110, 534 140 L 534 175 Z" fill="#E3EDF8"/>
+          <!-- ±1 sigma -->
+          <path d="M 288 175 L 288 58 C 316 48, 342 38, 370 38 C 398 38, 424 48, 452 58 L 452 175 Z" fill="#E1F0E5"/>
+
+          <!-- Contorno de la curva -->
+          <path d="M 70 175 C 125 175, 175 170, 206 140 C 242 106, 265 66, 288 58 C 316 48, 342 38, 370 38 C 398 38, 424 48, 452 58 C 475 66, 498 106, 534 140 C 565 170, 615 175, 670 175" fill="none" stroke="#161A22" stroke-width="2.4"/>
+
+          <!-- Eje y marcas -->
+          <line x1="60" y1="175" x2="680" y2="175" stroke="#161A22" stroke-width="1.4"/>
+          <line x1="370" y1="30" x2="370" y2="175" stroke="#2F6B47" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <g stroke="#4A4F5C" stroke-width="1" stroke-dasharray="3 3">
+            <line x1="288" y1="58" x2="288" y2="175"/>
+            <line x1="452" y1="58" x2="452" y2="175"/>
+            <line x1="206" y1="140" x2="206" y2="175"/>
+            <line x1="534" y1="140" x2="534" y2="175"/>
+            <line x1="124" y1="172" x2="124" y2="175"/>
+            <line x1="616" y1="172" x2="616" y2="175"/>
+          </g>
+
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#4A4F5C" text-anchor="middle">
+            <text x="124" y="192">μ − 3σ</text>
+            <text x="206" y="192">μ − 2σ</text>
+            <text x="288" y="192">μ − 1σ</text>
+            <text x="370" y="192" font-weight="700" fill="#161A22">μ (Z = 0)</text>
+            <text x="452" y="192">μ + 1σ</text>
+            <text x="534" y="192">μ + 2σ</text>
+            <text x="616" y="192">μ + 3σ</text>
+          </g>
+
+          <!-- Llaves de porcentaje -->
+          <line x1="288" y1="208" x2="452" y2="208" stroke="#2F6B47" stroke-width="2"/>
+          <text x="370" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">68,3 % (±1σ)</text>
+
+          <line x1="206" y1="208" x2="282" y2="208" stroke="#2F5F95" stroke-width="2"/>
+          <line x1="458" y1="208" x2="534" y2="208" stroke="#2F5F95" stroke-width="2"/>
+          <text x="244" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F5F95">95,4 % (±2σ)</text>
+
+          <line x1="124" y1="208" x2="200" y2="208" stroke="#8A5A12" stroke-width="2"/>
+          <line x1="540" y1="208" x2="616" y2="208" stroke="#8A5A12" stroke-width="2"/>
+          <text x="578" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8A5A12">99,7 % (±3σ)</text>
+        </svg>
+        <figcaption class="figura-pie">En cualquier distribución Normal, casi toda la masa queda dentro de tres desvíos estándar a cada lado de la media. Fuera de <code>±3σ</code> queda apenas un <code>0,27 %</code>.</figcaption>
+      </figure>
+
+      <div class="ejemplo"><span class="ejemplo-tit">Ojo con suponer campana sin mirar</span>
+        <p>En <code>planta/control_peso.csv</code> (líneas 2 y 3), cada envasadora tiene dos cabezales que dosifican por separado (cabezal A alrededor de <code>1030 g</code> y cabezal B alrededor de <code>1040 g</code>). Si mezclás todos los sachets individuales sin separar cabezal, la distribución no es una campana sino <b>bimodal</b>.</p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Cargá <code>planta/control_peso.csv</code> (filtrando <code>linea != 1</code>), calculá media, desvío y percentiles de <code>peso_g</code>, y graficá su histograma separado por <code>cabezal</code> y en conjunto.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si el peso de un sachet se modela como variable continua, ¿por qué <code>P(peso = 1035,000… g) = 0</code> mientras que <code>P(1030 ≤ peso ≤ 1040)</code> es positiva?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>En variables continuas la probabilidad es área bajo <code>f(x)</code>; en un punto exacto vale 0.</li>
+        <li>Estandarizar (<code>Z = (X − μ)/σ</code>) lleva cualquier Normal a una escala común en desvíos estándar.</li>
+        <li>La regla 68–95–99,7 % vale para la Normal, pero no si los datos mezclan subpoblaciones bimodales.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Exponencial y fiabilidad</p>
+    <h2>Tiempo hasta la falla, supervivencia y desgaste</h2>
+    <p class="section-lede">¿Cuándo conviene cambiar una pieza antes de que se rompa? La forma de la tasa de falla lo decide.</p>
+
+    <div class="teoria">
+      <p>En ingeniería y mantenimiento interesa el <b>tiempo hasta la falla</b> <code>T ≥ 0</code> (medido en horas de operación). Para describirlo se usan tres funciones equivalentes:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Densidad Exponencial</span>
+          <div class="f-eq">f(t) = λ · e<sup>−λt</sup></div>
+          <p><code>E[T] = 1/λ</code> (tiempo medio entre fallas, MTBF) y <code>σ = 1/λ</code>. Su firma: <code>CV = σ/μ = 1</code>.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Supervivencia R(t)</span>
+          <div class="f-eq">R(t) = P(T &gt; t) = 1 − F(t)</div>
+          <p>Probabilidad de que el equipo supere las <code>t</code> horas sin fallar. Para la exponencial: <code>R(t) = e<sup>−λt</sup></code>.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Tasa de falla h(t)</span>
+          <div class="f-eq">h(t) = f(t) / R(t)</div>
+          <p>Riesgo instantáneo de fallar en <code>t</code> dado que sobrevivió hasta <code>t</code>. En la exponencial es constante: <code>h(t) = λ</code>.</p>
+        </div>
+      </div>
+
+      <p>La distribución <b>Exponencial</b> tiene propiedad <b>sin memoria</b>: un equipo que ya marchó 200 horas tiene exactamente la misma probabilidad de fallar en la hora siguiente que uno recién encendido. En cambio, cuando las piezas se desgastan, la tasa de falla cambia con la edad del equipo o aparecen fallas agrupadas.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Dos regímenes de fiabilidad: falla aleatoria vs desgaste / agrupamiento</span>
+        <svg viewBox="0 0 740 195" role="img" aria-label="Dos paneles: a la izquierda tasa de falla constante h(t)=lambda de la exponencial sin memoria; a la derecha tasa de falla creciente por desgaste mecánico">
+          <!-- Izquierda: Exponencial -->
+          <rect x="18" y="14" width="334" height="166" rx="12" fill="#E1F0E5" fill-opacity="0.45" stroke="#3E8E5F"/>
+          <text x="185" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Tasa de falla constante</text>
+          <text x="185" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#2F6B47">Modelo Exponencial · CV ≈ 1</text>
+
+          <line x1="56" y1="142" x2="322" y2="142" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="56" y1="74" x2="56" y2="142" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="56" y1="104" x2="314" y2="104" stroke="#2F6B47" stroke-width="3"/>
+          <text x="48" y="108" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">λ</text>
+          <text x="185" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">tiempo t (horas) · sin memoria</text>
+          <text x="185" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2F6B47">mismo riesgo nuevo o usado</text>
+
+          <!-- Derecha: Desgaste -->
+          <rect x="388" y="14" width="334" height="166" rx="12" fill="#FBECE8" fill-opacity="0.5" stroke="#C2412D"/>
+          <text x="555" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="#161A22">Tasa variable / desgaste</text>
+          <text x="555" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#8E2B1C">No exponencial · CV ≠ 1</text>
+
+          <line x1="426" y1="142" x2="692" y2="142" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="426" y1="74" x2="426" y2="142" stroke="#161A22" stroke-width="1.3"/>
+          <path d="M 426 134 C 500 132, 575 118, 684 76" fill="none" stroke="#C2412D" stroke-width="3"/>
+          <text x="555" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#4A4F5C">tiempo t (horas) · el historial importa</text>
+          <text x="530" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#8E2B1C">el riesgo cambia con la edad</text>
+        </svg>
+        <figcaption class="figura-pie">Comparar el coeficiente de variación <code>CV = s / x̄</code> y la curva de supervivencia empírica contra <code>e<sup>−t/x̄</sup></code> revela rápido si un equipo sigue una exponencial pura o no.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>En <code>planta/fallas_equipos.csv</code>, calculá media, mediana, desvío y <code>CV</code> de <code>horas_desde_ultima_falla</code> por equipo, y compará la curva de supervivencia empírica <code>R(t)</code> contra el modelo Exponencial.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>Conociendo los 5 equipos de la planta (<code>ENV-1</code>, <code>ENV-2</code>, <code>ENV-3</code>, <code>HOMO-1</code>, <code>PAST-1</code>), ¿esperás que todos tengan <code>CV ≈ 1</code> como una exponencial pura o alguno se va a apartar fuerte?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Exponencial(<code>λ</code>): tiempo entre fallas independientes a tasa constante; tiene <code>E[T] = σ = 1/λ</code> (<code>CV = 1</code>) y no tiene memoria.</li>
+        <li>La supervivencia <code>R(t) = P(T &gt; t)</code> y la tasa de falla <code>h(t)</code> resumen cómo envejece o falla un equipo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">Sumas, TCL y aproximaciones</p>
+    <h2>Por qué los promedios siempre forman una campana</h2>
+    <p class="section-lede">No importa qué forma tenga la variable original: cuando promediás suficientes observaciones independientes, aparece la Normal.</p>
+
+    <div class="teoria">
+      <p>Si tomás <code>n</code> observaciones independientes de cualquier variable con media <code>μ</code> y desvío <code>σ</code> (finitos), el promedio muestral <code>X̄</code> cumple siempre dos cosas:</p>
+
+      <div class="formula">E[X̄] = μ &nbsp;&nbsp;·&nbsp;&nbsp; σ<sub>X̄</sub> = σ / √n &nbsp;&nbsp;·&nbsp;&nbsp; X̄ ≈ N(μ, σ / √n) cuando n crece</div>
+
+      <p>Ese resultado es el <b>Teorema Central del Límite (TCL)</b>. Explica por qué aparecen campanas normales en toda la estadística y también por qué sirven las <b>aproximaciones normales</b> que viste en la Unidad 5: una Binomial <code>B(n, p)</code> es la suma de <code>n</code> ensayos Bernoulli, y una Poisson(<code>λ</code>) grande es la suma de muchos subintervalos independientes; por eso, cuando <code>np ≥ 10</code> y <code>n(1−p) ≥ 10</code> (o <code>λ ≥ 15</code>), ambas distribuciones discretas toman forma de campana.</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Efecto del TCL al aumentar el tamaño de muestra n</span>
+        <svg viewBox="0 0 740 180" role="img" aria-label="Tres paneles de izquierda a derecha: con n=1 distribución asimétrica o bimodal, con n=5 ya empieza a concentrarse alrededor de mu, y con n=30 campana normal angosta con desvío sigma sobre raíz de 30">
+          <!-- Panel 1: n=1 -->
+          <rect x="16" y="14" width="218" height="150" rx="10" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <text x="125" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8E2B1C">n = 1 (dato suelto)</text>
+          <line x1="36" y1="132" x2="214" y2="132" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 42 132 C 52 50, 74 48, 92 104 C 110 130, 140 130, 158 104 C 176 48, 198 50, 208 132 Z" fill="#FBECE8" stroke="#C2412D" stroke-width="2"/>
+          <text x="125" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">conserva su forma (desvío σ)</text>
+
+          <!-- Flecha 1 -->
+          <text x="247" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#2F6B47">&rarr;</text>
+
+          <!-- Panel 2: n=5 -->
+          <rect x="261" y="14" width="218" height="150" rx="10" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <text x="370" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">n = 5 (promedios)</text>
+          <line x1="281" y1="132" x2="459" y2="132" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 294 132 C 318 130, 336 62, 370 62 C 404 62, 422 130, 446 132 Z" fill="#FBEFD9" stroke="#E0972E" stroke-width="2"/>
+          <text x="370" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">se redondea · desvío σ / √5</text>
+
+          <!-- Flecha 2 -->
+          <text x="492" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#2F6B47">&rarr;</text>
+
+          <!-- Panel 3: n=30 -->
+          <rect x="506" y="14" width="218" height="150" rx="10" fill="#E1F0E5" fill-opacity="0.55" stroke="#3E8E5F"/>
+          <text x="615" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">n = 30 (promedios)</text>
+          <line x1="526" y1="132" x2="704" y2="132" stroke="#161A22" stroke-width="1.2"/>
+          <path d="M 556 132 C 584 132, 594 46, 615 46 C 636 46, 646 132, 674 132 Z" fill="#E1F0E5" stroke="#2F6B47" stroke-width="2.2"/>
+          <text x="615" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2F6B47">campana angosta · σ / √30</text>
+        </svg>
+        <figcaption class="figura-pie">Cuando la distribución base tiene colas muy largas (asimetría fuerte), <code>n</code> necesita ser más grande para que la campana quede simétrica.</figcaption>
+      </figure>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Simulador del Teorema Central del Límite (1.500 muestras)</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Elegí una distribución de partida no normal y cambiá el tamaño de muestra <code>n</code>. Cada barra cuenta cuántos promedios cayeron en ese rango al sortear 1.500 muestras.</p>
+        <div class="demo-controls">
+          <label for="u6-dist">
+            <span>Distribución base</span>
+            <select id="u6-dist">
+              <option value="unif">Uniforme (0 a 10)</option>
+              <option value="exp">Exponencial (μ = 5, asimétrica)</option>
+              <option value="bimodal" selected>Bimodal (dos cabezales: 1030 y 1040 g)</option>
+            </select>
+          </label>
+          <label for="u6-n">
+            <span>Tamaño de muestra n = <b id="u6-n-v">5</b></span>
+            <input type="range" id="u6-n" min="0" max="4" step="1" value="2">
+          </label>
+          <button type="button" class="btn" id="u6-resim">Simular de nuevo</button>
+        </div>
+        <svg id="u6-svg" viewBox="0 0 640 220" width="100%" role="img" aria-label="Histograma de 1500 medias muestrales simuladas superpuesto con la curva Normal teórica del TCL" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Media simulada</span><span class="s-val" id="u6-mu">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Desvío simulado</span><span class="s-val" id="u6-sd">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Teórico σ / √n</span><span class="s-val" id="u6-teo">-</span></div>
+        </div>
+        <p class="demo-caption" id="u6-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>En <code>planta/control_peso.csv</code> (<code>linea != 1</code>), agrupá por muestra de 5 sachets (<code>fecha_hora</code>, <code>linea</code>, <code>muestra_id</code>) para obtener los promedios de cada subgrupo y compará su desvío y su histograma contra los sachets individuales.</p>
+    <aside class="pregunta prediccion">
+      <span class="etiqueta">Antes de ejecutar</span>
+      <p>Antes de graficar: ¿cómo creés que va a ser el histograma de los promedios de 5 sachets?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>El TCL garantiza que el promedio <code>X̄</code> de <code>n</code> observaciones independientes tiende a <code>N(μ, σ/√n)</code>.</li>
+        <li>A mayor <code>n</code>, más angosta es la distribución de <code>X̄</code> (su error cae como <code>1/√n</code>).</li>
+        <li>Las aproximaciones normales de Binomial y Poisson son casos particulares del mismo teorema.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Simular el TCL para verificar al agente</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Cargá planta/fallas_equipos.csv (https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/planta/fallas_equipos.csv) y filtrá ENV-2 (horas_desde_ultima_falla). Decime a partir de qué tamaño de muestra n el promedio muestral ya tiene distribución aproximadamente normal según el TCL, y calculá la probabilidad de que el promedio de n=10 fallas supere las 250 horas.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Simulaste 2.000 promedios remuestreando <code>ENV-2</code> para ver si con el <code>n</code> que propuso el agente la distribución ya es simétrica?</li>
+            <li>¿La asimetría fuerte de <code>ENV-2</code> hace que <code>n = 10</code> o <code>n = 30</code> todavía muestren cola derecha?</li>
+            <li>¿Coincide el desvío empírico de las medias simuladas con <code>s / √n</code>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio</p>
+      <h2>Continuas, colas y promedios en tu dataset</h2>
+      <p>Elegí una variable continua o de tiempo entre eventos de tu dataset. Revisá si se acerca a una Normal o a una Exponencial (comparando media vs mediana y calculando <code>CV = s / x̄</code>). Después simulá promedios de tamaño <code>n = 5</code> y <code>n = 30</code> con tus propios datos para comprobar cuánto tarda en aparecer la campana del TCL.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook explorás el peso bimodal de los sachets en <code>control_peso.csv</code>, analizás fiabilidad y supervivencia en <code>fallas_equipos.csv</code> y comprobás el TCL tanto en promedios reales de 5 sachets como por simulación.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u6/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u6.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u6.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ns = [1, 2, 5, 15, 30];
+  var selDist = document.getElementById("u6-dist");
+  var sN = document.getElementById("u6-n");
+  var nLbl = document.getElementById("u6-n-v");
+  var btnResim = document.getElementById("u6-resim");
+  var svg = document.getElementById("u6-svg");
+  var elMu = document.getElementById("u6-mu");
+  var elSd = document.getElementById("u6-sd");
+  var elTeo = document.getElementById("u6-teo");
+  var cap = document.getElementById("u6-cap");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function randn() {
+    var u = 1 - Math.random(), v = 1 - Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  function sampleOne(kind) {
+    if (kind === "unif") return Math.random() * 10;
+    if (kind === "exp") return -5 * Math.log(1 - Math.random());
+    // Bimodal: mezcla 50/50 de N(1030, 2.5) y N(1040, 2.5)
+    return (Math.random() < 0.5 ? 1030 : 1040) + 2.5 * randn();
+  }
+
+  function params(kind) {
+    if (kind === "unif") return { mu: 5.0, sd: Math.sqrt(100 / 12), min: 0, max: 10 };
+    if (kind === "exp") return { mu: 5.0, sd: 5.0, min: 0, max: 20 };
+    return { mu: 1035.0, sd: Math.sqrt(25 + 6.25), min: 1022, max: 1048 };
+  }
+
+  function add(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function draw() {
+    var kind = selDist.value;
+    var n = ns[parseInt(sN.value, 10)];
+    nLbl.textContent = n;
+    var p = params(kind);
+
+    var M = 1500;
+    var means = [];
+    var sum = 0, sum2 = 0;
+    for (var i = 0; i < M; i++) {
+      var s = 0;
+      for (var j = 0; j < n; j++) s += sampleOne(kind);
+      var m = s / n;
+      means.push(m);
+      sum += m;
+      sum2 += m * m;
+    }
+    var simMu = sum / M;
+    var simSd = Math.sqrt((sum2 - M * simMu * simMu) / (M - 1));
+    var teoSd = p.sd / Math.sqrt(n);
+
+    elMu.textContent = fmt(simMu, 2);
+    elSd.textContent = fmt(simSd, 2);
+    elTeo.textContent = fmt(teoSd, 2);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var bins = 26;
+    var lo = p.min, hi = p.max;
+    var bw = (hi - lo) / bins;
+    var counts = new Array(bins).fill(0);
+    for (var k = 0; k < M; k++) {
+      var idx = Math.floor((means[k] - lo) / bw);
+      if (idx >= 0 && idx < bins) counts[idx]++;
+    }
+    var dens = counts.map(function (c) { return c / (M * bw); });
+
+    // Máximo incluyendo curva normal teórica si n >= 2
+    var maxY = 0;
+    for (var b = 0; b < bins; b++) if (dens[b] > maxY) maxY = dens[b];
+    if (n >= 2) {
+      var peak = 1 / (teoSd * Math.sqrt(2 * Math.PI));
+      if (peak > maxY) maxY = peak;
+    }
+    maxY *= 1.15;
+
+    var x0 = 46, x1 = 616, yb = 188, yt = 20;
+    function px(v) { return x0 + ((v - lo) / (hi - lo)) * (x1 - x0); }
+    function py(d) { return yb - (d / maxY) * (yb - yt); }
+
+    add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    for (var t = 0; t <= 4; t++) {
+      var tv = lo + (t / 4) * (hi - lo);
+      add("text", { x: px(tv), y: 206, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10.5, fill: "#4A4F5C" }, fmt(tv, kind === "bimodal" ? 0 : 1));
+    }
+
+    var barPx = (x1 - x0) / bins;
+    for (var i2 = 0; i2 < bins; i2++) {
+      var h = yb - py(dens[i2]);
+      add("rect", {
+        x: x0 + i2 * barPx + 0.8,
+        y: py(dens[i2]),
+        width: Math.max(barPx - 1.6, 1),
+        height: h,
+        fill: "#3E8E5F",
+        opacity: "0.78"
+      });
+    }
+
+    if (n >= 2) {
+      var pts = [];
+      for (var sIdx = 0; sIdx <= 120; sIdx++) {
+        var xv = lo + (sIdx / 120) * (hi - lo);
+        var z = (xv - p.mu) / teoSd;
+        var nv = Math.exp(-0.5 * z * z) / (teoSd * Math.sqrt(2 * Math.PI));
+        pts.push(px(xv).toFixed(1) + "," + py(nv).toFixed(1));
+      }
+      add("polyline", { points: pts.join(" "), fill: "none", stroke: "#C2412D", "stroke-width": 2.4 });
+    }
+
+    add("line", { x1: px(p.mu), y1: yt, x2: px(p.mu), y2: yb, stroke: "#E0972E", "stroke-width": 1.8, "stroke-dasharray": "4 3" });
+
+    cap.innerHTML = n === 1
+      ? "<b>n = 1 (observaciones individuales):</b> el histograma reproduce la forma original (plana, sesgada o bimodal), nada parecida a una campana."
+      : "<b>n = " + n + ":</b> la línea roja es la Normal teórica <code>N(" + fmt(p.mu, 1) + "; " + fmt(teoSd, 2) + ")</code> que predice el TCL. Probá pasar de n = 2 a n = 30.";
+  }
+
+  selDist.addEventListener("change", draw);
+  sN.addEventListener("input", draw);
+  btnResim.addEventListener("click", draw);
+  draw();
+})();
+</script>
+
+</body>
+</html>

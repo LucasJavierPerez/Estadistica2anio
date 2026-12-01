@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 7 — Control estadístico de procesos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+.demo-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+.demo-controls .btn.activo{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.demo-controls label.chk{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;margin-left:auto;cursor:pointer;}
+.demo-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;}
+.stat-box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+.stat-box .s-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);}
+.stat-box .s-val{display:block;font-family:'JetBrains Mono',monospace;font-size:15.5px;font-weight:700;color:var(--ink);margin-top:2px;}
+.stat-box.alerta{background:var(--rojo-soft);border-color:rgba(194,65,45,0.35);}
+.stat-box.alerta .s-val{color:var(--rojo-ink);}
+@media (max-width:600px){.demo-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.demo-controls label.chk{margin-left:0;}}
+</style>
+</head>
+<body class="materia-est">
+
+<nav class="volver wrap"><a href="../index.html">&larr;&nbsp; Volver al inicio</a></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Estadística · Unidad 7</span>
+    <h1>Control estadístico de procesos</h1>
+    <p class="lede">Gráficos de control en el tambo El Ombú y en Lácteos del Arroyo: separar el ruido cotidiano de los cambios reales para actuar a tiempo y sin sobreajustar.</p>
+    <div class="hero-meta">
+      <span class="dominio">Tambo · Planta</span>
+      <span class="semanas">Semanas 23–24</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 1 ===================== -->
+  <section class="tema" id="s1">
+    <p class="kicker">Causas comunes vs especiales</p>
+    <h2>Cuándo intervenir y cuándo dejar trabajar al proceso</h2>
+    <p class="section-lede">Todo proceso varía de un día al otro; el error más caro es reaccionar al ruido como si fuera una falla.</p>
+
+    <div class="teoria">
+      <p>El <b>Control Estadístico de Procesos (CEP / SPC)</b> parte de una idea simple: no toda variación merece tocar la máquina o cambiar la rutina del tambo. Distinguimos dos fuentes:</p>
+
+      <div class="comparar">
+        <div class="lado bien">
+          <div class="lado-tit"><span>Causas comunes</span><span>variación inherente</span></div>
+          <p>Pequeñas fluctuaciones propias del sistema estable (clima, variación biológica, tolerancia normal). Están siempre presentes. <b>No se corrigen tocando perillas</b>: ajustar ante cada pico chico agranda el desvío total.</p>
+        </div>
+        <div class="lado mal">
+          <div class="lado-tit"><span>Causas especiales</span><span>señal de cambio</span></div>
+          <p>Un evento concreto que rompe la estabilidad: un cabezal descalibrado, un brote de mastitis, una bobina de film fallada. <b>Hay que detectarlas rápido</b>, buscar la raíz y corregirla.</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Proceso estable vs proceso con causa especial</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Dos gráficos temporales: a la izquierda puntos oscilando dentro de los límites de control LSC y LIC; a la derecha un punto cruza el límite superior LSC señalando una causa especial">
+          <!-- Izquierda: bajo control -->
+          <rect x="16" y="14" width="336" height="162" rx="12" fill="#E1F0E5" fill-opacity="0.4" stroke="#3E8E5F"/>
+          <text x="184" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#2F6B47">BAJO CONTROL (solo causas comunes)</text>
+          <line x1="44" y1="58" x2="328" y2="58" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <line x1="44" y1="100" x2="328" y2="100" stroke="#2F6B47" stroke-width="1.5"/>
+          <line x1="44" y1="142" x2="328" y2="142" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="38" y="62" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8E2B1C">LSC</text>
+          <text x="38" y="104" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2F6B47">LC</text>
+          <text x="38" y="146" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8E2B1C">LIC</text>
+          <polyline points="56,104 86,92 116,112 146,84 176,108 206,96 236,118 266,88 296,102 320,94" fill="none" stroke="#2F6B47" stroke-width="2"/>
+          <g fill="#2F6B47">
+            <circle cx="56" cy="104" r="3.5"/><circle cx="86" cy="92" r="3.5"/><circle cx="116" cy="112" r="3.5"/><circle cx="146" cy="84" r="3.5"/><circle cx="176" cy="108" r="3.5"/>
+            <circle cx="206" cy="96" r="3.5"/><circle cx="236" cy="118" r="3.5"/><circle cx="266" cy="88" r="3.5"/><circle cx="296" cy="102" r="3.5"/><circle cx="320" cy="94" r="3.5"/>
+          </g>
+          <text x="184" y="164" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">predecible dentro de la banda</text>
+
+          <!-- Derecha: fuera de control -->
+          <rect x="388" y="14" width="336" height="162" rx="12" fill="#FBECE8" fill-opacity="0.45" stroke="#C2412D"/>
+          <text x="556" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8E2B1C">FUERA DE CONTROL (causa especial)</text>
+          <line x1="416" y1="74" x2="700" y2="74" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <line x1="416" y1="108" x2="700" y2="108" stroke="#2F6B47" stroke-width="1.5"/>
+          <line x1="416" y1="142" x2="700" y2="142" stroke="#C2412D" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="410" y="78" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8E2B1C">LSC</text>
+          <text x="410" y="112" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#2F6B47">LC</text>
+          <text x="410" y="146" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#8E2B1C">LIC</text>
+          <polyline points="428,110 458,104 488,116 518,98 548,108 578,84 608,48 638,54 668,94 692,104" fill="none" stroke="#161A22" stroke-width="2"/>
+          <g fill="#2F6B47">
+            <circle cx="428" cy="110" r="3.5"/><circle cx="458" cy="104" r="3.5"/><circle cx="488" cy="116" r="3.5"/><circle cx="518" cy="98" r="3.5"/><circle cx="548" cy="108" r="3.5"/>
+            <circle cx="578" cy="84" r="3.5"/><circle cx="668" cy="94" r="3.5"/><circle cx="692" cy="104" r="3.5"/>
+          </g>
+          <g fill="#C2412D" stroke="#161A22" stroke-width="1">
+            <circle cx="608" cy="48" r="5"/><circle cx="638" cy="54" r="5"/>
+          </g>
+          <text x="623" y="40" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700" fill="#8E2B1C">alerta</text>
+          <text x="556" y="164" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#8E2B1C">investigar causa asignable</text>
+        </svg>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 1</span>Cargá <code>tambo/tanque_diario.csv</code>, calculá el promedio semanal de <code>rcs_tanque</code> a lo largo de los 3 años y graficá la serie.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>Si un operario calibra una máquina cada vez que una medición sube o baja un poco dentro del ruido normal, ¿reduce o aumenta la variabilidad total del proceso?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Causas comunes: ruido estable del sistema; no se corrigen ajustando caso a caso.</li>
+        <li>Causas especiales: anomalías concretas que sacan al proceso de control y requieren intervención.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="tema" id="s2">
+    <p class="kicker">Gráficos X̄, R y p</p>
+    <h2>Vigilar variables continuas y proporciones de defectos</h2>
+    <p class="section-lede">Según el tipo de dato que medís (gramos por subgrupo o proporción de fallados), elegís el gráfico de control adecuado.</p>
+
+    <div class="teoria">
+      <p>Cuando seguís una variable continua en muestras periódicas de tamaño <code>n</code> (por ejemplo <code>5</code> sachets cada 4 horas en <code>control_peso.csv</code>), un solo gráfico no alcanza: necesitás vigilar el <b>centro</b> con el gráfico <b>X̄</b> y la <b>dispersión interna</b> con el gráfico <b>R</b> (rango del subgrupo: <code>máx − mín</code>). Para conteos de defectuosos en lotes o turnos usás el gráfico <b>p</b>:</p>
+
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <span class="f-nom">Gráfico X̄ (centro)</span>
+          <div class="f-eq">X̄̄ ± A<sub>2</sub> · R̄</div>
+          <p>Para subgrupos de <code>n = 5</code>, la constante vale <code>A₂ = 0,577</code>. Vigila si la media de la línea se desplazó.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Gráfico R (amplitud)</span>
+          <div class="f-eq">D<sub>3</sub>·R̄ &nbsp;a&nbsp; D<sub>4</sub>·R̄</div>
+          <p>Para <code>n = 5</code>: <code>D₃ = 0</code> y <code>D₄ = 2,114</code>. Detecta si los cabezales empezaron a dispersar de más.</p>
+        </div>
+        <div class="formula-card">
+          <span class="f-nom">Gráfico p (proporción)</span>
+          <div class="f-eq">p̄ ± 3 · √[ p̄(1−p̄) / n ]</div>
+          <p>Aplica el TCL a proporciones de defectuosos (como en <code>produccion_turnos.csv</code>).</p>
+        </div>
+      </div>
+
+      <figure class="figura">
+        <span class="figura-tit">Por qué X̄ y R trabajan en pareja (n = 5 sachets por subgrupo)</span>
+        <svg viewBox="0 0 740 170" role="img" aria-label="Dos paneles apilados: arriba el gráfico X barra detectando un corrimiento de media y abajo el gráfico R detectando un salto en la dispersión interna">
+          <rect x="20" y="12" width="700" height="66" rx="10" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <text x="36" y="32" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">X̄ (media del subgrupo)</text>
+          <line x1="220" y1="26" x2="696" y2="26" stroke="#C2412D" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="220" y1="45" x2="696" y2="45" stroke="#2F6B47" stroke-width="1.3"/>
+          <line x1="220" y1="64" x2="696" y2="64" stroke="#C2412D" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="236,46 286,44 336,47 386,43 436,46 486,20 536,18 586,44 636,46 680,45" fill="none" stroke="#161A22" stroke-width="2"/>
+          <circle cx="486" cy="20" r="4.5" fill="#C2412D"/>
+          <circle cx="536" cy="18" r="4.5" fill="#C2412D"/>
+          <text x="511" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#8E2B1C">media subida</text>
+
+          <rect x="20" y="90" width="700" height="66" rx="10" fill="#FAF8F5" stroke="rgba(22,26,34,0.16)"/>
+          <text x="36" y="110" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">R (rango = máx − mín)</text>
+          <line x1="220" y1="104" x2="696" y2="104" stroke="#C2412D" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="220" y1="128" x2="696" y2="128" stroke="#E0972E" stroke-width="1.3"/>
+          <line x1="220" y1="146" x2="696" y2="146" stroke="#4A4F5C" stroke-width="1"/>
+          <polyline points="236,126 286,130 336,124 386,129 436,125 486,98 536,96 586,128 636,127 680,129" fill="none" stroke="#161A22" stroke-width="2"/>
+          <circle cx="486" cy="98" r="4.5" fill="#C2412D"/>
+          <circle cx="536" cy="96" r="4.5" fill="#C2412D"/>
+          <text x="511" y="93" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#8E2B1C">dispersión alta</text>
+        </svg>
+        <figcaption class="figura-pie">En <code>planta/control_peso.csv</code>, la línea 1 sufrió una descalibración en octubre de 2023 que dispara tanto <code>X̄</code> como <code>R</code>.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 2</span>En <code>planta/control_peso.csv</code> (<code>linea == 1</code>), armá los gráficos <code>X̄</code> y <code>R</code> usando Fase I hasta <code>2023-06-30</code> y revisá octubre de 2023; luego armá el gráfico <code>p</code> semanal de defectuosos en <code>planta/produccion_turnos.csv</code>.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Por qué mirar solo el gráfico <code>X̄</code> (sin el gráfico <code>R</code>) puede dejarte ciego si un cabezal empieza a entregar sachets muy livianos y el otro muy pesados al mismo tiempo?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Gráficos <code>X̄</code> y <code>R</code> vigilan en paralelo centro y dispersión de variables continuas por subgrupo.</li>
+        <li>El gráfico <code>p</code> vigila proporciones de defectuosos usando los límites binomiales/normales <code>p̄ ± 3√(p̄(1−p̄)/n)</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="tema" id="s3">
+    <p class="kicker">±3σ y especificaciones</p>
+    <h2>La voz del proceso no es la voz del cliente</h2>
+    <p class="section-lede">Los límites de control vienen de la Normal y el TCL; los límites de especificación vienen de una norma o de un contrato.</p>
+
+    <div class="teoria">
+      <p>Los límites de control clásicos se ponen a <b>±3 desvíos estándar</b> de la estadística que graficamos (<code>μ ± 3σ</code> para individuales o promedios semanales, <code>X̄̄ ± A₂R̄</code> para subgrupos). Por la regla empírica de la Normal vista en la Unidad 6, cuando el proceso es estable el <b>99,73 %</b> de los puntos cae adentro: apenas ~2,7 de cada 1.000 dan una falsa alarma.</p>
+
+      <p>Una confusión frecuente es mezclar los <b>límites de control</b> con los <b>límites de especificación</b>:</p>
+
+      <figure class="figura">
+        <span class="figura-tit">Límites de control (LIC / LSC) vs límites de especificación (LEI / LES)</span>
+        <svg viewBox="0 0 740 190" role="img" aria-label="Comparación entre dos pares de líneas sobre una distribución: los límites de control salen de los datos del propio proceso en ±3 sigma, mientras los límites de especificación los fija el cliente o la normativa">
+          <!-- Caja proceso -->
+          <rect x="20" y="14" width="336" height="162" rx="12" fill="#E1F0E5" fill-opacity="0.45" stroke="#3E8E5F"/>
+          <text x="188" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Límites de control</text>
+          <text x="188" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#2F6B47">LA VOZ DEL PROCESO</text>
+          <line x1="56" y1="126" x2="320" y2="126" stroke="#161A22" stroke-width="1.3"/>
+          <path d="M 96 126 C 132 126, 152 72, 188 72 C 224 72, 244 126, 280 126" fill="#E1F0E5" stroke="#2F6B47" stroke-width="2.2"/>
+          <line x1="96" y1="68" x2="96" y2="132" stroke="#2F6B47" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="280" y1="68" x2="280" y2="132" stroke="#2F6B47" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="96" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">LIC (−3σ)</text>
+          <text x="280" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#2F6B47">LSC (+3σ)</text>
+          <text x="188" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">se calculan con los datos de Fase I</text>
+
+          <!-- Caja especificación -->
+          <rect x="384" y="14" width="336" height="162" rx="12" fill="#FBEFD9" fill-opacity="0.55" stroke="#E0972E"/>
+          <text x="552" y="38" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="16" font-weight="600" fill="#161A22">Límites de especificación</text>
+          <text x="552" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#8A5A12">LA VOZ DEL CLIENTE / NORMA</text>
+          <line x1="420" y1="126" x2="684" y2="126" stroke="#161A22" stroke-width="1.3"/>
+          <line x1="446" y1="70" x2="446" y2="132" stroke="#C2412D" stroke-width="2.4"/>
+          <line x1="658" y1="70" x2="658" y2="132" stroke="#C2412D" stroke-width="2.4"/>
+          <rect x="446" y="84" width="212" height="42" fill="#FBEFD9" opacity="0.65"/>
+          <text x="552" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#8A5A12">zona aceptada por contrato</text>
+          <text x="446" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">LEI</text>
+          <text x="658" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700" fill="#8E2B1C">LES</text>
+          <text x="552" y="165" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#4A4F5C">ej: peso ≥ 1000 g · RCS ≤ 400 mil/ml</text>
+        </svg>
+        <figcaption class="figura-pie">Que un punto esté debajo del tope comercial (<code>400</code>) no garantiza que el proceso esté estable, y estar bajo control estadístico no garantiza cumplir una especificación exigente.</figcaption>
+      </figure>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 3</span>Compará el límite superior de control (<code>LSC</code>) del <code>rcs_tanque</code> semanal en Fase I contra la especificación comercial de <code>400</code> mil células/ml.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Puede un tambo estar "bajo control estadístico" según su gráfico de control y, al mismo tiempo, estar entregando leche fuera de especificación comercial?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li><code>μ ± 3σ</code> usa la Normal y el TCL para limitar las falsas alarmas a ~0,27 %.</li>
+        <li>Límites de control (proceso) ≠ límites de especificación (norma/cliente).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="tema" id="s4">
+    <p class="kicker">Fase I vs Fase II</p>
+    <h2>Calibrar primero, vigilar después</h2>
+    <p class="section-lede">Un gráfico de control funciona en dos tiempos: primero se fijan los límites en una etapa limpia (Fase I) y recién después se vigila semana a semana (Fase II).</p>
+
+    <div class="teoria">
+      <p>En <b>Fase I</b> reunís un conjunto histórico donde verificaste que no hubo anomalías ni brotes, y estimás con él la línea central y los límites de control. En <b>Fase II</b> dejás esos límites fijos y comparás cada nueva medición contra ellos para disparar alertas apenas algo cambia.</p>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-tabs"><button type="button" class="demo-tab active">Gráfico de control interactivo: RCS semanal del tanque (n = 158 semanas)</button></div>
+      <div class="demo-body active">
+        <p style="margin:0 0 12px;font-size:14.5px;color:var(--ink-soft);">Datos semanales reales de <code>tambo/tanque_diario.csv</code> (julio 2022 a julio 2025). Probá cambiar cómo se calculan los límites de control y mirá cuántas semanas del brote de otoño 2024 quedan detectadas.</p>
+        <div class="demo-controls">
+          <button type="button" class="btn activo" id="u7-f1">Límites de Fase I (hasta 2023-06-30)</button>
+          <button type="button" class="btn" id="u7-all">Recalcular con todo el período</button>
+          <label class="chk"><input type="checkbox" id="u7-spec" checked> Mostrar especificación (400)</label>
+        </div>
+        <svg id="u7-svg" viewBox="0 0 660 245" width="100%" role="img" aria-label="Gráfico de control semanal del RCS del tanque desde 2022 hasta 2025 mostrando límites de control y puntos fuera de control" style="display:block;"></svg>
+        <div class="demo-stats">
+          <div class="stat-box"><span class="s-lbl">Media (LC)</span><span class="s-val" id="u7-lc">-</span></div>
+          <div class="stat-box"><span class="s-lbl">Desvío (s)</span><span class="s-val" id="u7-sd">-</span></div>
+          <div class="stat-box"><span class="s-lbl">LSC (LC + 3s)</span><span class="s-val" id="u7-lsc">-</span></div>
+          <div class="stat-box alerta"><span class="s-lbl">Semanas &gt; LSC</span><span class="s-val" id="u7-out">-</span></div>
+        </div>
+        <p class="demo-caption" id="u7-cap" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="paso"><span class="paso-num">Paso 4</span>Calculá los límites de control (<code>LC</code>, <code>LSC</code>, <code>LIC</code>) del <code>rcs_tanque</code> semanal usando Fase I (<code>fecha &lt;= '2023-06-30'</code>) y comparalos con los que salen si usás las 158 semanas completas.</p>
+    <aside class="pregunta">
+      <span class="etiqueta">Pensalo</span>
+      <p>¿Qué pasaría si calcularas los límites de control usando también las semanas del brote?</p>
+    </aside>
+
+    <div class="resumen">
+      <span class="resumen-tit">Para retener</span>
+      <ul>
+        <li>Fase I fija límites sobre un período estable sin anomalías; Fase II monitorea datos nuevos contra esos límites congelados.</li>
+        <li>Mezclar anomalías dentro de la estimación de límites distorsiona tanto el centro como el desvío.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== Agente ===================== -->
+  <section class="tema">
+    <p class="kicker">Con el agente</p>
+    <h2>Auditar los límites de control del agente</h2>
+    <div class="agente">
+      <div class="agente-cab">Antigravity · Gemini</div>
+      <div class="agente-cuerpo">
+        <div>
+          <h3>Qué le das</h3>
+          <pre>Calculá los límites de control para el RCS promedio semanal de tambo/tanque_diario.csv (https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/tanque_diario.csv) y armá los gráficos X̄ y R de la línea 1 en planta/control_peso.csv. Indicá qué semanas o muestras salen fuera de control.</pre>
+        </div>
+        <div>
+          <h3>Qué verificás</h3>
+          <ul>
+            <li>¿Separó <b>Fase I</b> (ej. primer año estable) antes de calcular los límites, o metió el brote / la descalibración en el promedio?</li>
+            <li>¿Usó las constantes correctas para subgrupos de <code>n = 5</code> (<code>A₂ = 0,577</code>, <code>D₄ = 2,114</code>) en vez de mezclar <code>s</code> individual con medias de subgrupo?</li>
+            <li>¿Distinguió los límites de control estadístico del umbral comercial <code>400</code>?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tu dominio · Hito ===================== -->
+  <section class="tema">
+    <div class="tu-dominio">
+      <p class="kicker">En tu dominio · Hito semanas 23–24</p>
+      <h2>Gráfico de control de una métrica clave</h2>
+      <p>Elegí una serie temporal o por lotes de tu propio dataset (métrica continua o tasa de errores/defectos). Definí qué período usás como <b>Fase I</b>, calculá los límites de control (<code>X̄/R</code>, individuales <code>±3σ</code> o gráfico <code>p</code> según corresponda), graficá toda la serie y analizá si aparece alguna causa especial en Fase II.</p>
+    </div>
+  </section>
+
+  <!-- ===================== Cierre ===================== -->
+  <section class="tema no-border">
+    <p class="kicker">Con las manos</p>
+    <h2>Lo que vas a hacer en el notebook</h2>
+    <p class="section-lede">En el notebook armás el gráfico de control semanal del RCS en <code>tanque_diario.csv</code> (Fase I vs todo el período), los gráficos <code>X̄</code> y <code>R</code> de la línea 1 en <code>control_peso.csv</code> y el gráfico <code>p</code> en <code>produccion_turnos.csv</code>.</p>
+    <div class="btn-row">
+      <a class="btn" href="../marimo/u7/">Notebook interactivo</a>
+      <a class="btn" href="../notebooks-html/u7.html">Ver el notebook</a>
+      <a class="btn" href="../notebooks/u7.ipynb" download>Descargar .ipynb</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Estadísticas y Exploración de Datos · 2º año · ITEC</span>
+    <span class="pie-links"><a href="../index.html">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Weekly rcs_tanque means from tambo/tanque_diario.csv (158 weeks: 2022-07-03 to 2025-07-06).
+  // First 52 weeks correspond to Fase I (<= 2023-06-30).
+  var vals = [250.0,263.6,267.0,295.4,293.9,298.4,308.7,277.9,247.6,258.7,291.1,274.6,289.4,269.0,266.9,239.3,204.7,188.9,179.1,186.6,200.9,202.0,215.1,226.0,241.0,282.0,278.0,268.1,284.7,267.9,246.1,241.4,240.0,265.3,281.3,263.6,265.7,278.3,287.3,277.0,277.3,291.1,285.1,242.9,231.1,220.7,210.1,225.3,232.4,243.1,248.7,248.7,256.3,254.0,255.3,297.7,322.9,308.4,281.9,268.3,260.3,263.9,265.7,288.7,264.4,248.0,241.9,221.7,221.3,206.0,193.7,208.1,221.9,245.6,258.4,224.3,223.7,266.4,276.1,269.4,241.6,252.6,250.3,261.9,269.9,270.1,269.1,259.6,256.4,238.3,217.4,220.4,220.3,252.9,302.6,456.9,549.0,569.3,667.9,714.0,700.4,793.9,805.3,708.6,601.9,525.7,454.9,440.4,419.0,384.1,360.4,347.7,294.0,281.7,273.0,225.0,212.9,206.0,203.4,199.4,216.9,216.7,236.0,251.3,266.6,236.1,210.0,234.9,254.7,261.7,242.1,260.0,272.0,248.9,251.0,261.7,276.1,257.9,259.9,271.7,270.9,268.0,264.0,250.7,241.7,234.1,257.4,255.9,237.9,248.9,259.6,261.4,256.6,250.3,247.4,277.6,266.1,308.0];
+  var F1_N = 52;
+  var mode = "f1";
+
+  var btnF1 = document.getElementById("u7-f1");
+  var btnAll = document.getElementById("u7-all");
+  var chkSpec = document.getElementById("u7-spec");
+  var svg = document.getElementById("u7-svg");
+  var elLc = document.getElementById("u7-lc");
+  var elSd = document.getElementById("u7-sd");
+  var elLsc = document.getElementById("u7-lsc");
+  var elOut = document.getElementById("u7-out");
+  var cap = document.getElementById("u7-cap");
+  var NS = "http://www.w3.org/2000/svg";
+
+  function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
+
+  function statsArr(arr) {
+    var n = arr.length;
+    var mu = arr.reduce(function (s, v) { return s + v; }, 0) / n;
+    var v = arr.reduce(function (s, x) { return s + (x - mu) * (x - mu); }, 0) / (n - 1);
+    return { mu: mu, sd: Math.sqrt(v) };
+  }
+
+  function add(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  }
+
+  function draw() {
+    var base = mode === "f1" ? vals.slice(0, F1_N) : vals;
+    var st = statsArr(base);
+    var lsc = st.mu + 3 * st.sd;
+    var lic = Math.max(0, st.mu - 3 * st.sd);
+    var outCount = vals.filter(function (v) { return v > lsc || v < lic; }).length;
+
+    elLc.textContent = fmt(st.mu, 1);
+    elSd.textContent = fmt(st.sd, 1);
+    elLsc.textContent = fmt(lsc, 1);
+    elOut.textContent = outCount + " / " + vals.length;
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var x0 = 48, x1 = 636, yb = 208, yt = 22;
+    var maxY = 860;
+    function px(i) { return x0 + (i / (vals.length - 1)) * (x1 - x0); }
+    function py(v) { return yb - (v / maxY) * (yb - yt); }
+
+    // Sombrear Fase I
+    add("rect", { x: x0, y: yt, width: px(F1_N - 1) - x0, height: yb - yt, fill: "#E1F0E5", opacity: "0.45" });
+    add("text", { x: (x0 + px(F1_N - 1)) / 2, y: yt + 14, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10, "font-weight": 700, fill: "#2F6B47" }, "FASE I (2022–2023)");
+
+    // Ejes
+    add("line", { x1: x0, y1: yb, x2: x1, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    add("line", { x1: x0, y1: yt, x2: x0, y2: yb, stroke: "#161A22", "stroke-width": 1.3 });
+    [0, 200, 400, 600, 800].forEach(function (tick) {
+      add("line", { x1: x0 - 4, y1: py(tick), x2: x1, y2: py(tick), stroke: "rgba(22,26,34,0.08)" });
+      add("text", { x: x0 - 7, y: py(tick) + 4, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10, fill: "#4A4F5C" }, String(tick));
+    });
+
+    // Etiquetas de tiempo aproximadas
+    [[0, "jul-22"], [52, "jul-23"], [104, "jul-24"], [157, "jul-25"]].forEach(function (pair) {
+      add("text", { x: px(pair[0]), y: 226, "text-anchor": "middle", "font-family": "JetBrains Mono,monospace", "font-size": 10, fill: "#4A4F5C" }, pair[1]);
+    });
+
+    // Especificación 400
+    if (chkSpec.checked) {
+      add("line", { x1: x0, y1: py(400), x2: x1, y2: py(400), stroke: "#E0972E", "stroke-width": 1.8, "stroke-dasharray": "3 3" });
+      add("text", { x: x1 - 4, y: py(400) - 5, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10, "font-weight": 700, fill: "#8A5A12" }, "LES = 400");
+    }
+
+    // Límites de control
+    add("line", { x1: x0, y1: py(lsc), x2: x1, y2: py(lsc), stroke: "#C2412D", "stroke-width": 2, "stroke-dasharray": "6 4" });
+    add("text", { x: x1 - 4, y: py(lsc) - 5, "text-anchor": "end", "font-family": "JetBrains Mono,monospace", "font-size": 10, "font-weight": 700, fill: "#8E2B1C" }, "LSC = " + fmt(lsc, 1));
+
+    add("line", { x1: x0, y1: py(st.mu), x2: x1, y2: py(st.mu), stroke: "#2F6B47", "stroke-width": 1.5 });
+    add("line", { x1: x0, y1: py(lic), x2: x1, y2: py(lic), stroke: "#C2412D", "stroke-width": 1.5, "stroke-dasharray": "6 4" });
+
+    // Serie
+    var pts = vals.map(function (v, i) { return px(i).toFixed(1) + "," + py(v).toFixed(1); });
+    add("polyline", { points: pts.join(" "), fill: "none", stroke: "#161A22", "stroke-width": 1.6 });
+
+    for (var i = 0; i < vals.length; i++) {
+      var out = vals[i] > lsc || vals[i] < lic;
+      add("circle", {
+        cx: px(i),
+        cy: py(vals[i]),
+        r: out ? 4.2 : 2.3,
+        fill: out ? "#C2412D" : "#2F6B47"
+      });
+    }
+
+    cap.innerHTML = mode === "f1"
+      ? "<b>Límites calibrados en Fase I:</b> el LSC queda en " + fmt(lsc, 1) + " y dispara la alerta en <b>" + outCount + " semanas</b> del brote."
+      : "<b>Límites recalculados con las 158 semanas:</b> el brote infla la media y triplica el desvío (LSC = " + fmt(lsc, 1) + "), ocultando más de la mitad de las semanas anómalas.";
+  }
+
+  btnF1.addEventListener("click", function () {
+    mode = "f1";
+    btnF1.classList.add("activo");
+    btnAll.classList.remove("activo");
+    draw();
+  });
+  btnAll.addEventListener("click", function () {
+    mode = "all";
+    btnAll.classList.add("activo");
+    btnF1.classList.remove("activo");
+    draw();
+  });
+  chkSpec.addEventListener("change", draw);
+  draw();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="../assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="../assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="../assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="../assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>u2</title>
+    <script type="module" crossorigin src="../assets/index-CA2sQKnW.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-DdZsAcJe.js">
+    <link rel="modulepreload" crossorigin href="../assets/chunk-LvLJmgfZ.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-Bj1aDYRI.js">
+    <link rel="modulepreload" crossorigin href="../assets/compiler-runtime-B3qBwwSJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/jsx-runtime-BqBOg78p.js">
+    <link rel="modulepreload" crossorigin href="../assets/useEventListener-DvoEXWke.js">
+    <link rel="modulepreload" crossorigin href="../assets/defaultLocale-DPBdGRrH.js">
+    <link rel="modulepreload" crossorigin href="../assets/precisionRound-NX56vp6K.js">
+    <link rel="modulepreload" crossorigin href="../assets/defaultLocale-Lfi0pexn.js">
+    <link rel="modulepreload" crossorigin href="../assets/vega-loader.browser-xq8miGHn.js">
+    <link rel="modulepreload" crossorigin href="../assets/utils-DQRuLEof.js">
+    <link rel="modulepreload" crossorigin href="../assets/clsx-Dz_KRrWq.js">
+    <link rel="modulepreload" crossorigin href="../assets/cn-DCUzRj2J.js">
+    <link rel="modulepreload" crossorigin href="../assets/badge-DOX1Xxa9.js">
+    <link rel="modulepreload" crossorigin href="../assets/button-BbCh-29a.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-dom-CSu739Rf.js">
+    <link rel="modulepreload" crossorigin href="../assets/fullscreen-eipL3i3Y.js">
+    <link rel="modulepreload" crossorigin href="../assets/menu-items-DcP01QzW.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BdyjRhEt.js">
+    <link rel="modulepreload" crossorigin href="../assets/createLucideIcon-D5guW7EU.js">
+    <link rel="modulepreload" crossorigin href="../assets/check-BH35Ndha.js">
+    <link rel="modulepreload" crossorigin href="../assets/x-C-6liIBr.js">
+    <link rel="modulepreload" crossorigin href="../assets/select-DZcFyKFQ.js">
+    <link rel="modulepreload" crossorigin href="../assets/tooltip-DTV9tlSr.js">
+    <link rel="modulepreload" crossorigin href="../assets/use-toast-ERM44-k9.js">
+    <link rel="modulepreload" crossorigin href="../assets/useEvent-D91BmmQi.js">
+    <link rel="modulepreload" crossorigin href="../assets/invariant-BUdrueMv.js">
+    <link rel="modulepreload" crossorigin href="../assets/isObject-DvLSfCY5.js">
+    <link rel="modulepreload" crossorigin href="../assets/_baseFor-DKD1r8uL.js">
+    <link rel="modulepreload" crossorigin href="../assets/merge-_9WLTEyt.js">
+    <link rel="modulepreload" crossorigin href="../assets/zod-H_cgTO0M.js">
+    <link rel="modulepreload" crossorigin href="../assets/utils-Wvjk_Y4h.js">
+    <link rel="modulepreload" crossorigin href="../assets/Deferred-DWBqOhWa.js">
+    <link rel="modulepreload" crossorigin href="../assets/uuid-D_zLHhNi.js">
+    <link rel="modulepreload" crossorigin href="../assets/DeferredRequestRegistry-CzVJLtsG.js">
+    <link rel="modulepreload" crossorigin href="../assets/constants-DMpttj8Q.js">
+    <link rel="modulepreload" crossorigin href="../assets/session-DGdfs0bJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/config-C2lTvbuU.js">
+    <link rel="modulepreload" crossorigin href="../assets/requests-DIwGYs0l.js">
+    <link rel="modulepreload" crossorigin href="../assets/useLifecycle-DieWOfXE.js">
+    <link rel="modulepreload" crossorigin href="../assets/useNonce-DfoVjkkH.js">
+    <link rel="modulepreload" crossorigin href="../assets/useTheme-Kwyx4PvL.js">
+    <link rel="modulepreload" crossorigin href="../assets/arrays-DYDL-3-i.js">
+    <link rel="modulepreload" crossorigin href="../assets/strings-wdPMRf6Z.js">
+    <link rel="modulepreload" crossorigin href="../assets/once-DRroIaBz.js">
+    <link rel="modulepreload" crossorigin href="../assets/capabilities-A_KhFcGV.js">
+    <link rel="modulepreload" crossorigin href="../assets/createReducer-CI9qeK_X.js">
+    <link rel="modulepreload" crossorigin href="../assets/paths-SFhaqGlE.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BrR4M-k3.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-HlsDto3K.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-CHcznzB-.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BU26XwgJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-COs9gIu5.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-BZr6MMV-.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-DCqxOggh.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-DkA__6UI.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-C9ZB41s2.js">
+    <link rel="modulepreload" crossorigin href="../assets/stex-lcoTi-7o.js">
+    <link rel="modulepreload" crossorigin href="../assets/toDate-B5A0DFEz.js">
+    <link rel="modulepreload" crossorigin href="../assets/purify.es-DvRMX74T.js">
+    <link rel="modulepreload" crossorigin href="../assets/cjs-BRGiG41H.js">
+    <link rel="modulepreload" crossorigin href="../assets/isSymbol-BT6B8Bon.js">
+    <link rel="modulepreload" crossorigin href="../assets/now-CsYTPAhW.js">
+    <link rel="modulepreload" crossorigin href="../assets/debounce-DhnxH9Rh.js">
+    <link rel="modulepreload" crossorigin href="../assets/database-zap-kIkTfzTX.js">
+    <link rel="modulepreload" crossorigin href="../assets/main-B0OX4z33.js">
+    <link rel="modulepreload" crossorigin href="../assets/cells-Dnu4nDoy.js">
+    <link rel="modulepreload" crossorigin href="../assets/ErrorBoundary-DyYDV0HI.js">
+    <link rel="modulepreload" crossorigin href="../assets/kbd-BJB2rf7K.js">
+    <link rel="modulepreload" crossorigin href="../assets/useInstallPackage-hKfTes-m.js">
+    <link rel="modulepreload" crossorigin href="../assets/alert-dialog-BqFLkbUc.js">
+    <link rel="modulepreload" crossorigin href="../assets/dialog-DqOQT_n4.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDebounce-_BZcy6gx.js">
+    <link rel="modulepreload" crossorigin href="../assets/numbers-mY4EY0yG.js">
+    <link rel="modulepreload" crossorigin href="../assets/SSRProvider-BIDQNg9Q.js">
+    <link rel="modulepreload" crossorigin href="../assets/context-C1Tm_47t.js">
+    <link rel="modulepreload" crossorigin href="../assets/useNumberFormatter-CW4V-fpE.js">
+    <link rel="modulepreload" crossorigin href="../assets/usePress-jH2RfcUG.js">
+    <link rel="modulepreload" crossorigin href="../assets/input-CVE-gIjt.js">
+    <link rel="modulepreload" crossorigin href="../assets/ImperativeModal-DEC1mXgV.js">
+    <link rel="modulepreload" crossorigin href="../assets/cell-link-PQYiMZw1.js">
+    <link rel="modulepreload" crossorigin href="../assets/multi-map-CUuNtzHt.js">
+    <link rel="modulepreload" crossorigin href="../assets/alert-DrHguQlr.js">
+    <link rel="modulepreload" crossorigin href="../assets/chevron-right-CG5QYXYk.js">
+    <link rel="modulepreload" crossorigin href="../assets/dropdown-menu-CR7cnzLX.js">
+    <link rel="modulepreload" crossorigin href="../assets/links-B8WzCnbo.js">
+    <link rel="modulepreload" crossorigin href="../assets/useRunCells-C0BPo9m1.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-Ch48HVPK.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-BwrPA9zQ.js">
+    <link rel="modulepreload" crossorigin href="../assets/copy-icon-BdZPgXgo.js">
+    <link rel="modulepreload" crossorigin href="../assets/RenderHTML-B5r25cP5.js">
+    <link rel="modulepreload" crossorigin href="../assets/datasource-I-LOgxeP.js">
+    <link rel="modulepreload" crossorigin href="../assets/state-D9EoHCkz.js">
+    <link rel="modulepreload" crossorigin href="../assets/package-B8oXOUM-.js">
+    <link rel="modulepreload" crossorigin href="../assets/sparkles-CC9Bko6a.js">
+    <link rel="modulepreload" crossorigin href="../assets/MarimoErrorOutput-XWqnhvJ6.js">
+    <link rel="modulepreload" crossorigin href="../assets/spinner-UuZAUjoP.js">
+    <link rel="modulepreload" crossorigin href="../assets/html-to-image-D6SgvARi.js">
+    <link rel="modulepreload" crossorigin href="../assets/focus-BaOnnMs-.js">
+    <link rel="modulepreload" crossorigin href="../assets/useAsyncData-C5i0IRVM.js">
+    <link rel="modulepreload" crossorigin href="../assets/LazyAnyLanguageCodeMirror-GdhQ07zA.js">
+    <link rel="modulepreload" crossorigin href="../assets/micromark-factory-space-BUQpMdx2.js">
+    <link rel="modulepreload" crossorigin href="../assets/chunk-5FQGJX7Z-BSzccEgu.js">
+    <link rel="modulepreload" crossorigin href="../assets/markdown-renderer-BQ-BQLiJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/command-2NPJCYDa.js">
+    <link rel="modulepreload" crossorigin href="../assets/field-DNlzfMKW.js">
+    <link rel="modulepreload" crossorigin href="../assets/popover-Bz_0Vkyf.js">
+    <link rel="modulepreload" crossorigin href="../assets/errors-iwK4b4VF.js">
+    <link rel="modulepreload" crossorigin href="../assets/download-B1QFVDP-.js">
+    <link rel="modulepreload" crossorigin href="../assets/table-DQE9hQzM.js">
+    <link rel="modulepreload" crossorigin href="../assets/useIframeCapabilities-DPVTppnD.js">
+    <link rel="modulepreload" crossorigin href="../assets/error-banner-CLO6LFll.js">
+    <link rel="modulepreload" crossorigin href="../assets/formats-BRq458WH.js">
+    <link rel="modulepreload" crossorigin href="../assets/en-US-C7vnqfgk.js">
+    <link rel="modulepreload" crossorigin href="../assets/isValid-DdlR4-BY.js">
+    <link rel="modulepreload" crossorigin href="../assets/dates-DI1TvEEK.js">
+    <link rel="modulepreload" crossorigin href="../assets/maps-n3GaPJwv.js">
+    <link rel="modulepreload" crossorigin href="../assets/extends-Dqvpuc10.js">
+    <link rel="modulepreload" crossorigin href="../assets/emotion-is-prop-valid.esm-Dangy3Bv.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDateFormatter-d3yglQmW.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-icons.esm--O4lBTlZ.js">
+    <link rel="modulepreload" crossorigin href="../assets/RSPContexts-Bk1r00gJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/table-6NxtGaCm.js">
+    <link rel="modulepreload" crossorigin href="../assets/ellipsis-KAhMaCIV.js">
+    <link rel="modulepreload" crossorigin href="../assets/external-link-BTNxSavU.js">
+    <link rel="modulepreload" crossorigin href="../assets/message-circle-1YLdnr8A.js">
+    <link rel="modulepreload" crossorigin href="../assets/trash-2-BJLYnZpG.js">
+    <link rel="modulepreload" crossorigin href="../assets/react-resizable-panels.browser.esm-Ce2ksurd.js">
+    <link rel="modulepreload" crossorigin href="../assets/JsonOutput-05-R3eil.js">
+    <link rel="modulepreload" crossorigin href="../assets/chart-no-axes-column-nqk474t8.js">
+    <link rel="modulepreload" crossorigin href="../assets/square-function-blYaQso8.js">
+    <link rel="modulepreload" crossorigin href="../assets/spec-D1ptWKg6.js">
+    <link rel="modulepreload" crossorigin href="../assets/ellipsis-vertical-CkwWkOQL.js">
+    <link rel="modulepreload" crossorigin href="../assets/refresh-cw-a_9k9BK7.js">
+    <link rel="modulepreload" crossorigin href="../assets/tree-actions-DY8FUp3V.js">
+    <link rel="modulepreload" crossorigin href="../assets/components-zB5yT_R8.js">
+    <link rel="modulepreload" crossorigin href="../assets/column-preview-BLIWbdOX.js">
+    <link rel="modulepreload" crossorigin href="../assets/icons-8tfAri2V.js">
+    <link rel="modulepreload" crossorigin href="../assets/radio-group-rsi1ibXY.js">
+    <link rel="modulepreload" crossorigin href="../assets/floating-outline-DbOtUfo-.js">
+    <link rel="modulepreload" crossorigin href="../assets/objectWithoutPropertiesLoose-DoKw85w0.js">
+    <link rel="modulepreload" crossorigin href="../assets/esm-Cb2bnV6o.js">
+    <link rel="modulepreload" crossorigin href="../assets/eye-off-BT-KOYV5.js">
+    <link rel="modulepreload" crossorigin href="../assets/plus-CxkHs8QM.js">
+    <link rel="modulepreload" crossorigin href="../assets/readonly-python-code-BKYj8PNf.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-headphone-B3fuktN0.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-HTLbeC2b.js">
+    <link rel="modulepreload" crossorigin href="../assets/image-BIibSXT6.js">
+    <link rel="modulepreload" crossorigin href="../assets/file-icons-B6DaZdP0.js">
+    <link rel="modulepreload" crossorigin href="../assets/switch-BtkQp293.js">
+    <link rel="modulepreload" crossorigin href="../assets/events-CBm-hwqS.js">
+    <link rel="modulepreload" crossorigin href="../assets/globals-CpVAcN9Z.js">
+    <link rel="modulepreload" crossorigin href="../assets/share-oorMPghT.js">
+    <link rel="modulepreload" crossorigin href="../assets/blob-3_FN0u9S.js">
+    <link rel="modulepreload" crossorigin href="../assets/memoize-Tp7rARFe.js">
+    <link rel="modulepreload" crossorigin href="../assets/get-C-qh_et5.js">
+    <link rel="modulepreload" crossorigin href="../assets/_baseSet-CxV9N1bc.js">
+    <link rel="modulepreload" crossorigin href="../assets/state-BXNNuw9g.js">
+    <link rel="modulepreload" crossorigin href="../assets/label-xHqFtfdz.js">
+    <link rel="modulepreload" crossorigin href="../assets/textarea-BBTcSr-i.js">
+    <link rel="modulepreload" crossorigin href="../assets/refresh-ccw-DLc784Sj.js">
+    <link rel="modulepreload" crossorigin href="../assets/form-BjUJP6PJ.js">
+    <link rel="modulepreload" crossorigin href="../assets/renderShortcut-DK-VjfaX.js">
+    <link rel="modulepreload" crossorigin href="../assets/useBoolean-B8LMGUHl.js">
+    <link rel="modulepreload" crossorigin href="../assets/useDeepCompareMemoize-CWcgQCbT.js">
+    <link rel="modulepreload" crossorigin href="../assets/types-BYwxXaSY.js">
+    <link rel="modulepreload" crossorigin href="../assets/semaphore-X3ApuO41.js">
+    <link rel="modulepreload" crossorigin href="../assets/fileToBase64-BeYUTUzO.js">
+    <link rel="modulepreload" crossorigin href="../assets/pathUtils-vgBYIo5B.js">
+    <link rel="modulepreload" crossorigin href="../assets/prop-types-DVDiRdwc.js">
+    <link rel="modulepreload" crossorigin href="../assets/es-au8YY-8E.js">
+    <link rel="modulepreload" crossorigin href="../assets/hasIn-DiS_ryrS.js">
+    <link rel="modulepreload" crossorigin href="../assets/flatten-Dl4V1ub3.js">
+    <link rel="modulepreload" crossorigin href="../assets/pick-DqWUNly1.js">
+    <link rel="modulepreload" crossorigin href="../assets/code-xml-CZN6vNxu.js">
+    <link rel="modulepreload" crossorigin href="../assets/house-D2ldnAB9.js">
+    <link rel="modulepreload" crossorigin href="../assets/square-rACnnz-q.js">
+    <link rel="modulepreload" crossorigin href="../assets/triangle-alert-CJ0ZIqcz.js">
+    <link rel="modulepreload" crossorigin href="../assets/bundle.esm-BXIlAZ6T.js">
+    <link rel="stylesheet" crossorigin href="../assets/cells-jmgGt1lS.css">
+    <link rel="stylesheet" crossorigin href="../assets/markdown-renderer-DdDKmWlR.css">
+    <link rel="stylesheet" crossorigin href="../assets/JsonOutput-B7vuddcd.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-DH00kbhV.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.23.8\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n    import numpy as np\n    import pandas as pd\n    import matplotlib.pyplot as plt\n\n    return mo, np, pd, plt\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    # Unidad 2 \u00b7 Medidas descriptivas y EDA\n\n    Versi\u00f3n interactiva con los registros del tambo El Omb\u00fa. Explor\u00e1s posici\u00f3n, dispersi\u00f3n, forma, outliers y las diferencias entre la tabla cruda y la limpia.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(pd):\n    import gzip\n    import io\n    from urllib.request import urlopen\n\n    BASE_LIMPIO = \"https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/\"\n    BASE_CRUDO = \"https://lucasjavierperez.github.io/CuencaDatos/datos/crudo/\"\n\n    def leer_csv(url, **kw):\n        data = urlopen(url).read()\n        if data[:2] == b\"\\x1f\\x8b\":\n            data = gzip.decompress(data)\n        return pd.read_csv(io.BytesIO(data), **kw)\n\n    ctrl = leer_csv(BASE_LIMPIO + \"tambo/control_lechero.csv\", parse_dates=[\"fecha\"])\n    ctrl_crudo = leer_csv(BASE_CRUDO + \"tambo/control_lechero.csv\")\n    return ctrl, ctrl_crudo\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 1. Posici\u00f3n y dispersi\u00f3n bajo un valor extremo\n\n    Mov\u00e9 un valor extremo en una muestra de 15 vacas de `litros_dia` para ver c\u00f3mo la **media** y el **desv\u00edo est\u00e1ndar** se disparan mientras la **mediana** y el **IQR** resisten.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    extremo = mo.ui.slider(10, 275, value=24, step=1, label=\"Vaca #15 (litros/d\u00eda)\")\n    extremo\n    return (extremo,)\n\n\n@app.cell\ndef _(extremo, mo, np, plt):\n    base = np.array([14.6, 14.7, 15.5, 16.5, 16.6, 19.7, 19.8, 20.4, 21.4, 21.4, 21.6, 22.8, 23.4, 26.4])\n    muestra = np.append(base, float(extremo.value))\n    media = muestra.mean()\n    mediana = np.median(muestra)\n    desvio = muestra.std(ddof=1)\n    q1, q3 = np.percentile(muestra, [25, 75])\n    iqr = q3 - q1\n\n    fig1, ax1 = plt.subplots(figsize=(8, 2.8))\n    ax1.boxplot(muestra, vert=False, widths=0.45)\n    ax1.axvline(media, color=\"#C2412D\", linestyle=\"--\", linewidth=2, label=f\"Media = {media:.2f}\")\n    ax1.axvline(mediana, color=\"#2F6B47\", linewidth=2, label=f\"Mediana = {mediana:.2f}\")\n    ax1.set_xlabel(\"litros_dia (L)\")\n    ax1.set_yticks([])\n    ax1.set_title(\"Muestra de 15 vacas con un valor m\u00f3vil\")\n    ax1.legend(loc=\"upper right\")\n    fig1.tight_layout()\n\n    mo.vstack([\n        fig1,\n        mo.md(\n            f\"**Media:** {media:.2f} L \u00b7 **Mediana:** {mediana:.2f} L \u00b7 \"\n            f\"**Desv\u00edo s:** {desvio:.2f} L \u00b7 **IQR:** {iqr:.2f} L\"\n        ),\n    ])\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 2. Forma, media vs mediana y outliers en El Omb\u00fa\n\n    Eleg\u00ed una variable de `control_lechero.csv` limpio para inspeccionar su histograma, su asimetr\u00eda y cu\u00e1ntos outliers marca `1,5 \u00d7 IQR`.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.callout(\n        mo.md(\"**Antes de calcular:** \u00bfla media del RCS (`rcs_miles_ml`) va a dar mayor, menor o parecida a la mediana?\"),\n        kind=\"info\",\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    var_sel = mo.ui.dropdown(\n        [\"litros_dia\", \"grasa_pct\", \"proteina_pct\", \"dias_en_leche\", \"rcs_miles_ml\"],\n        value=None,\n        label=\"Variable a explorar (eleg\u00ed despu\u00e9s de predecir)\",\n    )\n    var_sel\n    return (var_sel,)\n\n\n@app.cell\ndef _(ctrl, mo, plt, var_sel):\n    mo.stop(var_sel.value is None, mo.md(\"Eleg\u00ed una variable en el men\u00fa de arriba para ver sus medidas e histograma.\"))\n    col = var_sel.value\n    s = ctrl[col].dropna()\n    q1 = s.quantile(0.25)\n    q3 = s.quantile(0.75)\n    iqr = q3 - q1\n    n_out = int(((s \u003C q1 - 1.5 * iqr) | (s \u003E q3 + 1.5 * iqr)).sum())\n\n    fig2, ax2 = plt.subplots(figsize=(8, 3.5))\n    ax2.hist(s, bins=35, edgecolor=\"white\", color=\"#3E8E5F\")\n    ax2.axvline(s.mean(), color=\"#C2412D\", linestyle=\"--\", linewidth=2, label=f\"Media = {s.mean():.2f}\")\n    ax2.axvline(s.median(), color=\"#161A22\", linewidth=2, label=f\"Mediana = {s.median():.2f}\")\n    ax2.set_title(f\"Distribuci\u00f3n de {col}\")\n    ax2.set_xlabel(col)\n    ax2.set_ylabel(\"frecuencia\")\n    ax2.legend()\n    fig2.tight_layout()\n\n    mo.vstack([\n        fig2,\n        mo.md(\n            f\"**Media:** {s.mean():.2f} \u00b7 **Mediana:** {s.median():.2f} \u00b7 \"\n            f\"**Desv\u00edo s:** {s.std():.2f} \u00b7 **CV:** {100 * s.std() / s.mean():.1f} % \u00b7 \"\n            f\"**IQR:** {iqr:.2f} \u00b7 **Asimetr\u00eda:** {s.skew():.2f} \u00b7 **Outliers (1,5\u00d7IQR):** {n_out}\"\n        ),\n    ])\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.md(r\"\"\"\n    ## 3. Auditor\u00eda crudo vs limpio\n\n    Aunque `isna().sum()` d\u00e9 cero, un archivo crudo puede esconder duplicados, errores de carga y meses faltantes.\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(mo):\n    mo.callout(\n        mo.md(\"**Pensalo:** Si `isna().sum()` da cero en todas las columnas de `control_lechero.csv`, \u00bfpor qu\u00e9 igual falta informaci\u00f3n en la serie mensual?\"),\n        kind=\"info\",\n    )\n    return\n\n\n@app.cell\ndef _(mo):\n    ver_eda = mo.ui.run_button(label=\"Auditar crudo vs limpio\")\n    ver_eda\n    return (ver_eda,)\n\n\n@app.cell\ndef _(ctrl, ctrl_crudo, mo, pd, ver_eda):\n    mo.stop(not ver_eda.value, mo.md(\"Toc\u00e1 el bot\u00f3n para correr la auditor\u00eda crudo vs limpio.\"))\n    esperados = pd.period_range(\"2022-07\", \"2025-06\", freq=\"M\")\n    presentes = ctrl[\"fecha\"].dt.to_period(\"M\").unique()\n    faltantes = [str(m) for m in esperados if m not in presentes]\n    dups = int(ctrl_crudo.duplicated().sum())\n    errores_l = int((ctrl_crudo[\"litros_dia\"] \u003E 100).sum())\n    fechas_barra = int(ctrl_crudo[\"fecha\"].astype(str).str.contains(\"/\").sum())\n\n    mo.md(f\"\"\"\n    - **Filas crudo / limpio:** {len(ctrl_crudo)} / {len(ctrl)}\n    - **Duplicados exactos en crudo:** {dups}\n    - **Fechas con formato `dd/mm/aaaa` en crudo:** {fechas_barra}\n    - **Registros imposibles (\u003E 100 L/d\u00eda) en crudo:** {errores_l} (m\u00e1ximo = {ctrl_crudo['litros_dia'].max():.1f} L)\n    - **Meses ausentes entre 2022-07 y 2025-06:** {\", \".join(faltantes)}\n    \"\"\")\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.23.8%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20numpy%20as%20np%0A%20%20%20%20import%20pandas%20as%20pd%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20return%20mo%2C%20np%2C%20pd%2C%20plt%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Unidad%202%20%C2%B7%20Medidas%20descriptivas%20y%20EDA%0A%0A%20%20%20%20Versi%C3%B3n%20interactiva%20con%20los%20registros%20del%20tambo%20El%20Omb%C3%BA.%20Explor%C3%A1s%20posici%C3%B3n%2C%20dispersi%C3%B3n%2C%20forma%2C%20outliers%20y%20las%20diferencias%20entre%20la%20tabla%20cruda%20y%20la%20limpia.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(pd)%3A%0A%20%20%20%20import%20gzip%0A%20%20%20%20import%20io%0A%20%20%20%20from%20urllib.request%20import%20urlopen%0A%0A%20%20%20%20BASE_LIMPIO%20%3D%20%22https%3A%2F%2Flucasjavierperez.github.io%2FCuencaDatos%2Fdatos%2Flimpio%2F%22%0A%20%20%20%20BASE_CRUDO%20%3D%20%22https%3A%2F%2Flucasjavierperez.github.io%2FCuencaDatos%2Fdatos%2Fcrudo%2F%22%0A%0A%20%20%20%20def%20leer_csv(url%2C%20**kw)%3A%0A%20%20%20%20%20%20%20%20data%20%3D%20urlopen(url).read()%0A%20%20%20%20%20%20%20%20if%20data%5B%3A2%5D%20%3D%3D%20b%22%5Cx1f%5Cx8b%22%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20data%20%3D%20gzip.decompress(data)%0A%20%20%20%20%20%20%20%20return%20pd.read_csv(io.BytesIO(data)%2C%20**kw)%0A%0A%20%20%20%20ctrl%20%3D%20leer_csv(BASE_LIMPIO%20%2B%20%22tambo%2Fcontrol_lechero.csv%22%2C%20parse_dates%3D%5B%22fecha%22%5D)%0A%20%20%20%20ctrl_crudo%20%3D%20leer_csv(BASE_CRUDO%20%2B%20%22tambo%2Fcontrol_lechero.csv%22)%0A%20%20%20%20return%20ctrl%2C%20ctrl_crudo%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%201.%20Posici%C3%B3n%20y%20dispersi%C3%B3n%20bajo%20un%20valor%20extremo%0A%0A%20%20%20%20Mov%C3%A9%20un%20valor%20extremo%20en%20una%20muestra%20de%2015%20vacas%20de%20%60litros_dia%60%20para%20ver%20c%C3%B3mo%20la%20**media**%20y%20el%20**desv%C3%ADo%20est%C3%A1ndar**%20se%20disparan%20mientras%20la%20**mediana**%20y%20el%20**IQR**%20resisten.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20extremo%20%3D%20mo.ui.slider(10%2C%20275%2C%20value%3D24%2C%20step%3D1%2C%20label%3D%22Vaca%20%2315%20(litros%2Fd%C3%ADa)%22)%0A%20%20%20%20extremo%0A%20%20%20%20return%20(extremo%2C)%0A%0A%0A%40app.cell%0Adef%20_(extremo%2C%20mo%2C%20np%2C%20plt)%3A%0A%20%20%20%20base%20%3D%20np.array(%5B14.6%2C%2014.7%2C%2015.5%2C%2016.5%2C%2016.6%2C%2019.7%2C%2019.8%2C%2020.4%2C%2021.4%2C%2021.4%2C%2021.6%2C%2022.8%2C%2023.4%2C%2026.4%5D)%0A%20%20%20%20muestra%20%3D%20np.append(base%2C%20float(extremo.value))%0A%20%20%20%20media%20%3D%20muestra.mean()%0A%20%20%20%20mediana%20%3D%20np.median(muestra)%0A%20%20%20%20desvio%20%3D%20muestra.std(ddof%3D1)%0A%20%20%20%20q1%2C%20q3%20%3D%20np.percentile(muestra%2C%20%5B25%2C%2075%5D)%0A%20%20%20%20iqr%20%3D%20q3%20-%20q1%0A%0A%20%20%20%20fig1%2C%20ax1%20%3D%20plt.subplots(figsize%3D(8%2C%202.8))%0A%20%20%20%20ax1.boxplot(muestra%2C%20vert%3DFalse%2C%20widths%3D0.45)%0A%20%20%20%20ax1.axvline(media%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22%2C%20linewidth%3D2%2C%20label%3Df%22Media%20%3D%20%7Bmedia%3A.2f%7D%22)%0A%20%20%20%20ax1.axvline(mediana%2C%20color%3D%22%232F6B47%22%2C%20linewidth%3D2%2C%20label%3Df%22Mediana%20%3D%20%7Bmediana%3A.2f%7D%22)%0A%20%20%20%20ax1.set_xlabel(%22litros_dia%20(L)%22)%0A%20%20%20%20ax1.set_yticks(%5B%5D)%0A%20%20%20%20ax1.set_title(%22Muestra%20de%2015%20vacas%20con%20un%20valor%20m%C3%B3vil%22)%0A%20%20%20%20ax1.legend(loc%3D%22upper%20right%22)%0A%20%20%20%20fig1.tight_layout()%0A%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20fig1%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22**Media%3A**%20%7Bmedia%3A.2f%7D%20L%20%C2%B7%20**Mediana%3A**%20%7Bmediana%3A.2f%7D%20L%20%C2%B7%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22**Desv%C3%ADo%20s%3A**%20%7Bdesvio%3A.2f%7D%20L%20%C2%B7%20**IQR%3A**%20%7Biqr%3A.2f%7D%20L%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%202.%20Forma%2C%20media%20vs%20mediana%20y%20outliers%20en%20El%20Omb%C3%BA%0A%0A%20%20%20%20Eleg%C3%AD%20una%20variable%20de%20%60control_lechero.csv%60%20limpio%20para%20inspeccionar%20su%20histograma%2C%20su%20asimetr%C3%ADa%20y%20cu%C3%A1ntos%20outliers%20marca%20%601%2C5%20%C3%97%20IQR%60.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.callout(%0A%20%20%20%20%20%20%20%20mo.md(%22**Antes%20de%20calcular%3A**%20%C2%BFla%20media%20del%20RCS%20(%60rcs_miles_ml%60)%20va%20a%20dar%20mayor%2C%20menor%20o%20parecida%20a%20la%20mediana%3F%22)%2C%0A%20%20%20%20%20%20%20%20kind%3D%22info%22%2C%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20var_sel%20%3D%20mo.ui.dropdown(%0A%20%20%20%20%20%20%20%20%5B%22litros_dia%22%2C%20%22grasa_pct%22%2C%20%22proteina_pct%22%2C%20%22dias_en_leche%22%2C%20%22rcs_miles_ml%22%5D%2C%0A%20%20%20%20%20%20%20%20value%3DNone%2C%0A%20%20%20%20%20%20%20%20label%3D%22Variable%20a%20explorar%20(eleg%C3%AD%20despu%C3%A9s%20de%20predecir)%22%2C%0A%20%20%20%20)%0A%20%20%20%20var_sel%0A%20%20%20%20return%20(var_sel%2C)%0A%0A%0A%40app.cell%0Adef%20_(ctrl%2C%20mo%2C%20plt%2C%20var_sel)%3A%0A%20%20%20%20mo.stop(var_sel.value%20is%20None%2C%20mo.md(%22Eleg%C3%AD%20una%20variable%20en%20el%20men%C3%BA%20de%20arriba%20para%20ver%20sus%20medidas%20e%20histograma.%22))%0A%20%20%20%20col%20%3D%20var_sel.value%0A%20%20%20%20s%20%3D%20ctrl%5Bcol%5D.dropna()%0A%20%20%20%20q1%20%3D%20s.quantile(0.25)%0A%20%20%20%20q3%20%3D%20s.quantile(0.75)%0A%20%20%20%20iqr%20%3D%20q3%20-%20q1%0A%20%20%20%20n_out%20%3D%20int(((s%20%3C%20q1%20-%201.5%20*%20iqr)%20%7C%20(s%20%3E%20q3%20%2B%201.5%20*%20iqr)).sum())%0A%0A%20%20%20%20fig2%2C%20ax2%20%3D%20plt.subplots(figsize%3D(8%2C%203.5))%0A%20%20%20%20ax2.hist(s%2C%20bins%3D35%2C%20edgecolor%3D%22white%22%2C%20color%3D%22%233E8E5F%22)%0A%20%20%20%20ax2.axvline(s.mean()%2C%20color%3D%22%23C2412D%22%2C%20linestyle%3D%22--%22%2C%20linewidth%3D2%2C%20label%3Df%22Media%20%3D%20%7Bs.mean()%3A.2f%7D%22)%0A%20%20%20%20ax2.axvline(s.median()%2C%20color%3D%22%23161A22%22%2C%20linewidth%3D2%2C%20label%3Df%22Mediana%20%3D%20%7Bs.median()%3A.2f%7D%22)%0A%20%20%20%20ax2.set_title(f%22Distribuci%C3%B3n%20de%20%7Bcol%7D%22)%0A%20%20%20%20ax2.set_xlabel(col)%0A%20%20%20%20ax2.set_ylabel(%22frecuencia%22)%0A%20%20%20%20ax2.legend()%0A%20%20%20%20fig2.tight_layout()%0A%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20fig2%2C%0A%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22**Media%3A**%20%7Bs.mean()%3A.2f%7D%20%C2%B7%20**Mediana%3A**%20%7Bs.median()%3A.2f%7D%20%C2%B7%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22**Desv%C3%ADo%20s%3A**%20%7Bs.std()%3A.2f%7D%20%C2%B7%20**CV%3A**%20%7B100%20*%20s.std()%20%2F%20s.mean()%3A.1f%7D%20%25%20%C2%B7%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20f%22**IQR%3A**%20%7Biqr%3A.2f%7D%20%C2%B7%20**Asimetr%C3%ADa%3A**%20%7Bs.skew()%3A.2f%7D%20%C2%B7%20**Outliers%20(1%2C5%C3%97IQR)%3A**%20%7Bn_out%7D%22%0A%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%23%203.%20Auditor%C3%ADa%20crudo%20vs%20limpio%0A%0A%20%20%20%20Aunque%20%60isna().sum()%60%20d%C3%A9%20cero%2C%20un%20archivo%20crudo%20puede%20esconder%20duplicados%2C%20errores%20de%20carga%20y%20meses%20faltantes.%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.callout(%0A%20%20%20%20%20%20%20%20mo.md(%22**Pensalo%3A**%20Si%20%60isna().sum()%60%20da%20cero%20en%20todas%20las%20columnas%20de%20%60control_lechero.csv%60%2C%20%C2%BFpor%20qu%C3%A9%20igual%20falta%20informaci%C3%B3n%20en%20la%20serie%20mensual%3F%22)%2C%0A%20%20%20%20%20%20%20%20kind%3D%22info%22%2C%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20ver_eda%20%3D%20mo.ui.run_button(label%3D%22Auditar%20crudo%20vs%20limpio%22)%0A%20%20%20%20ver_eda%0A%20%20%20%20return%20(ver_eda%2C)%0A%0A%0A%40app.cell%0Adef%20_(ctrl%2C%20ctrl_crudo%2C%20mo%2C%20pd%2C%20ver_eda)%3A%0A%20%20%20%20mo.stop(not%20ver_eda.value%2C%20mo.md(%22Toc%C3%A1%20el%20bot%C3%B3n%20para%20correr%20la%20auditor%C3%ADa%20crudo%20vs%20limpio.%22))%0A%20%20%20%20esperados%20%3D%20pd.period_range(%222022-07%22%2C%20%222025-06%22%2C%20freq%3D%22M%22)%0A%20%20%20%20presentes%20%3D%20ctrl%5B%22fecha%22%5D.dt.to_period(%22M%22).unique()%0A%20%20%20%20faltantes%20%3D%20%5Bstr(m)%20for%20m%20in%20esperados%20if%20m%20not%20in%20presentes%5D%0A%20%20%20%20dups%20%3D%20int(ctrl_crudo.duplicated().sum())%0A%20%20%20%20errores_l%20%3D%20int((ctrl_crudo%5B%22litros_dia%22%5D%20%3E%20100).sum())%0A%20%20%20%20fechas_barra%20%3D%20int(ctrl_crudo%5B%22fecha%22%5D.astype(str).str.contains(%22%2F%22).sum())%0A%0A%20%20%20%20mo.md(f%22%22%22%0A%20%20%20%20-%20**Filas%20crudo%20%2F%20limpio%3A**%20%7Blen(ctrl_crudo)%7D%20%2F%20%7Blen(ctrl)%7D%0A%20%20%20%20-%20**Duplicados%20exactos%20en%20crudo%3A**%20%7Bdups%7D%0A%20%20%20%20-%20**Fechas%20con%20formato%20%60dd%2Fmm%2Faaaa%60%20en%20crudo%3A**%20%7Bfechas_barra%7D%0A%20%20%20%20-%20**Registros%20imposibles%20(%3E%20100%20L%2Fd%C3%ADa)%20en%20crudo%3A**%20%7Berrores_l%7D%20(m%C3%A1ximo%20%3D%20%7Bctrl_crudo%5B'litros_dia'%5D.max()%3A.1f%7D%20L)%0A%20%20%20%20-%20**Meses%20ausentes%20entre%202022-07%20y%202025-06%3A**%20%7B%22%2C%20%22.join(faltantes)%7D%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.23.8",
+            "serverToken": "unused",
+            "config": {"ai": {"custom_providers": {}, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "view": {"showAppCode": true},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>
