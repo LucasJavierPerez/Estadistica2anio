@@ -13,14 +13,16 @@
   --amber-soft:#FBEFD9;
   --sage:#3E8E5F;
   --sage-soft:#E1F0E5;
+  --azul:#4A82C6;
+  --azul-soft:#E3EDF8;
   --line:rgba(22,26,34,0.14);
   --line-strong:rgba(22,26,34,0.28);
   --acento:var(--indigo);
   --acento-soft:var(--indigo-soft);
   --acento-ink:#4740E0;
 }
-body.materia-cdd{--acento:var(--sage);--acento-soft:var(--sage-soft);--acento-ink:#2F6B47;}
-body.materia-est{--acento:var(--indigo);--acento-soft:var(--indigo-soft);--acento-ink:#4740E0;}
+body.materia-cdd{--acento:var(--azul);--acento-soft:var(--azul-soft);--acento-ink:#2F5F95;}
+body.materia-est{--acento:var(--sage);--acento-soft:var(--sage-soft);--acento-ink:#2F6B47;}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box;}
@@ -45,6 +47,7 @@ a{color:inherit;}
 .hero{
   position:relative;
   padding:90px 0 64px;
+  background-color:var(--acento-soft);
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
@@ -56,8 +59,8 @@ a{color:inherit;}
   content:"";
   position:absolute;
   inset:0;
-  background:radial-gradient(circle at 12% 15%, var(--paper) 0%, transparent 45%),
-             radial-gradient(circle at 88% 85%, var(--paper) 0%, transparent 40%);
+  background:radial-gradient(circle at 12% 15%, var(--acento-soft) 0%, transparent 45%),
+             radial-gradient(circle at 88% 85%, var(--acento-soft) 0%, transparent 40%);
   pointer-events:none;
 }
 .hero .wrap{position:relative;}
@@ -67,7 +70,7 @@ a{color:inherit;}
   letter-spacing:0.14em;
   text-transform:uppercase;
   color:var(--acento-ink);
-  background:var(--acento-soft);
+  background:rgba(255,255,255,0.72);
   display:inline-block;
   max-width:100%;
   padding:5px 12px;
