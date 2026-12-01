@@ -1,0 +1,19 @@
+[project]
+name = "sitio-materia"
+version = "0.1.0"
+description = "Authoring environment for the course site (notebooks and Marimo export)"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "marimo==0.23.8",
+    "nbconvert>=7.16",
+    "nbformat>=5.10",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+package = false
