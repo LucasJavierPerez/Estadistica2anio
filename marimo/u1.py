@@ -26,9 +26,20 @@ def _(mo):
 
 @app.cell
 def _(pd):
+    import gzip
+    import io
+    from urllib.request import urlopen
+
     BASE = "https://lucasjavierperez.github.io/CuencaDatos/datos/limpio/tambo/"
-    vacas = pd.read_csv(BASE + "vacas.csv")
-    control = pd.read_csv(BASE + "control_lechero.csv", parse_dates=["fecha"])
+
+    def leer_csv(url, **kw):
+        data = urlopen(url).read()
+        if data[:2] == b"\x1f\x8b":
+            data = gzip.decompress(data)
+        return pd.read_csv(io.BytesIO(data), **kw)
+
+    vacas = leer_csv(BASE + "vacas.csv")
+    control = leer_csv(BASE + "control_lechero.csv", parse_dates=["fecha"])
     return control, vacas
 
 
