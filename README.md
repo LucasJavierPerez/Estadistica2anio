@@ -35,3 +35,11 @@ HTML estático sin build, publicado con GitHub Pages desde `main`.
 Para publicar una unidad: copiar `plantilla/unidad.html` a `unidades/uN.html` y completarla; pasar su
 tarjeta de `index.html` al formato de unidad publicada (el modelo está en un comentario dentro de
 `index.html`); correr `python3 scripts/check_links.py` y hacer push. Pages republica en uno o dos minutos.
+
+### Publicar una unidad
+
+1. Página: copiar `plantilla/unidad.html` a `unidades/uN.html`. Cada sección: teoría → paso → pregunta → resumen.
+2. Notebook en `notebooks/uN.ipynb` (sin salidas) y versión interactiva en `marimo/uN.py`.
+3. `uv run python scripts/exportar.py` — ejecuta el notebook y genera `notebooks-html/` y `marimo/uN/`.
+4. En `index.html`, pasar la tarjeta a publicada.
+5. `python3 scripts/check_links.py` y `python3 -m unittest discover -s scripts` antes del push.
