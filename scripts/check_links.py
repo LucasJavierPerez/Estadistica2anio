@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check the static site before pushing.
 
-- Every relative href/src in the repo's HTML files points to an existing file.
+- Every relative href/src in the repo's HTML files points to an existing file
+  inside the repo, spelled with the exact case (GitHub Pages is case-sensitive,
+  macOS disks usually are not).
 - Root-absolute paths ("/x") are rejected: on a GitHub Pages project site they
   resolve to the user domain, not to this repo.
 - assets/estilo.css matches the sibling course repo's copy, when that repo is
@@ -12,6 +14,7 @@ Exit code 1 on any problem.
 """
 from __future__ import annotations
 
+import os
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -55,6 +58,25 @@ def _target(page: Path, ref: str) -> Path | None:
     return target
 
 
+def _problem(root: Path, target: Path) -> str | None:
+    """Why target is not a valid link destination, or None when it is."""
+    rel = Path(os.path.normpath(target)).relative_to(root, walk_up=True)
+    if rel.parts and rel.parts[0] == "..":
+        return "outside repo"
+    # Walk the path by exact names, so the result does not depend on whether
+    # the local disk is case-sensitive.
+    current = root
+    for part in rel.parts:
+        names = os.listdir(current) if current.is_dir() else []
+        if part not in names:
+            folded = part.casefold()
+            if any(name.casefold() == folded for name in names):
+                return "wrong case"
+            return "missing"
+        current = current / part
+    return None if current.is_file() else "missing"
+
+
 def broken_links(root: Path) -> list[str]:
     problems: list[str] = []
     for page in html_files(root):
@@ -67,8 +89,11 @@ def broken_links(root: Path) -> list[str]:
                 problems.append(f"{rel_page}: {ref} (root-absolute path)")
                 continue
             target = _target(page, ref)
-            if target is not None and not target.is_file():
-                problems.append(f"{rel_page}: {ref} (missing)")
+            if target is None:
+                continue
+            problem = _problem(root, target)
+            if problem:
+                problems.append(f"{rel_page}: {ref} ({problem})")
     return problems
 
 

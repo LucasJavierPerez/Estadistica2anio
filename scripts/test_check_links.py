@@ -92,6 +92,31 @@ class BrokenLinksTest(unittest.TestCase):
             ["index.html: /assets/estilo.css (root-absolute path)"],
         )
 
+    def test_wrong_case_is_reported(self):
+        # GitHub Pages is case-sensitive even when the local disk is not.
+        write(self.root / "unidades/U1.html")
+        write(self.root / "index.html", '<a href="unidades/u1.html">u1</a>')
+        self.assertEqual(
+            cl.broken_links(self.root),
+            ["index.html: unidades/u1.html (wrong case)"],
+        )
+
+    def test_wrong_case_directory_is_reported(self):
+        write(self.root / "Unidades/u1.html")
+        write(self.root / "index.html", '<a href="unidades/u1.html">u1</a>')
+        self.assertEqual(
+            cl.broken_links(self.root),
+            ["index.html: unidades/u1.html (wrong case)"],
+        )
+
+    def test_link_outside_repo_is_reported(self):
+        write(self.root.parent / "otro.html")
+        write(self.root / "index.html", '<a href="../otro.html">x</a>')
+        self.assertEqual(
+            cl.broken_links(self.root),
+            ["index.html: ../otro.html (outside repo)"],
+        )
+
     def test_links_inside_comments_are_ignored(self):
         write(
             self.root / "index.html",
