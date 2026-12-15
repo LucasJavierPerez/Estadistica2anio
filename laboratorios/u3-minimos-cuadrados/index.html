@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tú contra Mínimos Cuadrados · Unidad 3</title>
+<meta name="description" content="Unidad 3 · Correlación y regresión descriptiva: ajustá una recta a mano contra mínimos cuadrados, mirá cuatro realidades con el mismo r y desarmá la paradoja de Simpson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EDEAE4;
+  --bg2: #F6F3EC;
+  --panel: #FAF8F5;
+  --panel-solid: #FFFFFF;
+  --chip: #F0EDE5;
+  --line: rgba(22, 26, 34, 0.16);
+  --text: #161A22;
+  --muted: #4A4F5C;
+  --em: #2F6B47;
+  --em-bright: #3E8E5F;
+  --em-soft: #E1F0E5;
+  --on-em: #FFFFFF;
+  --amber: #E0972E;
+  --amber-ink: #8A5A12;
+  --amber-soft: #FBEFD9;
+  --coral: #C2412D;
+  --coral-ink: #8E2B1C;
+  --coral-soft: #FBECE8;
+  --focus: #B35F00;
+  --shadow: 0 14px 40px rgba(22, 26, 34, 0.12);
+  /* canvas palette (hex only: parsed by JS) */
+  --c-canvas: #FCFAF6;
+  --c-grid: #E4E0D6;
+  --c-axis: #4A4F5C;
+  --c-ink: #161A22;
+  --c-em: #2F6B47;
+  --c-amber: #D9891A;
+  --c-coral: #C2412D;
+  --c-muted: #7B7F8A;
+  --radius: 16px;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1410;
+    --bg2: #14201A;
+    --panel: #15211B;
+    --panel-solid: #1A2A22;
+    --chip: #1D2D25;
+    --line: rgba(220, 235, 225, 0.17);
+    --text: #E8F0EA;
+    --muted: #A2B5A8;
+    --em: #63C78D;
+    --em-bright: #63C78D;
+    --em-soft: #1E3B2C;
+    --on-em: #06140C;
+    --amber: #F2B250;
+    --amber-ink: #F2B250;
+    --amber-soft: #3A2D12;
+    --coral: #FF8070;
+    --coral-ink: #FF9C8F;
+    --coral-soft: #3C201C;
+    --focus: #F2B250;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --c-canvas: #101A15;
+    --c-grid: #1F2E26;
+    --c-axis: #A2B5A8;
+    --c-ink: #E8F0EA;
+    --c-em: #63C78D;
+    --c-amber: #F2B250;
+    --c-coral: #FF8070;
+    --c-muted: #7F9487;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-ui);
+  background: radial-gradient(1200px 600px at 70% -10%, var(--bg2), var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.crumbs {
+  display: flex; flex-wrap: wrap; gap: 8px; max-width: 1280px; margin: 0 auto; padding: 12px 18px 0;
+}
+.crumbs a {
+  font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center;
+  background: var(--panel); transition: border-color .15s, color .15s;
+}
+.crumbs a:hover { border-color: var(--em); color: var(--em); }
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 18px 14px; max-width: 1280px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo {
+  width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center;
+  background: var(--em-soft); box-shadow: inset 0 0 0 1px var(--line);
+}
+.brand h1 { font-family: var(--font-display); font-size: clamp(1.15rem, 3.6vw, 1.7rem); margin: 0; letter-spacing: -0.01em; line-height: 1.15; }
+.brand p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.levels { display: flex; gap: 6px; flex-wrap: wrap; }
+.levels button {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 7px 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 92px; min-height: 48px; transition: transform .15s, border-color .15s;
+}
+.levels button:hover { transform: translateY(-1px); border-color: var(--em); }
+.levels button[aria-current="true"] { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.levels .lv { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.levels .st { font-size: 0.85rem; color: var(--amber-ink); letter-spacing: 1px; }
+
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px;
+  max-width: 1280px; margin: 0 auto; padding: 0 18px 18px;
+}
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.stagecol { min-width: 0; }
+.stage {
+  position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+  background: var(--c-canvas); box-shadow: var(--shadow); min-width: 0;
+}
+.hud {
+  display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel); min-height: 52px; align-items: center;
+}
+.hud span {
+  background: var(--chip); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 10px; font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap;
+}
+.hud span b { font-weight: 700; }
+.hud .ok { color: var(--em); } .hud .warn { color: var(--amber-ink); } .hud .bad { color: var(--coral-ink); }
+.cvbox { position: relative; width: 100%; aspect-ratio: 16 / 10; }
+.cvbox.wide { aspect-ratio: 16 / 8.6; }
+.cvbox.small { aspect-ratio: 16 / 4.6; border-top: 1px dashed var(--line); }
+#cv:focus-visible { outline-offset: -4px; border-radius: 0; }
+.cvbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+#cv { cursor: default; }
+.toast {
+  position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 16px); opacity: 0; transition: all .25s;
+  background: var(--panel-solid); color: var(--text); border-radius: 12px; padding: 8px 14px; font-size: 0.88rem;
+  max-width: calc(100% - 20px); text-align: center; border: 2px solid var(--line); pointer-events: none; box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.good { border-color: var(--em-bright); }
+.toast.warn { border-color: var(--amber); }
+.toast.bad { border-color: var(--coral); }
+.caption { margin: 0; padding: 8px 12px 10px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); background: var(--panel); }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  align-self: start; min-width: 0;
+}
+.panel h2 { font-family: var(--font-display); font-size: 1.28rem; margin: 0 0 4px; line-height: 1.2; }
+.panel .story { color: var(--muted); margin: 0 0 12px; font-size: 0.92rem; }
+.panel h3 { font-family: var(--font-display); margin: 0 0 6px; font-size: 1.08rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+.stat small { display: block; color: var(--muted); font-size: 0.72rem; }
+.stat b { font-family: var(--font-mono); font-size: 1.02rem; overflow-wrap: anywhere; }
+.stat em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.ctrl { margin: 10px 0; }
+.ctrl label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; gap: 8px; }
+.ctrl output { font-family: var(--font-mono); color: var(--amber-ink); }
+input[type=range] { width: 100%; accent-color: var(--em-bright); height: 30px; margin: 0; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--em-bright); flex: none; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.btn {
+  border: 1px solid var(--line); background: var(--chip); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 600;
+  flex: 1 1 auto; min-height: 44px; transition: transform .12s, background .15s, border-color .15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--em); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--em); color: var(--on-em); border-color: transparent; }
+.btn.ghost { background: transparent; }
+.hint { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+.card { border: 1px solid var(--line); background: var(--panel-solid); border-radius: 14px; padding: 14px; margin-top: 12px; animation: pop .35s ease; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.bigstars { font-size: 1.7rem; color: var(--amber); letter-spacing: 3px; line-height: 1.1; }
+.formula {
+  font-family: var(--font-mono); background: var(--chip); border: 1px dashed var(--em-bright); border-radius: 10px; padding: 8px 10px;
+  margin: 8px 0; text-align: center; font-size: 0.86rem; overflow-wrap: anywhere;
+}
+.learned { margin: 8px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.learned li { margin: 4px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips button {
+  border: 1px solid var(--line); background: var(--chip); border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 40px;
+  font-size: 0.86rem; font-weight: 600; text-align: left;
+}
+.chips button[aria-pressed="true"] { border-color: var(--em); background: var(--em); color: var(--on-em); }
+.chips button .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c-muted); }
+.opts { border: 0; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.opts legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; padding: 0; }
+.opts label {
+  display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); background: var(--chip); border-radius: 12px;
+  padding: 10px 12px; cursor: pointer; min-height: 44px; font-size: 0.9rem;
+}
+.opts label:has(input:checked) { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.opts input { accent-color: var(--em-bright); margin-top: 3px; width: 18px; height: 18px; flex: none; }
+table.t { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--font-mono); margin: 8px 0; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: right; }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+table.t th { color: var(--muted); font-weight: 600; font-size: 0.72rem; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.ok { color: var(--em); } .ko { color: var(--coral-ink); } .meh { color: var(--amber-ink); }
+.checklist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.88rem; }
+.checklist li { display: flex; gap: 8px; align-items: baseline; }
+.checklist li::before { content: "☐"; color: var(--muted); }
+.checklist li.done::before { content: "★"; color: var(--amber); }
+.checklist li.done { color: var(--em); font-weight: 600; }
+.mk { display: inline-block; width: 12px; text-align: center; font-size: 0.8rem; }
+details summary { cursor: pointer; font-weight: 600; margin-top: 10px; min-height: 28px; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(8, 14, 10, 0.72); display: grid; place-items: center; padding: 16px; z-index: 10;
+}
+.intro { max-width: 540px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); max-height: 92vh; overflow: auto; }
+.intro h2 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.6rem; line-height: 1.15; }
+.intro p { color: var(--muted); }
+.intro ul { color: var(--muted); padding-left: 20px; }
+footer { max-width: 1280px; margin: 0 auto; padding: 4px 18px 28px; color: var(--muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+footer button { background: none; border: 0; text-decoration: underline; cursor: pointer; color: var(--muted); font-size: 0.8rem; min-height: 32px; padding: 0 4px; }
+@media (max-width: 520px) {
+  .cvbox, .cvbox.wide { aspect-ratio: 4 / 3.4; }
+  .cvbox.small { aspect-ratio: 16 / 8; }
+  .levels { width: 100%; }
+  .levels button { flex: 1 1 28%; min-width: 0; padding: 7px 8px; }
+  .levels .lv { font-size: 0.78rem; }
+  .toast { font-size: 0.8rem; padding: 6px 10px; }
+}
+@media (max-width: 420px) {
+  .crumbs, .top, .layout, footer { padding-left: 14px; padding-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Volver">
+  <a href="../../unidades/u3.html">&larr;&nbsp; Unidad 3: Correlación y regresión</a>
+  <a href="../../index.html">Inicio de Estadística</a>
+</nav>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28"><line x1="3" y1="22" x2="25" y2="7" stroke="#2F6B47" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="12" width="6" height="6" fill="#C2412D" fill-opacity=".35" stroke="#C2412D"/><circle cx="6" cy="17" r="2.4" fill="#161A22"/><circle cx="12" cy="18" r="2.4" fill="#161A22"/><circle cx="21" cy="9" r="2.4" fill="#E0972E"/></svg>
+    </div>
+    <div>
+      <h1>Tú contra Mínimos Cuadrados</h1>
+      <p>Unidad 3 · Correlación y regresión descriptiva · Estadísticas y Exploración de Datos · ITEC</p>
+    </div>
+  </div>
+  <nav class="levels" id="tabs" aria-label="Niveles"></nav>
+</header>
+
+<main class="layout">
+  <section class="stagecol" aria-label="Escenario">
+    <div class="stage">
+      <div class="hud" id="hud" aria-hidden="true"></div>
+      <div class="cvbox" id="box1">
+        <canvas id="cv" tabindex="0" aria-label="Gráfico de dispersión interactivo. Los controles equivalentes están en el panel lateral."></canvas>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="cvbox small" id="box2" hidden>
+        <canvas id="cv2" role="img" aria-label="Gráfico de residuos: la diferencia entre cada valor observado y el de la recta, para cada valor de x."></canvas>
+      </div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </section>
+  <aside class="panel" id="panel"></aside>
+</main>
+
+<footer>
+  <span>Laboratorio educativo · Datos ilustrativos ficticios (no son de CuencaDatos). El progreso se guarda solo en este navegador.</span>
+  <button type="button" id="resetAll">Borrar mi progreso</button>
+</footer>
+<div class="sr" id="sr" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro">
+    <h2 id="introTitle">¿Podés ajustar una recta mejor que las matemáticas?</h2>
+    <p>Mínimos cuadrados elige la recta que hace mínima la suma de los <strong>cuadrados</strong> de los residuos. Acá vas a verlos como cuadrados de verdad, a desafiar a la fórmula y a descubrir cuándo una recta (¡o un r!) te engaña.</p>
+    <ul>
+      <li><b>Nivel 1:</b> ajustá a mano y compará con OLS.</li>
+      <li><b>Nivel 2:</b> mismo r = 0,82, cuatro realidades distintas.</li>
+      <li><b>Nivel 3:</b> la trampa de la variable oculta.</li>
+    </ul>
+    <button class="btn primary" id="introGo" type="button">Empezar</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ================= Utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+/** Spanish number format: decimal comma, true minus sign, never "-0,00". */
+function es(v, d = 2) {
+  if (!Number.isFinite(v)) return '—';
+  let s = v.toFixed(d);
+  if (parseFloat(s) === 0) s = (0).toFixed(d);
+  return s.replace('.', ',').replace('-', '−');
+}
+const sg = (v, d = 2) => (Number.isFinite(v) && parseFloat(v.toFixed(d)) > 0 ? '+' : '') + es(v, d);
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('estU3ols:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('estU3ols:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  clear() { try { Object.keys(localStorage).filter(k => k.startsWith('estU3ols:')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ } }
+};
+function rgba(hex, a) {
+  const h = hex.replace('#', '');
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+}
+
+/* ================= Math (pure) ================= */
+function fit(p) {
+  const n = p.length;
+  let mx = 0, my = 0;
+  for (const q of p) { mx += q[0]; my += q[1]; }
+  mx /= n; my /= n;
+  let sxx = 0, sxy = 0, syy = 0;
+  for (const q of p) { const dx = q[0] - mx, dy = q[1] - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
+  const ok = sxx > 1e-9;
+  const b1 = ok ? sxy / sxx : NaN, b0 = ok ? my - b1 * mx : NaN;
+  const r = ok && syy > 1e-12 ? sxy / Math.sqrt(sxx * syy) : NaN;
+  return { n, mx, my, sxx, sxy, syy, b0, b1, r, r2: r * r, ok };
+}
+function sseOf(p, b0, b1) {
+  let s = 0;
+  for (const q of p) { const e = q[1] - (b0 + b1 * q[0]); s += e * e; }
+  return s;
+}
+
+/* ================= Data (illustrative, fictional) ================= */
+// Level 1: weekly irrigation hours vs forage yield, 14 plots of a fictional farm.
+const D1 = [[2, 2.9], [3, 3.6], [4, 3.1], [5, 4.6], [6, 4.2], [7, 5.6], [8, 4.9], [9, 6.4], [10, 6.1], [11, 5.6], [12, 7.4], [13, 6.6], [14, 7.9], [15, 7.2]];
+
+// Level 2: Anscombe's quartet (1973) re-told as irrigation stories. x = hours of irrigation per week, y = yield (t/ha).
+const AX = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5];
+const zip = (x, y) => x.map((v, i) => [v, y[i]]);
+const SETS = [
+  {
+    id: 'lineal', name: 'Lineal limpia', amber: 5,
+    pts: zip(AX, [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]),
+    story: 'Cada hora extra de riego suma rinde de forma pareja y los lotes se reparten sin patrón alrededor de la recta. Acá el número r cuenta la historia completa.',
+    cap: 'Residuos: una nube sin forma alrededor del cero. Es lo que esperaríamos si la recta fuera un buen resumen.'
+  },
+  {
+    id: 'curva', name: 'Curva · rinde decreciente', amber: 5,
+    pts: zip(AX, [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]),
+    story: 'El rinde sube con el riego hasta unas 11 h y después baja (el lote se encharca). La recta promedia mal una relación que no es recta.',
+    cap: 'Residuos: un arco en U invertida. Falta una curva en el modelo y r = 0,82 no lo avisa.'
+  },
+  {
+    id: 'outlier', name: 'Un outlier vertical', amber: 2,
+    pts: zip(AX, [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]),
+    story: 'Un lote de suelo excepcional rinde muchísimo más que el resto con las mismas horas de riego. Sin ese lote, los otros diez forman una recta casi perfecta.',
+    cap: 'Residuos: un solo pico enorme y el resto pegado al cero. Un punto tironeó la recta y le sacó fuerza a todos los demás.'
+  },
+  {
+    id: 'palanca', name: 'Un solo punto palanca', amber: 7,
+    pts: zip([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89]),
+    story: 'Diez lotes se regaron 8 h y rindieron entre 5 y 9 t/ha; solo uno se regó 19 h. Sin ese lote no existe pendiente alguna: toda la recta depende de un único punto.',
+    cap: 'Residuos: casi nada se ve raro, porque la recta pasa justo por el punto palanca. Por eso hay que mirar la influencia, no solo los residuos.'
+  }
+];
+
+// Level 3: planting density (thousand plants/ha) vs yield (t/ha) in 3 soil classes. [x, y, stratum]
+const D3 = [[54.7,7.2,0],[55.7,6.8,0],[56.6,6.8,0],[57.6,6.8,0],[58.6,6.4,0],[59.6,6.5,0],[60.2,6.6,0],[61.4,6.7,0],[62.3,6,0],[63.2,6,0],[64.6,6.3,0],[65.3,5.9,0],
+  [64.7,9.3,1],[65.7,8.8,1],[66.7,8.7,1],[67.7,8.9,1],[68.3,8.6,1],[69.3,8.8,1],[70.3,8.2,1],[71.6,8.6,1],[72.4,8.1,1],[73.5,8.2,1],[74.5,7.9,1],[75.7,8.1,1],
+  [74.5,11.3,2],[75.2,11.2,2],[76.5,11.5,2],[77.4,11.2,2],[78.7,10.8,2],[79.5,11,2],[80.4,10.9,2],[81.8,10.2,2],[82.3,10.3,2],[83.7,10.1,2],[84.2,10.3,2],[85.6,9.5,2]];
+const STRATA = [
+  { name: 'Suelo Bajo', short: 'Bajo', mk: '●', shape: 'circle' },
+  { name: 'Suelo Medio', short: 'Medio', mk: '■', shape: 'square' },
+  { name: 'Suelo Alto', short: 'Alto', mk: '▲', shape: 'tri' }
+];
+
+/* ================= Canvas plumbing ================= */
+const pal = {};
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ['canvas', 'grid', 'axis', 'ink', 'em', 'amber', 'coral', 'muted']) pal[k] = cs.getPropertyValue('--c-' + k).trim() || '#888888';
+  pal.strata = [pal.coral, pal.amber, pal.em];
+}
+readPalette();
+
+class Plot {
+  constructor(cv, pad) {
+    this.cv = cv; this.c = cv.getContext('2d'); this.pad = pad; this.W = 300; this.H = 200;
+    this.dom = { x0: 0, x1: 1, y0: 0, y1: 1 };
+    this.fit();
+  }
+  fit() {
+    const r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    this.W = Math.max(160, r.width); this.H = Math.max(90, r.height);
+    this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.H * d);
+    this.c.setTransform(d, 0, 0, d, 0, 0);
+  }
+  get sx() { return (this.W - this.pad.l - this.pad.r) / (this.dom.x1 - this.dom.x0); }
+  get sy() { return (this.H - this.pad.t - this.pad.b) / (this.dom.y1 - this.dom.y0); }
+  X(x) { return this.pad.l + (x - this.dom.x0) * this.sx; }
+  Y(y) { return this.H - this.pad.b - (y - this.dom.y0) * this.sy; }
+  ix(px) { return this.dom.x0 + (px - this.pad.l) / this.sx; }
+  iy(py) { return this.dom.y0 + (this.H - this.pad.b - py) / this.sy; }
+  clear() { this.c.fillStyle = pal.canvas; this.c.fillRect(0, 0, this.W, this.H); }
+  axes(o) {
+    const c = this.c, p = this.pad;
+    c.save();
+    c.font = '11px "JetBrains Mono", ui-monospace, monospace'; c.lineWidth = 1;
+    c.strokeStyle = pal.grid; c.fillStyle = pal.axis; c.textBaseline = 'middle';
+    c.textAlign = 'right';
+    for (const t of o.yt) {
+      const y = Math.round(this.Y(t)) + 0.5;
+      c.beginPath(); c.moveTo(p.l, y); c.lineTo(this.W - p.r, y); c.stroke();
+      c.fillText(o.yfmt ? o.yfmt(t) : String(t), p.l - 6, y);
+    }
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (const t of o.xt) {
+      const x = Math.round(this.X(t)) + 0.5;
+      c.beginPath(); c.moveTo(x, p.t); c.lineTo(x, this.H - p.b); c.stroke();
+      c.fillText(String(t), x, this.H - p.b + 6);
+    }
+    c.strokeStyle = pal.axis; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(p.l + 0.5, p.t); c.lineTo(p.l + 0.5, this.H - p.b + 0.5); c.lineTo(this.W - p.r, this.H - p.b + 0.5); c.stroke();
+    c.font = '600 11.5px Inter, system-ui, sans-serif'; c.fillStyle = pal.axis;
+    if (o.xl) { c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(o.xl, p.l + (this.W - p.l - p.r) / 2, this.H - 2); }
+    if (o.yl) { c.save(); c.translate(12, p.t + (this.H - p.t - p.b) / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.yl, 0, 0); c.restore(); }
+    c.restore();
+  }
+  /** Stroke y = b0 + b1 x across the plot area. */
+  line(b0, b1, color, w, dash, x0, x1) {
+    if (!Number.isFinite(b0) || !Number.isFinite(b1)) return;
+    const c = this.c, d = this.dom, p = this.pad;
+    const xa = x0 != null ? x0 : d.x0, xb = x1 != null ? x1 : d.x1;
+    c.save(); c.beginPath(); c.rect(p.l, p.t - 4, this.W - p.l - p.r + 4, this.H - p.t - p.b + 8); c.clip();
+    c.strokeStyle = color; c.lineWidth = w; c.lineCap = 'round'; if (dash) c.setLineDash(dash);
+    c.beginPath(); c.moveTo(this.X(xa), this.Y(b0 + b1 * xa)); c.lineTo(this.X(xb), this.Y(b0 + b1 * xb)); c.stroke();
+    c.restore();
+  }
+  dot(x, y, r, fill, stroke, shape) {
+    const c = this.c, px = this.X(x), py = this.Y(y);
+    c.save(); c.fillStyle = fill; c.strokeStyle = stroke || pal.canvas; c.lineWidth = 1.6;
+    c.beginPath();
+    if (shape === 'square') c.rect(px - r, py - r, 2 * r, 2 * r);
+    else if (shape === 'tri') { c.moveTo(px, py - r * 1.25); c.lineTo(px + r * 1.15, py + r * 0.85); c.lineTo(px - r * 1.15, py + r * 0.85); c.closePath(); }
+    else c.arc(px, py, r, 0, 6.2832);
+    c.fill(); c.stroke(); c.restore();
+  }
+  tag(text, x, y, color, align) {
+    const c = this.c;
+    c.save(); c.font = '600 11px Inter, system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = align || 'left';
+    const w = c.measureText(text).width, bx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    c.fillStyle = rgba(pal.canvas, 0.88); c.fillRect(bx - 4, y - 9, w + 8, 18);
+    c.fillStyle = color; c.fillText(text, x, y); c.restore();
+  }
+}
+const cv = $('#cv'), cv2 = $('#cv2');
+const P1 = new Plot(cv, { l: 50, r: 14, t: 12, b: 38 });
+const P2 = new Plot(cv2, { l: 50, r: 14, t: 8, b: 22 });
+
+/** Draw the squared residuals of a line as real squares (side = |e| on the vertical scale). */
+function drawSquares(P, pts, b0, b1, color, dim) {
+  const c = P.c, sy = P.sy;
+  c.save();
+  c.beginPath(); c.rect(0, 0, P.W, P.H); c.clip();
+  for (let i = 0; i < pts.length; i++) {
+    const x = pts[i][0], y = pts[i][1], yh = b0 + b1 * x, s = Math.abs(y - yh) * sy;
+    if (s < 0.6) continue;
+    const px = P.X(x);
+    const x0 = px + s > P.W - 4 ? px - s : px;
+    const top = P.Y(Math.max(y, yh));
+    c.fillStyle = rgba(color, dim ? 0.1 : 0.2); c.fillRect(x0, top, s, s);
+    c.strokeStyle = rgba(color, dim ? 0.4 : 0.85); c.lineWidth = 1.2; c.strokeRect(x0 + 0.5, top + 0.5, s - 1, s - 1);
+  }
+  c.restore();
+}
+function drawStems(P, pts, b0, b1, color) {
+  const c = P.c;
+  c.save(); c.strokeStyle = color; c.lineWidth = 1.2; c.setLineDash([3, 3]);
+  for (const q of pts) { c.beginPath(); c.moveTo(P.X(q[0]), P.Y(q[1])); c.lineTo(P.X(q[0]), P.Y(b0 + b1 * q[0])); c.stroke(); }
+  c.restore();
+}
+
+/* ================= Shell: HUD, toast, tabs, progress ================= */
+const hudEl = $('#hud'), toastEl = $('#toast'), panel = $('#panel'), capEl = $('#caption'), srEl = $('#sr');
+let toastTimer = 0;
+function toast(msg, kind = '') {
+  toastEl.textContent = msg; toastEl.className = 'toast show ' + kind;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.className = 'toast'; }, 4200);
+}
+const say = msg => { srEl.textContent = ''; setTimeout(() => { srEl.textContent = msg; }, 30); };
+const setHud = items => { hudEl.innerHTML = items.map(s => `<span>${s}</span>`).join(''); };
+const setCap = t => { capEl.textContent = t; };
+function award(n, s) {
+  const st = store.get('stars', {});
+  if (!(st[n] >= s)) { st[n] = s; store.set('stars', st); }
+  renderTabs();
+}
+const levelNames = { 1: 'Vs OLS', 2: 'Mismo r', 3: 'Confusión' };
+let cur = null, curN = 1;
+function renderTabs() {
+  const st = store.get('stars', {});
+  $('#tabs').innerHTML = [1, 2, 3].map(n => `
+    <button type="button" data-l="${n}" ${n === curN ? 'aria-current="true"' : ''} aria-label="Nivel ${n}: ${levelNames[n]}, ${st[n] || 0} de 3 estrellas">
+      <span class="lv">N${n} · ${levelNames[n]}</span><span class="st" aria-hidden="true">${starStr(st[n] || 0)}</span>
+    </button>`).join('');
+  $('#tabs').querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => goLevel(+b.dataset.l)));
+}
+let anim = 0;
+function runAnim(ms, step, done) {
+  cancelAnimationFrame(anim);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { step(1); if (done) done(); return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const k = clamp((now - t0) / ms, 0, 1);
+    step(k);
+    if (k < 1) anim = requestAnimationFrame(tick); else if (done) done();
+  };
+  anim = requestAnimationFrame(tick);
+}
+function render() { if (cur) cur.draw(); }
+function goLevel(n) {
+  cancelAnimationFrame(anim);
+  curN = n; cur = levels[n]; store.set('last', n);
+  clearTimeout(toastTimer); toastEl.className = 'toast';
+  $('#box2').hidden = n !== 2; $('#box1').classList.toggle('wide', n === 2);
+  renderTabs();
+  P1.fit(); if (n === 2) P2.fit();
+  cur.enter();
+}
+
+/* ================= Level 1 · Hand-fit vs OLS ================= */
+const L1 = {
+  n: 1, pts: D1, XA: 3.5, XB: 14.5, b0: 5, b1: 0, showSq: true, revealed: false, k: 0, sqOf: 'mine', drag: -1,
+  enter() {
+    const P = P1;
+    P.dom = { x0: 0, x1: 17, y0: 0, y1: 10 };
+    this.f = fit(this.pts); this.sseOls = sseOf(this.pts, this.f.b0, this.f.b1);
+    this.b0 = 5; this.b1 = 0; this.revealed = false; this.k = 0; this.sqOf = 'mine'; this.drag = -1;
+    this.showSq = store.get('showSq', true);
+    this.renderPanel(); this.draw();
+  },
+  stats(b0 = this.b0, b1 = this.b1) {
+    const sse = sseOf(this.pts, b0, b1);
+    return { sse, rmse: Math.sqrt(sse / this.pts.length), r2: 1 - sse / this.f.syy };
+  },
+  renderPanel() {
+    const t = this;
+    panel.innerHTML = `
+      <h2>Nivel 1 · Ajustá a mano contra OLS</h2>
+      <p class="story">Parcela ficticia: 14 lotes con distintas horas de riego por semana y su producción de forraje. Movés la recta hasta que la <b>suma de los cuadrados</b> de los residuos (SSE) sea lo más chica posible.</p>
+      <div class="ctrl"><label for="s1">Pendiente b₁ <output id="o1"></output></label>
+        <input type="range" id="s1" min="-1" max="1.5" step="0.01"></div>
+      <div class="ctrl"><label for="s0">Ordenada b₀ <output id="o0"></output></label>
+        <input type="range" id="s0" min="-3" max="10" step="0.05"></div>
+      <label class="check"><input type="checkbox" id="sqChk" ${t.showSq ? 'checked' : ''}> Mostrar los cuadrados de los residuos</label>
+      <div class="row">
+        <button class="btn primary" id="confirm" type="button">Confirmar mi recta y comparar contra OLS</button>
+        <button class="btn ghost" id="reset" type="button">Reiniciar recta</button>
+      </div>
+      <p class="hint">También podés arrastrar los dos círculos ámbar sobre la recta. Con el gráfico enfocado: ↑ ↓ suben o bajan la recta y ← → la inclinan (Shift = paso grande).</p>
+      <div id="result"></div>`;
+    const s1 = $('#s1'), s0 = $('#s0');
+    s1.addEventListener('input', () => { t.b1 = +s1.value; t.sync(); });
+    s0.addEventListener('input', () => { t.b0 = +s0.value; t.sync(); });
+    $('#sqChk').addEventListener('change', e => { t.showSq = e.target.checked; store.set('showSq', t.showSq); t.draw(); });
+    $('#confirm').addEventListener('click', () => t.confirm());
+    $('#reset').addEventListener('click', () => t.enter());
+    t.syncUI();
+  },
+  syncUI() {
+    const s1 = $('#s1'), s0 = $('#s0'); if (!s1) return;
+    s1.value = this.b1; s0.value = this.b0;
+    $('#o1').textContent = sg(this.b1, 2); $('#o0').textContent = es(this.b0, 2);
+    s1.disabled = s0.disabled = this.revealed;
+  },
+  sync() { this.syncUI(); this.draw(); },
+  hudUpdate() {
+    const s = this.stats(), gap = (s.sse - this.sseOls) / this.sseOls;
+    const cls = gap <= 0.03 ? 'ok' : gap <= 0.12 ? 'warn' : 'bad';
+    setHud([`SSE <b class="${cls}">${es(s.sse)}</b>`, `RMSE <b>${es(s.rmse)}</b> t/ha`, `R² <b>${es(s.r2)}</b> · meta ${es(this.f.r2)}`]);
+  },
+  draw() {
+    const P = this.P || P1, c = P.c, f = this.f, k = ease(this.k);
+    P.clear();
+    P.axes({ xt: [0, 2, 4, 6, 8, 10, 12, 14, 16], yt: [0, 2, 4, 6, 8, 10], xl: 'Riego semanal (horas)', yl: 'Forraje (t MS/ha)' });
+    const ob0 = lerp(this.b0, f.b0, k), ob1 = lerp(this.b1, f.b1, k);
+    if (this.showSq) {
+      if (this.revealed && this.sqOf === 'ols') drawSquares(P, this.pts, ob0, ob1, pal.em, false);
+      else drawSquares(P, this.pts, this.b0, this.b1, pal.coral, false);
+    }
+    drawStems(P, this.pts, ...(this.revealed && this.sqOf === 'ols' ? [ob0, ob1] : [this.b0, this.b1]), rgba(pal.axis, 0.55));
+    if (this.revealed) {
+      P.line(this.b0, this.b1, pal.amber, 2.4, [7, 5]);
+      P.line(ob0, ob1, pal.em, 3.4);
+      P.dot(f.mx, f.my, 5.5, pal.canvas, pal.em);
+      P.tag('OLS pasa por (x̄, ȳ)', P.X(f.mx) + 10, P.Y(f.my) + 20, pal.em);
+    } else P.line(this.b0, this.b1, pal.amber, 3.4);
+    for (const q of this.pts) P.dot(q[0], q[1], 4.6, pal.ink, pal.canvas);
+    if (!this.revealed) {
+      for (const xh of [this.XA, this.XB]) {
+        const y = this.b0 + this.b1 * xh;
+        c.save(); c.fillStyle = pal.amber; c.strokeStyle = pal.ink; c.lineWidth = 2;
+        c.beginPath(); c.arc(P.X(xh), P.Y(y), 9, 0, 6.2832); c.fill(); c.stroke();
+        c.strokeStyle = pal.ink; c.lineWidth = 1.5; c.beginPath(); c.moveTo(P.X(xh) - 3.5, P.Y(y)); c.lineTo(P.X(xh) + 3.5, P.Y(y)); c.stroke();
+        c.restore();
+      }
+      P.tag('Tu recta', P.W - P.pad.r - 4, clamp(P.Y(this.b0 + this.b1 * 16.2) - 14, P.pad.t + 10, P.H - P.pad.b - 10), pal.amber, 'right');
+    } else {
+      P.tag('Mi recta', P.W - P.pad.r - 4, clamp(P.Y(this.b0 + this.b1 * 16.2) - 14, P.pad.t + 10, P.H - P.pad.b - 10), pal.amber, 'right');
+      P.tag('OLS', P.W - P.pad.r - 4, clamp(P.Y(f.b0 + f.b1 * 16.2) + 14, P.pad.t + 10, P.H - P.pad.b - 10), pal.em, 'right');
+    }
+    this.hudUpdate();
+    setCap(this.showSq ? 'Cada cuadrado tiene lado |eᵢ| (en la escala vertical): su área es eᵢ². Duplicar el error cuadruplica el área.' : 'Los residuos eᵢ = yᵢ − ŷᵢ son los segmentos punteados verticales.');
+  },
+  handleAt(px, py, rad) {
+    const P = P1;
+    for (let i = 0; i < 2; i++) {
+      const xh = i ? this.XB : this.XA, y = this.b0 + this.b1 * xh;
+      if (Math.hypot(P.X(xh) - px, P.Y(y) - py) <= rad) return i;
+    }
+    return -1;
+  },
+  down(px, py, e) {
+    if (this.revealed) return false;
+    const h = this.handleAt(px, py, e.pointerType === 'touch' ? 30 : 20);
+    if (h < 0) return false;
+    this.drag = h; return true;
+  },
+  move(px, py) {
+    if (this.drag < 0) { cv.style.cursor = !this.revealed && this.handleAt(px, py, 20) >= 0 ? 'ns-resize' : 'default'; return; }
+    const P = P1, y = clamp(P.iy(py), -1.5, 11.5);
+    let yA = this.b0 + this.b1 * this.XA, yB = this.b0 + this.b1 * this.XB;
+    if (this.drag === 0) yA = y; else yB = y;
+    const b1 = clamp((yB - yA) / (this.XB - this.XA), -1, 1.5);
+    this.b1 = Math.round(b1 * 100) / 100;
+    this.b0 = clamp(Math.round((yA - this.b1 * this.XA) * 20) / 20, -3, 10);
+    this.sync();
+  },
+  up() { this.drag = -1; },
+  key(e) {
+    if (this.revealed) return false;
+    const big = e.shiftKey;
+    if (e.key === 'ArrowUp') this.b0 = clamp(this.b0 + (big ? 0.5 : 0.05), -3, 10);
+    else if (e.key === 'ArrowDown') this.b0 = clamp(this.b0 - (big ? 0.5 : 0.05), -3, 10);
+    else if (e.key === 'ArrowRight') this.b1 = clamp(Math.round((this.b1 + (big ? 0.1 : 0.01)) * 100) / 100, -1, 1.5);
+    else if (e.key === 'ArrowLeft') this.b1 = clamp(Math.round((this.b1 - (big ? 0.1 : 0.01)) * 100) / 100, -1, 1.5);
+    else return false;
+    this.b0 = Math.round(this.b0 * 100) / 100;
+    this.sync(); return true;
+  },
+  confirm() {
+    if (this.revealed) return;
+    const t = this, f = this.f, mine = this.stats(), ols = this.stats(f.b0, f.b1);
+    const gap = (mine.sse - ols.sse) / ols.sse;
+    const stars = gap <= 0.03 ? 3 : gap <= 0.12 ? 2 : 1;
+    award(1, stars);
+    this.revealed = true; this.sqOf = 'mine'; this.syncUI();
+    let big = 0; for (const q of this.pts) big = Math.max(big, Math.pow(q[1] - (this.b0 + this.b1 * q[0]), 2));
+    const share = mine.sse > 0 ? big / mine.sse : 0;
+    const verdict = gap <= 0.03 ? '¡Casi indistinguible de la óptima!' : gap <= 0.12 ? 'Muy buena: ojo humano afinado.' : 'Bien jugado: ahora mirá dónde se te escapó el error.';
+    $('#result').innerHTML = `
+      <div class="card" id="endCard">
+        <h3>${verdict}</h3>
+        <div class="bigstars" aria-label="${stars} de 3 estrellas">${starStr(stars)}</div>
+        <div class="tablewrap"><table class="t">
+          <tr><th></th><th>Tu recta</th><th>OLS</th></tr>
+          <tr><td>ŷ =</td><td>${es(this.b0)} ${this.b1 < 0 ? '−' : '+'} ${es(Math.abs(this.b1))}·x</td><td>${es(f.b0)} + ${es(f.b1)}·x</td></tr>
+          <tr><td>SSE</td><td>${es(mine.sse)}</td><td>${es(ols.sse)}</td></tr>
+          <tr><td>RMSE</td><td>${es(mine.rmse)}</td><td>${es(ols.rmse)}</td></tr>
+          <tr><td>R²</td><td>${es(mine.r2)}</td><td>${es(ols.r2)}</td></tr>
+        </table></div>
+        <p>Tu SSE ${gap < 0.0005 ? 'coincide con el mínimo' : `supera al mínimo en <b>${es(gap * 100, 1)} %</b>`}. El residuo más grande de tu recta aporta <b>${es(share * 100, 0)} %</b> de tu SSE: por eso un solo error grande pesa tanto.</p>
+        <div class="formula">b₁ = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²   ·   b₀ = ȳ − b₁·x̄</div>
+        <details open><summary>¿Qué aprendiste?</summary>
+          <ul class="learned">
+            <li>Elevar al cuadrado hace que un error de 2 pese <b>4 veces</b> más que uno de 1: la recta evita los desvíos grandes.</li>
+            <li>La recta de mínimos cuadrados siempre pasa por el punto medio (x̄, ȳ).</li>
+            <li>Ninguna otra recta, por parecida que se vea, tiene un SSE menor.</li>
+          </ul>
+        </details>
+        <div class="row">
+          <button class="btn" type="button" id="swapSq">Ver cuadrados de OLS</button>
+          <button class="btn" type="button" id="again">Reintentar</button>
+          <button class="btn primary" type="button" id="next">Siguiente nivel</button>
+        </div>
+      </div>`;
+    $('#confirm').disabled = true;
+    $('#swapSq').addEventListener('click', e => {
+      t.sqOf = t.sqOf === 'mine' ? 'ols' : 'mine';
+      e.target.textContent = t.sqOf === 'mine' ? 'Ver cuadrados de OLS' : 'Ver cuadrados de mi recta';
+      if (!t.showSq) { t.showSq = true; $('#sqChk').checked = true; }
+      t.draw();
+    });
+    $('#again').addEventListener('click', () => t.enter());
+    $('#next').addEventListener('click', () => goLevel(2));
+    toast(`${starStr(stars)} · SSE ${gap < 0.0005 ? 'óptimo' : '+' + es(gap * 100, 1) + ' % sobre OLS'}`, stars === 3 ? 'good' : stars === 2 ? 'warn' : 'bad');
+    say(`Resultado: ${stars} de 3 estrellas. Tu SSE es ${es(mine.sse)} y el de OLS ${es(ols.sse)}.`);
+    runAnim(900, k => { t.k = k; t.draw(); });
+    $('#endCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+};
+
+/* ================= Level 2 · Same r, four realities + leverage ================= */
+const L2 = {
+  n: 2, ds: 0, pts: [], moved: false, lever: false, drag: false,
+  ach() { return store.get('l2', { visited: [], quiz: false, drag: false }); },
+  saveAch(a) {
+    store.set('l2', a);
+    award(2, (a.visited.length >= 4 ? 1 : 0) + (a.quiz ? 1 : 0) + (a.drag ? 1 : 0));
+  },
+  enter() {
+    P1.dom = { x0: 0, x1: 22, y0: 0, y1: 16 };
+    P2.dom = { x0: 0, x1: 22, y0: -8, y1: 8 };
+    this.load(this.ds);
+  },
+  load(i, refocus) {
+    this.ds = i; const S = SETS[i];
+    this.pts = S.pts.map(q => q.slice()); this.moved = false; this.base = fit(S.pts);
+    const a = this.ach(); if (!a.visited.includes(S.id)) { a.visited.push(S.id); this.saveAch(a); }
+    this.renderPanel(); this.draw();
+    if (refocus) { const b = $(`#dsChips [data-k="${i}"]`); if (b) b.focus(); }
+  },
+  amberPt() { return this.pts[SETS[this.ds].amber]; },
+  renderPanel() {
+    const t = this, S = SETS[this.ds], a = this.ach();
+    const rows = SETS.map(s => { const f = fit(s.pts); return `<tr><td>${s.name.split(' · ')[0]}</td><td>${es(f.r)}</td><td>${es(f.b1)}</td><td>${es(f.b0)}</td><td>${es(f.r2)}</td></tr>`; }).join('');
+    panel.innerHTML = `
+      <h2>Nivel 2 · Mismo r = 0,82, cuatro realidades</h2>
+      <p class="story">Los cuatro conjuntos (inspirados en el cuarteto de Anscombe) comparten casi el mismo r, la misma recta y el mismo R². Los números no los distinguen: tus ojos sí.</p>
+      <div class="chips" role="group" aria-label="Conjunto de datos" id="dsChips">
+        ${SETS.map((s, k) => `<button type="button" data-k="${k}" aria-pressed="${k === t.ds}">${a.visited.includes(s.id) ? '✓ ' : ''}${s.name}</button>`).join('')}
+      </div>
+      <p class="story" id="story"></p>
+      <div class="stats">
+        <div class="stat"><small>Correlación r</small><b id="sR"></b><em id="sRd"></em></div>
+        <div class="stat"><small>R²</small><b id="sR2"></b></div>
+        <div class="stat"><small>Pendiente b₁</small><b id="sB1"></b><em id="sB1d"></em></div>
+        <div class="stat"><small>Ordenada b₀</small><b id="sB0"></b></div>
+      </div>
+      <label class="check"><input type="checkbox" id="lever" ${t.lever ? 'checked' : ''}> Modo palanca: mostrar la recta sin el punto ámbar</label>
+      <div class="ctrl"><label for="ax">Punto ámbar · x (horas) <output id="oax"></output></label><input type="range" id="ax" min="0.5" max="21.5" step="0.1"></div>
+      <div class="ctrl"><label for="ay">Punto ámbar · y (t/ha) <output id="oay"></output></label><input type="range" id="ay" min="0" max="16" step="0.1"></div>
+      <div class="row"><button class="btn ghost" id="restore" type="button">Devolver el punto a su lugar</button></div>
+      <p class="hint">Arrastrá el punto ámbar en el gráfico (o enfocalo y usá las flechas; Shift = paso grande).</p>
+      <div class="card" id="prog"></div>
+      <details><summary>Los cuatro conjuntos en números</summary>
+        <div class="tablewrap"><table class="t"><tr><th>Conjunto</th><th>r</th><th>b₁</th><th>b₀</th><th>R²</th></tr>${rows}</table></div>
+        <p class="hint">Casi idénticos hasta el segundo decimal. Solo el gráfico (y los residuos) los separan.</p>
+      </details>`;
+    $('#story').textContent = S.story;
+    $('#dsChips').querySelectorAll('button').forEach(b => b.addEventListener('click', () => t.load(+b.dataset.k, true)));
+    $('#lever').addEventListener('change', e => { t.lever = e.target.checked; t.draw(); });
+    $('#ax').addEventListener('input', e => { t.setAmber(+e.target.value, t.amberPt()[1]); });
+    $('#ay').addEventListener('input', e => { t.setAmber(t.amberPt()[0], +e.target.value); });
+    $('#restore').addEventListener('click', () => { const q = SETS[t.ds].pts[SETS[t.ds].amber]; t.moved = false; t.setAmber(q[0], q[1], true); });
+    this.renderProg();
+  },
+  renderProg() {
+    const t = this, a = this.ach(), box = $('#prog'); if (!box) return;
+    const nv = a.visited.length;
+    box.innerHTML = `
+      <h3>Tus tres desafíos</h3>
+      <ul class="checklist">
+        <li class="${nv >= 4 ? 'done' : ''}">Visitá los cuatro conjuntos (${Math.min(nv, 4)}/4)</li>
+        <li class="${a.quiz ? 'done' : ''}">Descubrí cuál tiene un arco en los residuos</li>
+        <li class="${a.drag ? 'done' : ''}">Mové el punto ámbar hasta invertir el signo de la pendiente o bajar r por debajo de 0,20</li>
+      </ul>
+      ${nv >= 4 && !a.quiz ? `
+        <fieldset class="opts" style="margin-top:12px"><legend>¿En cuál conjunto los residuos dibujan un arco en U?</legend>
+          ${SETS.map((s, k) => `<button type="button" class="btn" data-q="${k}">${s.name}</button>`).join('')}
+        </fieldset>` : ''}
+      ${nv < 4 && !a.quiz ? '<p class="hint">Al visitar los cuatro se habilita una pregunta sobre los residuos.</p>' : ''}
+      <div class="bigstars" aria-label="${(nv >= 4 ? 1 : 0) + (a.quiz ? 1 : 0) + (a.drag ? 1 : 0)} de 3 estrellas" style="margin-top:8px">${starStr((nv >= 4 ? 1 : 0) + (a.quiz ? 1 : 0) + (a.drag ? 1 : 0))}</div>
+      ${a.quiz && a.drag && nv >= 4 ? `<p>Conclusión: <b>r resume, pero no muestra</b>. Antes de confiar en un coeficiente, graficá los datos y los residuos, y preguntate qué punto manda sobre la recta.</p>
+        <div class="row"><button class="btn primary" type="button" id="next">Siguiente nivel</button></div>` : ''}`;
+    box.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.q;
+      if (SETS[k].id === 'curva') {
+        const x = t.ach(); x.quiz = true; t.saveAch(x);
+        toast('¡Correcto! El arco en U de los residuos delata una relación curva.', 'good'); say('Correcto: el conjunto curva.');
+        t.load(k);
+      } else { toast(`${SETS[k].name}: mirá su gráfico de residuos otra vez. ¿Hay un arco o algo distinto?`, 'warn'); }
+    }));
+    const nx = $('#next'); if (nx) nx.addEventListener('click', () => goLevel(3));
+  },
+  setAmber(x, y, restore) {
+    const q = this.amberPt();
+    q[0] = clamp(Math.round(x * 100) / 100, 0.5, 21.5); q[1] = clamp(Math.round(y * 100) / 100, 0, 16);
+    if (!restore) this.moved = true;
+    this.check(); this.draw();
+  },
+  check() {
+    const f = fit(this.pts);
+    if (this.moved && !this.ach().drag && ((f.ok && f.b1 < 0) || (Number.isFinite(f.r) && f.r < 0.2))) {
+      const a = this.ach(); a.drag = true; this.saveAch(a); this.renderProg();
+      toast('¡Lo lograste! Un solo punto dio vuelta la recta: r y b₁ no son resistentes.', 'good');
+      say('Desafío cumplido.');
+    }
+  },
+  updateStats(f) {
+    const set = (id, v) => { const e = $('#' + id); if (e) e.textContent = v; };
+    const b = this.base;
+    set('sR', es(f.r)); set('sR2', es(f.r2)); set('sB1', sg(f.b1)); set('sB0', es(f.b0));
+    set('sRd', this.moved ? `original ${es(b.r)}` : ''); set('sB1d', this.moved ? `original ${sg(b.b1)}` : '');
+    const q = this.amberPt(), ax = $('#ax'), ay = $('#ay');
+    if (ax) { ax.value = q[0]; ay.value = q[1]; $('#oax').textContent = es(q[0], 1); $('#oay').textContent = es(q[1], 1); }
+  },
+  draw() {
+    const S = SETS[this.ds], P = P1, Q = P2, f = fit(this.pts), ai = S.amber, q = this.pts[ai];
+    P.clear();
+    P.axes({ xt: [0, 4, 8, 12, 16, 20], yt: [0, 4, 8, 12, 16], xl: 'Riego semanal (horas)', yl: 'Rinde (t/ha)' });
+    if (this.moved && this.base.ok) P.line(this.base.b0, this.base.b1, rgba(pal.axis, 0.75), 1.8, [5, 5]);
+    if (this.lever) {
+      const w = fit(this.pts.filter((_, i) => i !== ai));
+      if (w.ok) { P.line(w.b0, w.b1, pal.coral, 2.4, [8, 5]); P.tag('sin el punto ámbar', P.X(21.6), P.Y(w.b0 + w.b1 * 21.6) - 12, pal.coral, 'right'); }
+      else P.tag('Sin el punto ámbar no hay pendiente: todas las x son iguales', P.pad.l + 8, P.pad.t + 12, pal.coral);
+    }
+    if (f.ok) { drawStems(P, this.pts, f.b0, f.b1, rgba(pal.axis, 0.4)); P.line(f.b0, f.b1, pal.em, 3.2); }
+    this.pts.forEach((p, i) => { if (i !== ai) P.dot(p[0], p[1], 4.6, pal.ink, pal.canvas); });
+    // amber point with halo
+    const c = P.c; c.save(); c.strokeStyle = rgba(pal.amber, 0.45); c.lineWidth = 6; c.beginPath(); c.arc(P.X(q[0]), P.Y(q[1]), 12, 0, 6.2832); c.stroke(); c.restore();
+    P.dot(q[0], q[1], 8, pal.amber, pal.ink);
+    if (!this.moved) P.tag('arrastrame', P.X(q[0]) + (q[0] > 15 ? -14 : 14), P.Y(q[1]) - 18, pal.amber, q[0] > 15 ? 'right' : 'left');
+    // residual mirror
+    Q.clear();
+    let lim = 8; if (f.ok) for (const p of this.pts) lim = Math.max(lim, Math.abs(p[1] - (f.b0 + f.b1 * p[0])) * 1.15);
+    Q.dom.y0 = -lim; Q.dom.y1 = lim;
+    const tk = Math.floor(lim / 2) * 2;
+    Q.axes({ xt: [0, 4, 8, 12, 16, 20], yt: [-tk, 0, tk], xl: null, yl: null });
+    Q.tag('residuo e = y − ŷ', Q.pad.l + 6, Q.pad.t + 8, pal.axis);
+    if (f.ok) {
+      const cc = Q.c; cc.save(); cc.strokeStyle = pal.em; cc.lineWidth = 1.8; cc.setLineDash([5, 4]);
+      cc.beginPath(); cc.moveTo(Q.X(Q.dom.x0), Q.Y(0)); cc.lineTo(Q.X(Q.dom.x1), Q.Y(0)); cc.stroke(); cc.restore();
+      this.pts.forEach((p, i) => {
+        const e = p[1] - (f.b0 + f.b1 * p[0]), isA = i === ai;
+        cc.save(); cc.strokeStyle = isA ? pal.amber : rgba(pal.axis, 0.5); cc.lineWidth = isA ? 2 : 1.2;
+        cc.beginPath(); cc.moveTo(Q.X(p[0]), Q.Y(0)); cc.lineTo(Q.X(p[0]), Q.Y(e)); cc.stroke(); cc.restore();
+        Q.dot(p[0], e, isA ? 6 : 4, isA ? pal.amber : pal.ink, isA ? pal.ink : pal.canvas);
+      });
+    } else Q.tag('sin variación en x no hay recta ni residuos', Q.W / 2, Q.H / 2, pal.coral, 'center');
+    this.updateStats(f);
+    setHud([`n = <b>${this.pts.length}</b>`, `r <b>${es(f.r)}</b>`, `b₁ <b>${sg(f.b1)}</b>`, `R² <b>${es(f.r2)}</b>`]);
+    setCap(S.cap);
+  },
+  hit(px, py, e) {
+    const q = this.amberPt();
+    return Math.hypot(P1.X(q[0]) - px, P1.Y(q[1]) - py) <= (e.pointerType === 'touch' ? 34 : 24);
+  },
+  down(px, py, e) {
+    if (this.hit(px, py, e)) { this.drag = true; return true; }
+    if (e.pointerType === 'mouse' && px > P1.pad.l && px < P1.W - P1.pad.r && py > P1.pad.t && py < P1.H - P1.pad.b) {
+      this.drag = true; this.move(px, py); return true;
+    }
+    return false;
+  },
+  move(px, py, e) {
+    if (!this.drag) { cv.style.cursor = e && this.hit(px, py, e) ? 'grab' : 'default'; return; }
+    this.setAmber(P1.ix(px), P1.iy(py));
+  },
+  up() { this.drag = false; },
+  key(e) {
+    const q = this.amberPt(), st = e.shiftKey ? 1 : 0.2;
+    if (e.key === 'ArrowUp') this.setAmber(q[0], q[1] + st);
+    else if (e.key === 'ArrowDown') this.setAmber(q[0], q[1] - st);
+    else if (e.key === 'ArrowRight') this.setAmber(q[0] + st, q[1]);
+    else if (e.key === 'ArrowLeft') this.setAmber(q[0] - st, q[1]);
+    else return false;
+    return true;
+  }
+};
+
+/* ================= Level 3 · Simpson's paradox ================= */
+const L3 = {
+  n: 3, phase: 'predict', pred: null, focus: -1, showGlobal: true,
+  ach() { return store.get('l3', { revealed: false, wise: false, seen: [] }); },
+  saveAch(a) { store.set('l3', a); award(3, (a.revealed ? 1 : 0) + (a.wise ? 1 : 0) + (a.seen.length >= 3 ? 1 : 0)); },
+  enter() {
+    P1.dom = { x0: 50, x1: 90, y0: 4, y1: 13 };
+    this.g = fit(D3); this.w = [0, 1, 2].map(s => fit(D3.filter(p => p[2] === s)));
+    this.phase = 'predict'; this.pred = null; this.focus = -1; this.showGlobal = true;
+    this.renderPanel(); this.draw();
+  },
+  renderPanel() {
+    const t = this;
+    if (this.phase === 'predict') {
+      panel.innerHTML = `
+        <h2>Nivel 3 · La trampa de la confusión</h2>
+        <p class="story">36 lotes de maíz de una parcela ficticia: cuántas plantas se sembraron por hectárea (densidad) y cuánto rindió cada lote. Todos los puntos están mezclados, sin distinguir nada más.</p>
+        <fieldset class="opts" id="predGroup">
+          <legend>Mirando solo este gráfico, ¿aumentar la densidad de siembra hace subir el rinde <u>dentro de cada grupo de lotes</u>?</legend>
+          <label><input type="radio" name="pred" value="si"> Sí, claramente</label>
+          <label><input type="radio" name="pred" value="no"> No alcanza para saberlo</label>
+          <label><input type="radio" name="pred" value="contrario"> Puede pasar lo contrario</label>
+        </fieldset>
+        <div class="row"><button class="btn primary" id="reveal" type="button" disabled>Confirmar predicción y revelar variable oculta</button></div>
+        <p class="hint">Primero comprometete con una respuesta: el gráfico no cambia hasta que confirmes.</p>`;
+      panel.querySelectorAll('[name=pred]').forEach(r => r.addEventListener('change', () => { t.pred = r.value; $('#reveal').disabled = false; }));
+      $('#reveal').addEventListener('click', () => t.reveal());
+      return;
+    }
+    const a = this.ach(), g = this.g, w = this.w;
+    const fb = {
+      si: ['Es la trampa más común.', `El gráfico mezclado sugiere una pendiente de ${sg(g.b1)} t/ha por cada 1000 plantas/ha, pero compara lotes de suelos distintos. Dentro de cada suelo, la pendiente es negativa.`],
+      no: ['Prudencia bien ganada.', 'Con puntos mezclados no se puede saber qué pasa adentro de cada grupo. Y acá lo que ocurre es llamativo: en los tres suelos la relación se invierte.'],
+      contrario: ['Buen olfato.', 'Efectivamente: la tendencia global es positiva, pero en cada suelo la densidad se asocia con menos rinde. Ojo: la sospecha fue acertada, aunque el gráfico mezclado por sí solo no lo probaba.']
+    }[this.pred];
+    panel.innerHTML = `
+      <h2>Nivel 3 · La variable oculta</h2>
+      <div class="card" style="margin-top:0">
+        <h3>${fb[0]}</h3>
+        <div class="bigstars" id="l3stars"></div>
+        <p>${fb[1]}</p>
+        <div class="tablewrap"><table class="t">
+          <tr><th>Grupo</th><th>n</th><th>b₁</th><th>r</th></tr>
+          <tr><td>Todos mezclados</td><td>${g.n}</td><td>${sg(g.b1)}</td><td>${sg(g.r)}</td></tr>
+          ${w.map((f, s) => `<tr><td><span style="color:var(--${['coral-ink', 'amber-ink', 'em'][s]})">${STRATA[s].mk}</span> ${STRATA[s].name}</td><td>${f.n}</td><td>${sg(f.b1)}</td><td>${sg(f.r)}</td></tr>`).join('')}
+        </table></div>
+      </div>
+      <h3 style="margin-top:14px">Inspeccioná cada grupo</h3>
+      <div class="chips" id="focusChips" role="group" aria-label="Resaltar un grupo"></div>
+      <label class="check"><input type="checkbox" id="glob" ${t.showGlobal ? 'checked' : ''}> Mostrar la recta global (la engañosa)</label>
+      <div class="card">
+        <h3>La paradoja de Simpson</h3>
+        <p style="margin:0 0 6px;font-size:.9rem">Se sembró más denso justamente donde el suelo era mejor, y el suelo es lo que sube el rinde. Al mezclarlos, esa diferencia de suelos se hace pasar por un efecto de la densidad.</p>
+        <ul class="learned">
+          <li>Una tendencia global puede <b>desaparecer o invertirse</b> al separar por una variable oculta.</li>
+          <li>En datos observacionales, mirá siempre qué más cambia junto con X antes de recomendar «más de X».</li>
+          <li>La recta global describe bien la nube mezclada y aun así da un consejo equivocado para cada lote.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="retry">Volver a predecir</button>
+        <button class="btn primary" type="button" id="toL1">Volver al Nivel 1</button>
+      </div>`;
+    this.updateStars(); this.renderChips();
+    $('#glob').addEventListener('change', e => { t.showGlobal = e.target.checked; t.draw(); });
+    $('#retry').addEventListener('click', () => t.enter());
+    $('#toL1').addEventListener('click', () => goLevel(1));
+  },
+  renderChips(refocus) {
+    const t = this, a = this.ach(), box = $('#focusChips'); if (!box) return;
+    box.innerHTML = `<button type="button" data-s="-1" aria-pressed="${t.focus === -1}">Todos</button>` +
+      STRATA.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${t.focus === i}"><span style="color:${pal.strata[i]}">${s.mk}</span> ${s.short}${a.seen.includes(i) ? ' ✓' : ''}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => t.setFocus(+b.dataset.s)));
+    if (refocus != null) { const b = box.querySelector(`[data-s="${refocus}"]`); if (b) b.focus(); }
+  },
+  updateStars() {
+    const a = this.ach(), n = (a.revealed ? 1 : 0) + (a.wise ? 1 : 0) + (a.seen.length >= 3 ? 1 : 0), el = $('#l3stars');
+    if (el) {
+      el.textContent = starStr(n); el.setAttribute('aria-label', `${n} de 3 estrellas`);
+      el.insertAdjacentHTML('afterend', `<ul class="checklist" id="l3list">
+        <li class="${a.revealed ? 'done' : ''}">Revelaste la variable oculta</li>
+        <li class="${a.wise ? 'done' : ''}">No te dejaste llevar por el gráfico mezclado</li>
+        <li class="${a.seen.length >= 3 ? 'done' : ''}">Inspeccionaste los tres suelos (${Math.min(a.seen.length, 3)}/3)</li></ul>`);
+    }
+  },
+  refreshList() { const old = $('#l3list'); if (old) old.remove(); this.updateStars(); },
+  reveal() {
+    const a = this.ach(); a.revealed = true; if (this.pred !== 'si') a.wise = true; this.saveAch(a);
+    this.phase = 'revealed'; this.focus = -1;
+    this.renderPanel(); this.draw();
+    toast(this.pred === 'si' ? 'Mirá cómo cambia la historia al separar por suelo.' : 'Variable oculta revelada: el suelo.', this.pred === 'si' ? 'warn' : 'good');
+    say('Variable oculta revelada: el tipo de suelo. Dentro de cada suelo la pendiente es negativa.');
+  },
+  setFocus(s) {
+    this.focus = s;
+    if (s >= 0) { const a = this.ach(); if (!a.seen.includes(s)) { a.seen.push(s); this.saveAch(a); } }
+    this.renderChips(s); this.refreshList();
+    if (s >= 0) { const f = this.w[s]; toast(`${STRATA[s].name}: b₁ = ${sg(f.b1)} · r = ${sg(f.r)}`, 'warn'); }
+    this.draw();
+  },
+  draw() {
+    const P = P1, g = this.g, rev = this.phase === 'revealed';
+    P.clear();
+    P.axes({ xt: [50, 55, 60, 65, 70, 75, 80, 85, 90], yt: [4, 6, 8, 10, 12], xl: 'Densidad de siembra (miles de plantas/ha)', yl: 'Rinde (t/ha)' });
+    if (!rev) {
+      P.line(g.b0, g.b1, pal.axis, 3, null);
+      for (const p of D3) P.dot(p[0], p[1], 4.8, pal.axis, pal.canvas);
+      P.tag('recta de los 36 lotes', P.X(52), P.Y(g.b0 + g.b1 * 52) + 18, pal.axis);
+      setHud([`n = <b>36</b>`, `r global <b class="ok">${sg(g.r)}</b>`, `b₁ <b>${sg(g.b1)}</b> t/ha por 1000 pl/ha`]);
+      setCap('Todos los lotes en un mismo color: la nube sube, y la recta también. ¿Qué te dice sobre cada grupo de lotes?');
+      return;
+    }
+    if (this.showGlobal) P.line(g.b0, g.b1, rgba(pal.axis, this.focus < 0 ? 0.6 : 0.3), 2.2, [7, 5]);
+    for (let s = 0; s < 3; s++) {
+      const dim = this.focus >= 0 && this.focus !== s, f = this.w[s], xs = D3.filter(p => p[2] === s).map(p => p[0]);
+      P.c.save(); P.c.globalAlpha = dim ? 0.2 : 1;
+      P.line(f.b0, f.b1, pal.strata[s], this.focus === s ? 4 : 3, null, Math.min(...xs) - 1.5, Math.max(...xs) + 1.5);
+      for (const p of D3) if (p[2] === s) P.dot(p[0], p[1], this.focus === s ? 5.6 : 4.8, pal.strata[s], pal.canvas, STRATA[s].shape);
+      P.c.restore();
+    }
+    setHud([`r global <b>${sg(g.r)}</b>`, ...this.w.map((f, s) => `<i style="font-style:normal;color:${pal.strata[s]}">${STRATA[s].mk}</i> ${STRATA[s].short} b₁ <b>${sg(f.b1)}</b>`)]);
+    setCap(this.focus >= 0 ? `${STRATA[this.focus].name}: b₁ = ${sg(this.w[this.focus].b1)} t/ha por 1000 pl/ha; r = ${sg(this.w[this.focus].r)}.` : 'Tres suelos, tres rectas descendentes. La recta punteada global sube porque mezcla los niveles de suelo.');
+  }
+};
+
+/* ================= Input wiring & boot ================= */
+const levels = { 1: L1, 2: L2, 3: L3 };
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => {
+  if (!cur || !cur.down) return;
+  const [x, y] = local(e);
+  if (cur.down(x, y, e)) { try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } e.preventDefault(); cv.focus({ preventScroll: true }); }
+});
+cv.addEventListener('pointermove', e => { if (cur && cur.move) { const [x, y] = local(e); cur.move(x, y, e); } });
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { if (cur && cur.up) cur.up(); }));
+// Non-passive touchstart: stop the page from scrolling only when the touch starts on a draggable handle.
+cv.addEventListener('touchstart', e => {
+  if (!cur || !cur.down || !e.touches.length) return;
+  const r = cv.getBoundingClientRect(), t0 = e.touches[0], x = t0.clientX - r.left, y = t0.clientY - r.top;
+  const probe = { pointerType: 'touch' };
+  const near = cur === L1 ? !L1.revealed && L1.handleAt(x, y, 30) >= 0 : cur === L2 ? L2.hit(x, y, probe) : false;
+  if (near) e.preventDefault();
+}, { passive: false });
+cv.addEventListener('keydown', e => { if (cur && cur.key && cur.key(e)) e.preventDefault(); });
+
+const redrawAll = () => { P1.fit(); if (!$('#box2').hidden) P2.fit(); render(); };
+if (window.ResizeObserver) {
+  let raf = 0;
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redrawAll); });
+  ro.observe($('#box1')); ro.observe($('#box2'));
+} else window.addEventListener('resize', redrawAll);
+const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+const onTheme = () => { readPalette(); if (cur === L3 && L3.phase === 'revealed') L3.renderPanel(); render(); };
+if (mqDark.addEventListener) mqDark.addEventListener('change', onTheme); else if (mqDark.addListener) mqDark.addListener(onTheme);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+$('#introGo').addEventListener('click', () => { $('#intro').hidden = true; store.set('seenIntro', true); cv.focus({ preventScroll: true }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#intro').hidden) $('#introGo').click(); });
+$('#resetAll').addEventListener('click', () => {
+  if (!window.confirm('¿Borrar estrellas y progreso de este laboratorio?')) return;
+  store.clear(); goLevel(1); toast('Progreso borrado.', 'warn');
+});
+if (store.get('seenIntro', false)) $('#intro').hidden = true; else setTimeout(() => $('#introGo').focus(), 50);
+
+goLevel(clamp(store.get('last', 1), 1, 3));
+</script>
+</body>
+</html>
