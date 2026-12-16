@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Trampa del Falso Positivo · Unidad 4</title>
+<meta name="description" content="Unidad 4 · Probabilidad y Bayes: apostá cuánto vale un test positivo, contalo en una grilla de 1.000 unidades, mové la prevalencia y encadená un segundo test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EDEAE4;
+  --bg2: #F6F3EC;
+  --panel: #FAF8F5;
+  --panel-solid: #FFFFFF;
+  --chip: #F0EDE5;
+  --line: rgba(22, 26, 34, 0.16);
+  --text: #161A22;
+  --muted: #4A4F5C;
+  --em: #2F6B47;
+  --em-bright: #3E8E5F;
+  --em-soft: #E1F0E5;
+  --on-em: #FFFFFF;
+  --amber: #E0972E;
+  --amber-ink: #8A5A12;
+  --amber-soft: #FBEFD9;
+  --coral: #C2412D;
+  --coral-ink: #8E2B1C;
+  --coral-soft: #FBECE8;
+  --focus: #B35F00;
+  --shadow: 0 14px 40px rgba(22, 26, 34, 0.12);
+  /* canvas palette (hex only: parsed by JS) */
+  --c-canvas: #FCFAF6;
+  --c-grid: #E4E0D6;
+  --c-axis: #4A4F5C;
+  --c-ink: #161A22;
+  --c-em: #2F6B47;
+  --c-amber: #D9891A;
+  --c-coral: #C2412D;
+  --c-muted: #7B7F8A;
+  --radius: 16px;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1410;
+    --bg2: #14201A;
+    --panel: #15211B;
+    --panel-solid: #1A2A22;
+    --chip: #1D2D25;
+    --line: rgba(220, 235, 225, 0.17);
+    --text: #E8F0EA;
+    --muted: #A2B5A8;
+    --em: #63C78D;
+    --em-bright: #63C78D;
+    --em-soft: #1E3B2C;
+    --on-em: #06140C;
+    --amber: #F2B250;
+    --amber-ink: #F2B250;
+    --amber-soft: #3A2D12;
+    --coral: #FF8070;
+    --coral-ink: #FF9C8F;
+    --coral-soft: #3C201C;
+    --focus: #F2B250;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --c-canvas: #101A15;
+    --c-grid: #1F2E26;
+    --c-axis: #A2B5A8;
+    --c-ink: #E8F0EA;
+    --c-em: #63C78D;
+    --c-amber: #F2B250;
+    --c-coral: #FF8070;
+    --c-muted: #7F9487;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-ui);
+  background: radial-gradient(1200px 600px at 70% -10%, var(--bg2), var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.crumbs {
+  display: flex; flex-wrap: wrap; gap: 8px; max-width: 1280px; margin: 0 auto; padding: 12px 18px 0;
+}
+.crumbs a {
+  font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center;
+  background: var(--panel); transition: border-color .15s, color .15s;
+}
+.crumbs a:hover { border-color: var(--em); color: var(--em); }
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 18px 14px; max-width: 1280px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo {
+  width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center;
+  background: var(--em-soft); box-shadow: inset 0 0 0 1px var(--line);
+}
+.brand h1 { font-family: var(--font-display); font-size: clamp(1.15rem, 3.6vw, 1.7rem); margin: 0; letter-spacing: -0.01em; line-height: 1.15; }
+.brand p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.levels { display: flex; gap: 6px; flex-wrap: wrap; }
+.levels button {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 7px 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 92px; min-height: 48px; transition: transform .15s, border-color .15s;
+}
+.levels button:hover { transform: translateY(-1px); border-color: var(--em); }
+.levels button[aria-current="true"] { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.levels .lv { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.levels .st { font-size: 0.85rem; color: var(--amber-ink); letter-spacing: 1px; }
+
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px;
+  max-width: 1280px; margin: 0 auto; padding: 0 18px 18px;
+}
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.stagecol { min-width: 0; }
+.stage {
+  position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+  background: var(--c-canvas); box-shadow: var(--shadow); min-width: 0;
+}
+.hud {
+  display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel); min-height: 52px; align-items: center;
+}
+.hud span {
+  background: var(--chip); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 10px; font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap;
+}
+.hud span b { font-weight: 700; }
+.hud .ok { color: var(--em); } .hud .warn { color: var(--amber-ink); } .hud .bad { color: var(--coral-ink); }
+.cvbox { position: relative; width: 100%; aspect-ratio: 16 / 10; }
+.cvbox.wide { aspect-ratio: 16 / 8.6; }
+.cvbox.small { aspect-ratio: 16 / 4.6; border-top: 1px dashed var(--line); }
+#cv:focus-visible { outline-offset: -4px; border-radius: 0; }
+.cvbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+#cv { cursor: default; }
+.toast {
+  position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 16px); opacity: 0; transition: all .25s;
+  background: var(--panel-solid); color: var(--text); border-radius: 12px; padding: 8px 14px; font-size: 0.88rem;
+  max-width: calc(100% - 20px); text-align: center; border: 2px solid var(--line); pointer-events: none; box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.good { border-color: var(--em-bright); }
+.toast.warn { border-color: var(--amber); }
+.toast.bad { border-color: var(--coral); }
+.caption { margin: 0; padding: 8px 12px 10px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); background: var(--panel); }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  align-self: start; min-width: 0;
+}
+.panel h2 { font-family: var(--font-display); font-size: 1.28rem; margin: 0 0 4px; line-height: 1.2; }
+.panel .story { color: var(--muted); margin: 0 0 12px; font-size: 0.92rem; }
+.panel h3 { font-family: var(--font-display); margin: 0 0 6px; font-size: 1.08rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+.stat small { display: block; color: var(--muted); font-size: 0.72rem; }
+.stat b { font-family: var(--font-mono); font-size: 1.02rem; overflow-wrap: anywhere; }
+.stat em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.ctrl { margin: 10px 0; }
+.ctrl label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; gap: 8px; }
+.ctrl output { font-family: var(--font-mono); color: var(--amber-ink); }
+input[type=range] { width: 100%; accent-color: var(--em-bright); height: 30px; margin: 0; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--em-bright); flex: none; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.btn {
+  border: 1px solid var(--line); background: var(--chip); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 600;
+  flex: 1 1 auto; min-height: 44px; transition: transform .12s, background .15s, border-color .15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--em); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--em); color: var(--on-em); border-color: transparent; }
+.btn.ghost { background: transparent; }
+.hint { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+.card { border: 1px solid var(--line); background: var(--panel-solid); border-radius: 14px; padding: 14px; margin-top: 12px; animation: pop .35s ease; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.bigstars { font-size: 1.7rem; color: var(--amber); letter-spacing: 3px; line-height: 1.1; }
+.formula {
+  font-family: var(--font-mono); background: var(--chip); border: 1px dashed var(--em-bright); border-radius: 10px; padding: 8px 10px;
+  margin: 8px 0; text-align: center; font-size: 0.86rem; overflow-wrap: anywhere;
+}
+.learned { margin: 8px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.learned li { margin: 4px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips button {
+  border: 1px solid var(--line); background: var(--chip); border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 40px;
+  font-size: 0.86rem; font-weight: 600; text-align: left;
+}
+.chips button[aria-pressed="true"] { border-color: var(--em); background: var(--em); color: var(--on-em); }
+.chips button .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c-muted); }
+.opts { border: 0; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.opts legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; padding: 0; }
+.opts label {
+  display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); background: var(--chip); border-radius: 12px;
+  padding: 10px 12px; cursor: pointer; min-height: 44px; font-size: 0.9rem;
+}
+.opts label:has(input:checked) { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.opts input { accent-color: var(--em-bright); margin-top: 3px; width: 18px; height: 18px; flex: none; }
+table.t { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--font-mono); margin: 8px 0; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: right; }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+table.t th { color: var(--muted); font-weight: 600; font-size: 0.72rem; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.ok { color: var(--em); } .ko { color: var(--coral-ink); } .meh { color: var(--amber-ink); }
+.checklist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.88rem; }
+.checklist li { display: flex; gap: 8px; align-items: baseline; }
+.checklist li::before { content: "☐"; color: var(--muted); }
+.checklist li.done::before { content: "★"; color: var(--amber); }
+.checklist li.done { color: var(--em); font-weight: 600; }
+.mk { display: inline-block; width: 12px; text-align: center; font-size: 0.8rem; }
+details summary { cursor: pointer; font-weight: 600; margin-top: 10px; min-height: 28px; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(8, 14, 10, 0.72); display: grid; place-items: center; padding: 16px; z-index: 10;
+}
+.intro { max-width: 540px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); max-height: 92vh; overflow: auto; }
+.intro h2 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.6rem; line-height: 1.15; }
+.intro p { color: var(--muted); }
+.intro ul { color: var(--muted); padding-left: 20px; }
+footer { max-width: 1280px; margin: 0 auto; padding: 4px 18px 28px; color: var(--muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+footer button { background: none; border: 0; text-decoration: underline; cursor: pointer; color: var(--muted); font-size: 0.8rem; min-height: 32px; padding: 0 4px; }
+@media (max-width: 520px) {
+  .cvbox, .cvbox.wide { aspect-ratio: 4 / 3.4; }
+  .cvbox.small { aspect-ratio: 16 / 8; }
+  .levels { width: 100%; }
+  .levels button { flex: 1 1 28%; min-width: 0; padding: 7px 8px; }
+  .levels .lv { font-size: 0.78rem; }
+  .toast { font-size: 0.8rem; padding: 6px 10px; }
+}
+@media (max-width: 420px) {
+  .crumbs, .top, .layout, footer { padding-left: 14px; padding-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.cvbox.small { aspect-ratio: 16 / 5.8; }
+.stepbtn { flex: 1 1 100%; width: 100%; display: flex; align-items: flex-start; gap: 8px; text-align: left; }
+.stepbtn .n { font-family: var(--font-mono); color: var(--amber-ink); flex: none; }
+.stepbtn[aria-current="step"] { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.stepbtn.done .n::after { content: " ✓"; color: var(--em); }
+.steps { display: grid; gap: 6px; margin: 10px 0; }
+.banner { border: 2px solid var(--coral); background: var(--coral-soft); border-radius: 14px; padding: 14px; margin-top: 12px; animation: pop .35s ease; }
+.banner h3 { color: var(--coral-ink); margin: 0 0 6px; font-size: 1.2rem; }
+.okbox { border: 2px solid var(--em-bright); background: var(--em-soft); border-radius: 14px; padding: 12px 14px; margin-top: 10px; animation: pop .35s ease; }
+.okbox h3 { margin: 0 0 4px; color: var(--em); }
+.bigp { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.bar { height: 14px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); overflow: hidden; position: relative; margin: 6px 0; }
+.bar > span { display: block; height: 100%; background: var(--em-bright); }
+.bar > i { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--amber); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.seg button { border: 1px solid var(--line); background: var(--chip); border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 40px; font-size: 0.86rem; font-weight: 600; }
+.seg button[aria-pressed="true"] { border-color: var(--em); background: var(--em); color: var(--on-em); }
+.fieldlbl { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-top: 8px; }
+.fb { margin: 8px 0 0; font-size: 0.9rem; }
+.fb.good { color: var(--em); font-weight: 600; } .fb.bad { color: var(--coral-ink); font-weight: 600; } .fb.warn { color: var(--amber-ink); font-weight: 600; }
+.legend-sym { font-style: normal; font-weight: 700; }
+@media (max-width: 520px) { .cvbox.small { aspect-ratio: 16 / 9; } .levels .lv { white-space: normal; line-height: 1.15; } }
+
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Volver">
+  <a href="../../unidades/u4.html">&larr;&nbsp; Unidad 4: Probabilidad</a>
+  <a href="../../index.html">Inicio de Estadística</a>
+</nav>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="7" cy="7" r="3" fill="#2F6B47"/><circle cx="14" cy="7" r="3" fill="#2F6B47"/><rect x="18.5" y="4" width="6" height="6" fill="#C2412D"/><rect x="4" y="15" width="6" height="6" fill="#C2412D"/><rect x="11" y="15" width="6" height="6" fill="#C2412D"/><circle cx="21.5" cy="18" r="3" fill="none" stroke="#E0972E" stroke-width="2"/><circle cx="7" cy="25" r="1.4" fill="#7B7F8A"/><circle cx="14" cy="25" r="1.4" fill="#7B7F8A"/><circle cx="21" cy="25" r="1.4" fill="#7B7F8A"/></svg>
+    </div>
+    <div>
+      <h1>La Trampa del Falso Positivo</h1>
+      <p>Unidad 4 · Probabilidad y Bayes · Estadísticas y Exploración de Datos · ITEC</p>
+    </div>
+  </div>
+  <nav class="levels" id="tabs" aria-label="Niveles"></nav>
+</header>
+
+<main class="layout">
+  <section class="stagecol" aria-label="Escenario">
+    <div class="stage">
+      <div class="hud" id="hud" aria-hidden="true"></div>
+      <div class="cvbox" id="box1">
+        <canvas id="cv" role="img" tabindex="0" aria-label="Grilla de 1.000 unidades de un control de calidad. El texto equivalente de cada paso está en el panel lateral."></canvas>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="cvbox small" id="box2" hidden>
+        <canvas id="cv2" role="img" aria-label="Árbol de frecuencias naturales: de 1.000 unidades, cuántas tienen la falla y cuántas dan positivo en cada rama."></canvas>
+      </div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </section>
+  <aside class="panel" id="panel"></aside>
+</main>
+
+<footer>
+  <span>Laboratorio educativo · Datos ilustrativos ficticios (no son de CuencaDatos). El progreso se guarda solo en este navegador.</span>
+  <button type="button" id="resetAll">Borrar mi progreso</button>
+</footer>
+<div class="sr" id="sr" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro">
+    <h2 id="introTitle">Un test positivo: ¿cuánto hay que creerle?</h2>
+    <p>Un test rápido acierta casi siempre y aun así puede equivocarse la mayoría de las veces que acusa. Vas a apostar primero y después contar, unidad por unidad, qué pasa en una muestra de 1.000. Los números son ilustrativos y distintos de los de los datos reales de la unidad.</p>
+    <ul>
+      <li><b>Nivel 1:</b> apostá y contá paso a paso en una grilla de 1.000 íconos.</li>
+      <li><b>Nivel 2:</b> mové prevalencia, sensibilidad y especificidad.</li>
+      <li><b>Nivel 3:</b> encadená un segundo test sobre los positivos.</li>
+    </ul>
+    <button class="btn primary" id="introGo" type="button">Empezar</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ================= Utilities ================= */
+/* ================= Utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+/** Spanish number format: decimal comma, true minus sign, never "-0,00". */
+function es(v, d = 2) {
+  if (!Number.isFinite(v)) return '—';
+  let s = v.toFixed(d);
+  if (parseFloat(s) === 0) s = (0).toFixed(d);
+  return s.replace('.', ',').replace('-', '−');
+}
+const sg = (v, d = 2) => (Number.isFinite(v) && parseFloat(v.toFixed(d)) > 0 ? '+' : '') + es(v, d);
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('estU4fp:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('estU4fp:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  clear() { try { Object.keys(localStorage).filter(k => k.startsWith('estU4fp:')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ } }
+};
+function rgba(hex, a) {
+  const h = hex.replace('#', '');
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+}
+
+const PCT = '\u00a0%';
+const pc = (v, d = 1) => es(v * 100, d) + PCT;
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function gaussFrom(rnd) { let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307179586 * v); }
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+
+/* ================= Canvas plumbing ================= */
+/* ================= Canvas plumbing ================= */
+const pal = {};
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ['canvas', 'grid', 'axis', 'ink', 'em', 'amber', 'coral', 'muted']) pal[k] = cs.getPropertyValue('--c-' + k).trim() || '#888888';
+  pal.strata = [pal.coral, pal.amber, pal.em];
+}
+readPalette();
+
+class Plot {
+  constructor(cv, pad) {
+    this.cv = cv; this.c = cv.getContext('2d'); this.pad = pad; this.W = 300; this.H = 200;
+    this.dom = { x0: 0, x1: 1, y0: 0, y1: 1 };
+    this.fit();
+  }
+  fit() {
+    const r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    this.W = Math.max(160, r.width); this.H = Math.max(90, r.height);
+    this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.H * d);
+    this.c.setTransform(d, 0, 0, d, 0, 0);
+  }
+  get sx() { return (this.W - this.pad.l - this.pad.r) / (this.dom.x1 - this.dom.x0); }
+  get sy() { return (this.H - this.pad.t - this.pad.b) / (this.dom.y1 - this.dom.y0); }
+  X(x) { return this.pad.l + (x - this.dom.x0) * this.sx; }
+  Y(y) { return this.H - this.pad.b - (y - this.dom.y0) * this.sy; }
+  ix(px) { return this.dom.x0 + (px - this.pad.l) / this.sx; }
+  iy(py) { return this.dom.y0 + (this.H - this.pad.b - py) / this.sy; }
+  clear() { this.c.fillStyle = pal.canvas; this.c.fillRect(0, 0, this.W, this.H); }
+  axes(o) {
+    const c = this.c, p = this.pad;
+    c.save();
+    c.font = '11px "JetBrains Mono", ui-monospace, monospace'; c.lineWidth = 1;
+    c.strokeStyle = pal.grid; c.fillStyle = pal.axis; c.textBaseline = 'middle';
+    c.textAlign = 'right';
+    for (const t of o.yt) {
+      const y = Math.round(this.Y(t)) + 0.5;
+      c.beginPath(); c.moveTo(p.l, y); c.lineTo(this.W - p.r, y); c.stroke();
+      c.fillText(o.yfmt ? o.yfmt(t) : String(t), p.l - 6, y);
+    }
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (const t of o.xt) {
+      const x = Math.round(this.X(t)) + 0.5;
+      c.beginPath(); c.moveTo(x, p.t); c.lineTo(x, this.H - p.b); c.stroke();
+      c.fillText(o.xfmt ? o.xfmt(t) : String(t), x, this.H - p.b + 6);
+    }
+    c.strokeStyle = pal.axis; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(p.l + 0.5, p.t); c.lineTo(p.l + 0.5, this.H - p.b + 0.5); c.lineTo(this.W - p.r, this.H - p.b + 0.5); c.stroke();
+    c.font = '600 11.5px Inter, system-ui, sans-serif'; c.fillStyle = pal.axis;
+    if (o.xl) { c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(o.xl, p.l + (this.W - p.l - p.r) / 2, this.H - 2); }
+    if (o.yl) { c.save(); c.translate(12, p.t + (this.H - p.t - p.b) / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.yl, 0, 0); c.restore(); }
+    c.restore();
+  }
+  /** Stroke y = b0 + b1 x across the plot area. */
+  line(b0, b1, color, w, dash, x0, x1) {
+    if (!Number.isFinite(b0) || !Number.isFinite(b1)) return;
+    const c = this.c, d = this.dom, p = this.pad;
+    const xa = x0 != null ? x0 : d.x0, xb = x1 != null ? x1 : d.x1;
+    c.save(); c.beginPath(); c.rect(p.l, p.t - 4, this.W - p.l - p.r + 4, this.H - p.t - p.b + 8); c.clip();
+    c.strokeStyle = color; c.lineWidth = w; c.lineCap = 'round'; if (dash) c.setLineDash(dash);
+    c.beginPath(); c.moveTo(this.X(xa), this.Y(b0 + b1 * xa)); c.lineTo(this.X(xb), this.Y(b0 + b1 * xb)); c.stroke();
+    c.restore();
+  }
+  dot(x, y, r, fill, stroke, shape) {
+    const c = this.c, px = this.X(x), py = this.Y(y);
+    c.save(); c.fillStyle = fill; c.strokeStyle = stroke || pal.canvas; c.lineWidth = 1.6;
+    c.beginPath();
+    if (shape === 'square') c.rect(px - r, py - r, 2 * r, 2 * r);
+    else if (shape === 'tri') { c.moveTo(px, py - r * 1.25); c.lineTo(px + r * 1.15, py + r * 0.85); c.lineTo(px - r * 1.15, py + r * 0.85); c.closePath(); }
+    else c.arc(px, py, r, 0, 6.2832);
+    c.fill(); c.stroke(); c.restore();
+  }
+  tag(text, x, y, color, align) {
+    const c = this.c;
+    c.save(); c.font = '600 11px Inter, system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = align || 'left';
+    const w = c.measureText(text).width, bx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    c.fillStyle = rgba(pal.canvas, 0.88); c.fillRect(bx - 4, y - 9, w + 8, 18);
+    c.fillStyle = color; c.fillText(text, x, y); c.restore();
+  }
+}
+
+const levelNames = { 1: 'Apuesta', 2: 'Prevalencia', 3: '2.º test' };
+const cv = $('#cv'), cv2 = $('#cv2');
+const P1 = new Plot(cv, { l: 0, r: 0, t: 0, b: 0 });
+const P2 = new Plot(cv2, { l: 0, r: 0, t: 0, b: 0 });
+
+/* ================= Shell: HUD, toast, tabs, progress ================= */
+const hudEl = $('#hud'), toastEl = $('#toast'), panel = $('#panel'), capEl = $('#caption'), srEl = $('#sr');
+let toastTimer = 0, tmo = [];
+function later(fn, ms) { const id = setTimeout(fn, ms); tmo.push(id); return id; }
+function clearLater() { tmo.forEach(clearTimeout); tmo = []; }
+function toast(msg, kind = '') {
+  toastEl.textContent = msg; toastEl.className = 'toast show ' + kind;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.className = 'toast'; }, 4200);
+}
+const say = msg => { srEl.textContent = ''; setTimeout(() => { srEl.textContent = msg; }, 30); };
+const setHud = items => { hudEl.innerHTML = items.map(s => `<span>${s}</span>`).join(''); };
+const setCap = t => { capEl.textContent = t; };
+const setLabel = t => { cv.setAttribute('aria-label', t); };
+function award(n, s) {
+  const st = store.get('stars', {});
+  if (!(st[n] >= s)) { st[n] = s; store.set('stars', st); }
+  renderTabs();
+}
+let cur = null, curN = 1;
+function renderTabs() {
+  const st = store.get('stars', {});
+  $('#tabs').innerHTML = [1, 2, 3].map(n => `
+    <button type="button" data-l="${n}" ${n === curN ? 'aria-current="true"' : ''} aria-label="Nivel ${n}: ${levelNames[n]}, ${st[n] || 0} de 3 estrellas">
+      <span class="lv">N${n} · ${levelNames[n]}</span><span class="st" aria-hidden="true">${starStr(st[n] || 0)}</span>
+    </button>`).join('');
+  $('#tabs').querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => goLevel(+b.dataset.l)));
+}
+let anim = 0;
+function runAnim(ms, step, done) {
+  cancelAnimationFrame(anim);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { step(1); if (done) done(); return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const k = clamp((now - t0) / ms, 0, 1);
+    step(k);
+    if (k < 1) anim = requestAnimationFrame(tick); else if (done) done();
+  };
+  anim = requestAnimationFrame(tick);
+}
+function render() { if (cur) cur.draw(); }
+function setBox2(on) {
+  $('#box2').hidden = !on; $('#box1').classList.toggle('wide', !!on);
+  P1.fit(); if (on) P2.fit();
+}
+function goLevel(n, fromHash) {
+  cancelAnimationFrame(anim); clearLater();
+  if (cur && cur.leave) cur.leave();
+  curN = n; cur = levels[n]; store.set('last', n);
+  if (!fromHash) { try { history.replaceState(null, '', '#n' + n); } catch (e) { /* ignore */ } }
+  clearTimeout(toastTimer); toastEl.className = 'toast';
+  setBox2(false);
+  renderTabs();
+  cur.enter();
+}
+const hashLevel = () => { const m = /^#n([123])$/.exec(location.hash); return m ? +m[1] : 0; };
+window.addEventListener('hashchange', () => { const n = hashLevel(); if (n && n !== curN) goLevel(n, true); });
+
+
+/* ================= Domain (illustrative, fictional) ================= */
+const N = 1000, COLS = 40, ROWS = 25;
+const PREV = 0.02, SENS = 0.95, SPEC = 0.90;
+const KIND_NAMES = ['VP', 'FN', 'FP', 'VN'];
+function counts(prev, sens, spec) {
+  const nD = Math.round(N * prev), vp = Math.round(nD * sens), fn = nD - vp;
+  const nS = N - nD, fp = Math.round(nS * (1 - spec)), vn = nS - fp;
+  return { nD, nS, vp, fn, fp, vn };
+}
+const ppv = (prev, sens, spec) => { const a = prev * sens, b = (1 - prev) * (1 - spec); return a + b > 0 ? a / (a + b) : NaN; };
+const BASE = counts(PREV, SENS, SPEC);          // 19 / 1 / 98 / 882
+const TRUTH = BASE.vp / (BASE.vp + BASE.fp);   // 19 / 117
+
+const SCATTER = (() => {
+  const r = mulberry32(7), a = Array.from({ length: N }, (_, i) => i);
+  for (let i = N - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return Int16Array.from(a);
+})();
+function groupArray(c) {
+  const g = new Uint8Array(N), b = [c.vp, c.vp + c.fn, c.vp + c.fn + c.fp];
+  for (let i = 0; i < N; i++) g[i] = i < b[0] ? 0 : i < b[1] ? 1 : i < b[2] ? 2 : 3;
+  return g;
+}
+/** Slot of each cell when groups are laid out in `order` (row-major over the 40x25 grid). */
+function slotsFor(order, c) {
+  const sz = [c.vp, c.fn, c.fp, c.vn], start = [0, c.vp, c.vp + c.fn, c.vp + c.fn + c.fp], off = [];
+  let acc = 0; for (const g of order) { off[g] = acc; acc += sz[g]; }
+  const out = new Int16Array(N);
+  for (let g = 0; g < 4; g++) for (let i = 0; i < sz[g]; i++) out[start[g] + i] = off[g] + i;
+  return out;
+}
+const ORD_A = [0, 1, 2, 3], ORD_B = [0, 2, 1, 3];
+
+function gridGeom(P) {
+  const m = 8, pitch = Math.max(3, Math.min((P.W - 2 * m) / COLS, (P.H - 2 * m) / ROWS));
+  return { pitch, x0: (P.W - pitch * COLS) / 2, y0: (P.H - pitch * ROWS) / 2 };
+}
+function drawMark(c, kind, x, y, r) {
+  c.beginPath();
+  if (kind === 'fp') { c.fillStyle = pal.coral; c.fillRect(x - r * 0.95, y - r * 0.95, r * 1.9, r * 1.9); return; }
+  if (kind === 'fn') { c.strokeStyle = pal.amber; c.lineWidth = Math.max(1.2, r * 0.38); c.arc(x, y, r * 0.85, 0, 6.2832); c.stroke(); return; }
+  if (kind === 'vp') { c.fillStyle = pal.em; c.arc(x, y, r, 0, 6.2832); c.fill(); return; }
+  if (kind === 'fail') { c.fillStyle = pal.amber; c.arc(x, y, r, 0, 6.2832); c.fill(); return; }
+  if (kind === 'vn') { c.fillStyle = rgba(pal.muted, 0.6); c.arc(x, y, r * 0.5, 0, 6.2832); c.fill(); return; }
+  c.fillStyle = rgba(pal.muted, 0.75); c.arc(x, y, r * 0.72, 0, 6.2832); c.fill();
+}
+/** Draw all 1.000 cells, interpolating from slots `from` to slots `to` by k. kinds[g] = mark of group g; dim(g) = faded. */
+function drawGrid(P, grp, from, to, k, kinds, dim) {
+  const c = P.c, g = gridGeom(P), r = g.pitch * 0.36;
+  const xy = (s, o) => [g.x0 + ((s % COLS) + 0.5) * g.pitch, g.y0 + (Math.floor(s / COLS) + 0.5) * g.pitch][o];
+  for (let pass = 0; pass < 2; pass++) {
+    c.save(); c.globalAlpha = pass === 0 ? 0.13 : 1;
+    for (let id = 0; id < N; id++) {
+      const gi = grp[id], isDim = dim ? dim(gi) : false;
+      if ((pass === 0) !== isDim) continue;
+      const a = from[id], b = to[id];
+      drawMark(c, kinds[gi], lerp(xy(a, 0), xy(b, 0), k), lerp(xy(a, 1), xy(b, 1), k), r);
+    }
+    c.restore();
+  }
+  return g;
+}
+const sym = (kind, label) => {
+  const m = { vp: ['●', 'em'], fp: ['■', 'coral'], fn: ['○', 'amber'], vn: ['·', 'muted'], fail: ['●', 'amber'], n: ['●', 'muted'] }[kind];
+  return `<i class="legend-sym" style="font-style:normal;color:${pal[m[1]]}">${m[0]}</i> ${label}`;
+};
+
+/* ================= Level 1 · ¿Cuánto apostás? ================= */
+const L1 = {
+  n: 1, phase: 'predict', pred: null, touched: false, step: 0, reached: 0, practice: false, k: 1,
+  grp: groupArray(BASE),
+  slotsAt(s) { return s === 0 ? SCATTER : s <= 2 ? slotsFor(ORD_A, BASE) : slotsFor(ORD_B, BASE); },
+  enter() {
+    P1.dom = { x0: 0, x1: 1, y0: 0, y1: 1 };
+    this.phase = 'predict'; this.pred = 50; this.touched = false; this.step = 0; this.reached = 0; this.k = 1;
+    this.practice = !!store.get('l1', { done: false }).done;
+    this.from = this.to = SCATTER;
+    this.renderPredict(); this.draw();
+  },
+  renderPredict() {
+    const t = this;
+    panel.innerHTML = `
+      <h2>Nivel 1 · ¿Cuánto apostás?</h2>
+      <p class="story">Control de calidad ficticio: un test rápido se aplica a una muestra de <b>1.000 unidades</b>. En esta línea el <b>2${PCT}</b> de las unidades tiene la falla. El test detecta la falla en el <b>95${PCT}</b> de las unidades defectuosas (sensibilidad) y da negativo en el <b>90${PCT}</b> de las sanas (especificidad).</p>
+      <p class="story">Una unidad cualquiera da <b>POSITIVO</b>. Antes de contar nada, comprometete con una cifra.</p>
+      <div class="ctrl"><label for="pred">De las unidades que dan positivo, ¿qué porcentaje tiene la falla de verdad? <output id="op">—</output></label>
+        <input type="range" id="pred" min="0" max="100" step="1" value="50" aria-describedby="predHint"></div>
+      <div class="row"><button class="btn primary" id="commit" type="button" disabled>Confirmar mi apuesta y empezar a contar</button></div>
+      <p class="hint" id="predHint">Movés el control para elegir tu apuesta. Hasta confirmarla, la grilla no revela nada.</p>
+      ${t.practice ? '<p class="hint"><b>Modo práctica:</b> ya completaste este nivel, así que esta vuelta no cambia tus estrellas.</p>' : ''}`;
+    const s = $('#pred'), touch = () => { t.touched = true; $('#commit').disabled = false; t.pred = +s.value; $('#op').textContent = t.pred + PCT; s.setAttribute('aria-valuetext', t.pred + ' por ciento'); };
+    s.addEventListener('input', touch); s.addEventListener('change', touch);
+    s.addEventListener('pointerdown', () => { setTimeout(touch, 0); }); s.addEventListener('keydown', () => { setTimeout(touch, 0); });
+    $('#commit').addEventListener('click', () => { t.phase = 'steps'; t.step = 0; t.reached = 0; t.renderSteps(); t.draw(); say(`Apuesta confirmada: ${t.pred} por ciento.`); $('#stepbtn1').focus(); });
+  },
+  stepLabels: [
+    'Separar reales (<b>20</b> con falla vs. <b>980</b> sanos)',
+    'Aplicar el test (<b>19</b> VP + <b>1</b> FN; <b>98</b> FP + <b>882</b> VN)',
+    'Aislar solo los positivos (<b>19 + 98 = 117</b>)',
+    'Contar verdaderos sobre positivos (<b>19 / 117 = 16,2 %</b>)'
+  ],
+  renderSteps() {
+    const t = this;
+    panel.innerHTML = `
+      <h2>Nivel 1 · Contá con la grilla</h2>
+      <p class="story">Tu apuesta quedó guardada: <b>${t.pred}${PCT}</b>. Ahora seguí los cuatro pasos en orden y mirá cómo se reacomodan las 1.000 unidades.</p>
+      <div class="steps" id="steps">${[1, 2, 3, 4].map(i => `<button type="button" class="btn stepbtn" id="stepbtn${i}" data-s="${i}"><span class="n">${i}</span><span>${t.stepLabels[i - 1].replace(/ %/g, PCT)}</span></button>`).join('')}</div>
+      <div id="stepInfo" aria-live="polite"></div>
+      <div id="result"></div>`;
+    panel.querySelectorAll('.stepbtn').forEach(b => b.addEventListener('click', () => t.goStep(+b.dataset.s)));
+    t.syncSteps();
+  },
+  syncSteps() {
+    panel.querySelectorAll('.stepbtn').forEach(b => {
+      const i = +b.dataset.s;
+      b.disabled = i > this.reached + 1;
+      b.classList.toggle('done', i <= this.reached);
+      if (i === this.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+  },
+  info: [
+    null,
+    () => `<div class="card"><h3>Paso 1 · Los reales</h3><p>De 1.000 unidades, el 2${PCT} tiene la falla: <b>20</b>. Las otras <b>980</b> están sanas.</p><div class="formula">20 = 1.000 × 0,02 · 980 = 1.000 − 20</div></div>`,
+    () => `<div class="card"><h3>Paso 2 · Aplicar el test</h3><p>De las <b>20</b> con falla, el test acierta al 95${PCT}: <b>19 VP</b> (verdaderos positivos) y <b>1 FN</b>. De las <b>980</b> sanas, acusa por error al 10${PCT}: <b>98 FP</b> (falsos positivos); las otras <b>882 VN</b>.</p><div class="formula">19 = 20 × 0,95 · 98 = 980 × 0,10</div></div>`,
+    () => `<div class="card"><h3>Paso 3 · Solo los positivos</h3><p>Quien lee «POSITIVO» únicamente ve los casos que el test marcó: <b>19</b> reales y <b>98</b> falsas alarmas. Los negativos ya no cuentan para la pregunta.</p><div class="formula">19 + 98 = 117 positivos</div></div>`,
+    () => ''
+  ],
+  goStep(s) {
+    const t = this; if (s > t.reached + 1) return;
+    const prev = t.step; t.step = s; t.reached = Math.max(t.reached, s);
+    t.from = t.slotsAt(prev); t.to = t.slotsAt(s);
+    $('#stepInfo').innerHTML = s < 4 ? t.info[s]() : '';
+    if (s < 4) $('#result').innerHTML = '';
+    t.syncSteps();
+    runAnim(prev === s ? 1 : 750, k => { t.k = k; t.draw(); }, () => { t.k = 1; });
+    say(['', 'Paso 1: 20 con falla y 980 sanas.', 'Paso 2: 19 verdaderos positivos, 1 falso negativo, 98 falsos positivos y 882 verdaderos negativos.', 'Paso 3: 117 positivos, 19 reales y 98 falsas alarmas.', 'Paso 4: 19 sobre 117 es 16,2 por ciento.'][s]);
+    if (s === 4) t.finish();
+  },
+  finish() {
+    const t = this, err = Math.abs(t.pred - TRUTH * 100);
+    const stars = err <= 5 ? 3 : err <= 20 ? 2 : 1;
+    if (!t.practice) { award(1, stars); store.set('l1', { done: true, pred: t.pred }); }
+    const verdict = err <= 5 ? '¡Intuición afinada!' : t.pred > TRUTH * 100 ? 'Te dejaste impresionar por el 95 %.' : 'Desconfiaste más de lo necesario.';
+    $('#stepInfo').innerHTML = '';
+    $('#result').innerHTML = `
+      <div class="card" id="endCard">
+        <h3>Paso 4 · ${verdict.replace(/ %/g, PCT)}</h3>
+        <div class="bigp">19 / 117 = ${pc(TRUTH)}</div>
+        <div class="bar" role="img" aria-label="Valor real ${es(TRUTH * 100, 1)} por ciento; tu apuesta ${t.pred} por ciento"><span style="width:${TRUTH * 100}%"></span><i style="left:calc(${t.pred}% - 1px)"></i></div>
+        <p class="hint">Barra verde: el valor real. Marca ámbar: tu apuesta (${t.pred}${PCT}).</p>
+        ${t.practice ? '<p class="hint"><b>Modo práctica:</b> estrellas sin cambios.</p>' : `<div class="bigstars" aria-label="${stars} de 3 estrellas">${starStr(stars)}</div>`}
+        <p>Apostaste <b>${t.pred}${PCT}</b>; el valor es <b>${pc(TRUTH)}</b> (diferencia: ${es(err, 1)} puntos).</p>
+        <div class="formula">P(falla | +) = VP / (VP + FP)</div>
+        <details open><summary>¿Qué aprendiste?</summary>
+          <ul class="learned">
+            <li>Con prevalencia baja, la mayoría de los positivos son <b>falsas alarmas</b> aunque el test sea bueno.</li>
+            <li>Sensibilidad responde «si hay falla, ¿el test lo ve?»; lo que querías saber es «si da positivo, ¿hay falla?». No son lo mismo.</li>
+            <li>Contar con frecuencias naturales (1.000 unidades) evita errores que las probabilidades sueltas esconden.</li>
+          </ul>
+        </details>
+        <div class="row">
+          <button class="btn" type="button" id="again">Reintentar (práctica)</button>
+          <button class="btn primary" type="button" id="next">Nivel 2</button>
+        </div>
+      </div>`;
+    $('#again').addEventListener('click', () => t.enter());
+    $('#next').addEventListener('click', () => goLevel(2));
+    toast(`${starStr(stars)} · tu apuesta ${t.pred}${PCT} vs. ${pc(TRUTH)}`, stars === 3 ? 'good' : stars === 2 ? 'warn' : 'bad');
+    $('#endCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  },
+  draw() {
+    const P = P1; P.clear();
+    const s = this.phase === 'predict' ? 0 : this.step, k = ease(this.k);
+    const kinds = s === 0 ? ['n', 'n', 'n', 'n'] : s === 1 ? ['fail', 'fail', 'n', 'n'] : ['vp', 'fn', 'fp', 'vn'];
+    const g = drawGrid(P, this.grp, this.from, this.to, k, kinds, s >= 3 ? gi => gi === 1 || gi === 3 : null);
+    if (s === 4) {
+      const y = g.y0 + 3.9 * g.pitch;
+      P.tag('117 positivos · solo 19 son reales', P.W / 2, y, pal.ink, 'center');
+    }
+    const base = [`n = <b>1.000</b>`, `prevalencia <b>2${PCT}</b>`, `sens. <b>95${PCT}</b>`, `espec. <b>90${PCT}</b>`];
+    let hud = base, cap = 'Cada ícono es una unidad. Todavía no se sabe cuáles tienen falla ni cómo les va al test.';
+    if (s === 1) { hud = [sym('fail', 'con falla <b>20</b>'), sym('n', 'sanas <b>980</b>')]; cap = 'Se separan las unidades según la realidad: 20 con falla (ámbar) y 980 sanas.'; }
+    if (s === 2) { hud = [sym('vp', 'VP <b>19</b>'), sym('fn', 'FN <b>1</b>'), sym('fp', 'FP <b>98</b>'), sym('vn', 'VN <b>882</b>')]; cap = 'El test aplicado: círculo verde = verdadero positivo, cuadrado rojo = falso positivo, anillo = falso negativo, punto gris = verdadero negativo.'; }
+    if (s === 3) { hud = [sym('vp', 'VP <b>19</b>'), sym('fp', 'FP <b>98</b>'), `positivos <b>117</b>`]; cap = 'Se apartan solo los 117 positivos (los demás quedan tenues): son los únicos casos que importan al leer «positivo».'; }
+    if (s === 4) { hud = [sym('vp', 'VP <b>19</b>'), sym('fp', 'FP <b>98</b>'), `19 / 117 = <b class="ok">${pc(TRUTH)}</b>`]; cap = 'De cada 117 positivos, 19 son reales: algo más de 1 de cada 6.'; }
+    setHud(hud.map(h => h.replace(/ %/g, PCT))); setCap(cap); setLabel(cap);
+  }
+};
+
+/* ================= Level 2 · Mover la prevalencia ================= */
+function drawTree(Q, c, p, iso) {
+  Q.clear();
+  const x = Q.c, W = Q.W, H = Q.H, fs = clamp(W / 44, 9, 13.5), bh = clamp(H * 0.17, 22, 36);
+  const cx = [W * 0.125, W * 0.375, W * 0.625, W * 0.875], mx = [W * 0.25, W * 0.75];
+  const y0 = 6, y1 = H * 0.34, y2 = H * 0.62;
+  const box = (xc, y, w, text, color, alpha) => {
+    x.save(); x.globalAlpha = alpha; x.fillStyle = rgba(color, 0.18); x.strokeStyle = color; x.lineWidth = 1.6;
+    x.beginPath(); x.roundRect ? x.roundRect(xc - w / 2, y, w, bh, 7) : x.rect(xc - w / 2, y, w, bh); x.fill(); x.stroke();
+    x.fillStyle = pal.ink; x.font = `700 ${fs}px "JetBrains Mono", ui-monospace, monospace`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, xc, y + bh / 2); x.restore();
+  };
+  const edge = (xa, ya, xb, yb, label, alpha) => {
+    x.save(); x.globalAlpha = alpha; x.strokeStyle = pal.axis; x.lineWidth = 1.2; x.beginPath(); x.moveTo(xa, ya + bh); x.lineTo(xb, yb); x.stroke();
+    x.fillStyle = pal.axis; x.font = `600 ${fs - 1}px Inter, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const tx = (xa + xb) / 2 + (xb < xa ? -fs * 1.6 : fs * 1.6), ty = (ya + bh + yb) / 2;
+    x.fillStyle = rgba(pal.canvas, 0.85); const w = x.measureText(label).width; x.fillRect(tx - w / 2 - 2, ty - fs * 0.6, w + 4, fs * 1.2); x.fillStyle = pal.axis; x.fillText(label, tx, ty); x.restore();
+  };
+  const dimFN = iso ? 0.22 : 1;
+  edge(W / 2, y0, mx[0], y1, pc(p.prev, 1), 1); edge(W / 2, y0, mx[1], y1, pc(1 - p.prev, 1), 1);
+  edge(mx[0], y1, cx[0], y2, pc(p.sens, 0), 1); edge(mx[0], y1, cx[1], y2, pc(1 - p.sens, 0), dimFN);
+  edge(mx[1], y1, cx[2], y2, pc(1 - p.spec, 1), 1); edge(mx[1], y1, cx[3], y2, pc(p.spec, 1), dimFN);
+  box(W / 2, y0, Math.min(W * 0.34, 150), `1.000`, pal.axis, 1);
+  box(mx[0], y1, W * 0.34, `${fmtInt(c.nD)} con falla`, pal.amber, 1); box(mx[1], y1, W * 0.34, `${fmtInt(c.nS)} sanas`, pal.muted, 1);
+  const lw = W * 0.2;
+  box(cx[0], y2, lw, `VP ${c.vp}`, pal.em, 1); box(cx[1], y2, lw, `FN ${c.fn}`, pal.amber, dimFN);
+  box(cx[2], y2, lw, `FP ${fmtInt(c.fp)}`, pal.coral, 1); box(cx[3], y2, lw, `VN ${fmtInt(c.vn)}`, pal.muted, dimFN);
+  x.save(); x.fillStyle = pal.ink; x.font = `700 ${fs + 0.5}px Inter, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const val = ppv(p.prev, p.sens, p.spec);
+  x.fillText(`P(falla | +) = VP / (VP + FP) = ${c.vp} / ${c.vp + c.fp} ≈ ${pc(val)}`, W / 2, H - bh * 0.55); x.restore();
+}
+
+const L2 = {
+  n: 2, box2: true, p: { prev: 0.02, sens: 0.95, spec: 0.90 }, iso: false, from: null, to: null,
+  ach() { return store.get('l2', { mv: [], q1: false, q2: false }); },
+  saveAch(a) { store.set('l2', a); award(2, (a.mv.length >= 3 ? 1 : 0) + (a.q1 ? 1 : 0) + (a.q2 ? 1 : 0)); },
+  enter() {
+    setBox2(true);
+    this.p = { prev: 0.02, sens: 0.95, spec: 0.90 }; this.iso = false;
+    this.renderPanel(); this.update(true);
+  },
+  renderPanel() {
+    const t = this, a = this.ach();
+    const done = a.q1 && a.q2 && a.mv.length >= 3;
+    panel.innerHTML = `
+      <h2>Nivel 2 · Mover la prevalencia y probar la sensibilidad</h2>
+      <p class="story">Mismo control de calidad, pero ahora los tres números son tuyos. La grilla y el árbol de frecuencias (1.000 unidades) se actualizan juntos.</p>
+      <div class="ctrl"><label for="sPrev">Prevalencia <output id="oPrev"></output></label><input type="range" id="sPrev" min="0.5" max="50" step="0.5"></div>
+      <div class="ctrl"><label for="sSens">Sensibilidad <output id="oSens"></output></label><input type="range" id="sSens" min="70" max="99" step="1"></div>
+      <div class="ctrl"><label for="sSpec">Especificidad <output id="oSpec"></output></label><input type="range" id="sSpec" min="70" max="99.5" step="0.5"></div>
+      <label class="check"><input type="checkbox" id="iso"> Aislar solo los positivos</label>
+      <div class="row">
+        <button class="btn ghost" type="button" id="pre1">Valores del Nivel 1 (2 / 95 / 90)</button>
+        <button class="btn ghost" type="button" id="pre2">Base de la pregunta 2 (2 / 90 / 90)</button>
+      </div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><small>VP · verdaderos +</small><b id="cVP"></b></div>
+        <div class="stat"><small>FP · falsos +</small><b id="cFP"></b></div>
+        <div class="stat"><small>FN · falsos −</small><b id="cFN"></b></div>
+        <div class="stat"><small>VN · verdaderos −</small><b id="cVN"></b></div>
+        <div class="stat" style="grid-column:1 / -1"><small>P(falla | positivo)</small><b id="cPPV"></b><em id="cPPVd"></em></div>
+      </div>
+      <p class="hint">Las frecuencias se redondean a unidades enteras; el porcentaje usa los valores exactos.</p>
+      <div class="card" id="chal"></div>`;
+    $('#sPrev').addEventListener('input', e => t.setP('prev', +e.target.value / 100));
+    $('#sSens').addEventListener('input', e => t.setP('sens', +e.target.value / 100));
+    $('#sSpec').addEventListener('input', e => t.setP('spec', +e.target.value / 100));
+    $('#iso').addEventListener('change', e => { t.iso = e.target.checked; t.update(); });
+    $('#pre1').addEventListener('click', () => { t.p = { prev: 0.02, sens: 0.95, spec: 0.90 }; t.update(); });
+    $('#pre2').addEventListener('click', () => { t.p = { prev: 0.02, sens: 0.90, spec: 0.90 }; t.update(); });
+    this.renderChal(done);
+  },
+  renderChal() {
+    const t = this, a = this.ach(), n = (a.mv.length >= 3 ? 1 : 0) + (a.q1 ? 1 : 0) + (a.q2 ? 1 : 0);
+    const q1 = ['≈ 2' + PCT, '≈ 5' + PCT, '≈ 9,5' + PCT, '≈ 25' + PCT], q2 = ['Subir la sensibilidad de 90 a 99' + PCT, 'Subir la especificidad de 90 a 99' + PCT, 'Suben lo mismo'];
+    const box = $('#chal');
+    box.innerHTML = `
+      <h3>Tus tres desafíos</h3>
+      <ul class="checklist">
+        <li class="${a.mv.length >= 3 ? 'done' : ''}">Movés los tres controles al menos una vez (${a.mv.length}/3)</li>
+        <li class="${a.q1 ? 'done' : ''}">Umbral de prevalencia para superar el 50${PCT}</li>
+        <li class="${a.q2 ? 'done' : ''}">Qué mejora más: sensibilidad o especificidad</li>
+      </ul>
+      <div class="bigstars" aria-label="${n} de 3 estrellas" style="margin-top:6px">${starStr(n)}</div>
+      <fieldset class="opts" ${a.q1 ? 'disabled' : ''}><legend>1. Con sensibilidad 95${PCT} y especificidad 90${PCT}, ¿a partir de qué prevalencia P(falla | +) supera el 50${PCT}?</legend>
+        ${q1.map((o, i) => `<label><input type="radio" name="q1" value="${i}" ${a.q1 && i === 2 ? 'checked' : ''}> ${o}</label>`).join('')}
+        <button type="button" class="btn" id="chk1" ${a.q1 ? 'disabled' : ''}>Comprobar</button>
+      </fieldset>
+      <p class="fb" id="fb1" aria-live="polite"></p>
+      <fieldset class="opts" ${a.q2 ? 'disabled' : ''}><legend>2. Con prevalencia 2${PCT}, ¿qué sube más P(falla | +)?</legend>
+        ${q2.map((o, i) => `<label><input type="radio" name="q2" value="${i}" ${a.q2 && i === 1 ? 'checked' : ''}> ${o}</label>`).join('')}
+        <button type="button" class="btn" id="chk2" ${a.q2 ? 'disabled' : ''}>Comprobar</button>
+      </fieldset>
+      <p class="fb" id="fb2" aria-live="polite"></p>
+      ${a.q1 && a.q2 && a.mv.length >= 3 ? '<div class="row"><button class="btn primary" type="button" id="next">Nivel 3</button></div>' : ''}`;
+    if (a.q1) t.explain1(); if (a.q2) t.explain2();
+    $('#chk1').addEventListener('click', () => {
+      const v = (document.querySelector('input[name=q1]:checked') || {}).value;
+      if (v == null) { $('#fb1').className = 'fb warn'; $('#fb1').textContent = 'Elegí una opción.'; return; }
+      if (+v === 2) { const x = t.ach(); x.q1 = true; t.saveAch(x); t.renderChal(); toast('¡Correcto! Umbral encontrado.', 'good'); say('Correcto.'); }
+      else { $('#fb1').className = 'fb bad'; $('#fb1').textContent = 'No. Poné sensibilidad 95 y especificidad 90, subí la prevalencia y mirá cuándo VP supera a FP.'; }
+    });
+    $('#chk2').addEventListener('click', () => {
+      const v = (document.querySelector('input[name=q2]:checked') || {}).value;
+      if (v == null) { $('#fb2').className = 'fb warn'; $('#fb2').textContent = 'Elegí una opción.'; return; }
+      if (+v === 1) { const x = t.ach(); x.q2 = true; t.saveAch(x); t.renderChal(); toast('¡Correcto! Mirá los números.', 'good'); say('Correcto.'); }
+      else { $('#fb2').className = 'fb bad'; $('#fb2').textContent = 'No. Probalo con el botón «Base de la pregunta 2» y cambiá cada control por separado.'; }
+    });
+    const nx = $('#next'); if (nx) nx.addEventListener('click', () => goLevel(3));
+  },
+  explain1() {
+    const thr = (1 - 0.90) / (0.95 + 1 - 0.90);
+    const f = $('#fb1'); f.className = 'fb good';
+    f.innerHTML = `Umbral: P(falla | +) = 50${PCT} cuando VP = FP, o sea prevalencia × 0,95 = (1 − prevalencia) × 0,10 → prevalencia = 0,10 / 1,05 ≈ <b>${es(thr * 100, 1)}${PCT}</b>. Por encima, un positivo es más probable real que falso.`;
+  },
+  explain2() {
+    const b = ppv(0.02, 0.90, 0.90), s = ppv(0.02, 0.99, 0.90), e = ppv(0.02, 0.90, 0.99);
+    const f = $('#fb2'); f.className = 'fb good';
+    f.innerHTML = `Con 90 / 90: <b>${pc(b)}</b>. Sensibilidad 99${PCT}: ${pc(s)}. Especificidad 99${PCT}: <b>${pc(e)}</b>. Con pocos defectuosos, casi todos los positivos vienen de las sanas: bajar los falsos positivos pesa mucho más.`;
+  },
+  setP(key, v) {
+    this.p[key] = v;
+    const a = this.ach(); if (!a.mv.includes(key)) { a.mv.push(key); const was = a.mv.length; this.saveAch(a); if (was === 3) { this.renderChal(); toast('Los tres controles probados.', 'good'); } else this.renderChalLight(); }
+    this.update();
+  },
+  renderChalLight() { const a = this.ach(), li = $('#chal .checklist li'); if (li) { li.textContent = `Movés los tres controles al menos una vez (${a.mv.length}/3)`; } },
+  update(first) {
+    const p = this.p, c = counts(p.prev, p.sens, p.spec), v = ppv(p.prev, p.sens, p.spec);
+    this.c = c; this.grp = groupArray(c);
+    const sl = (id, val) => { const e = $('#' + id); if (e && +e.value !== val) e.value = val; };
+    sl('sPrev', p.prev * 100); sl('sSens', p.sens * 100); sl('sSpec', p.spec * 100);
+    const set = (id, txt) => { const e = $('#' + id); if (e) e.textContent = txt; };
+    set('oPrev', es(p.prev * 100, 1) + PCT); set('oSens', es(p.sens * 100, 0) + PCT); set('oSpec', es(p.spec * 100, 1) + PCT);
+    set('cVP', fmtInt(c.vp)); set('cFP', fmtInt(c.fp)); set('cFN', fmtInt(c.fn)); set('cVN', fmtInt(c.vn));
+    set('cPPV', pc(v)); set('cPPVd', `${c.vp} / (${c.vp} + ${fmtInt(c.fp)}) en la grilla`);
+    const ch = $('#iso'); if (ch) ch.checked = this.iso;
+    this.from = this.to = slotsFor(this.iso ? ORD_B : ORD_A, c);
+    this.draw();
+  },
+  draw() {
+    const P = P1, p = this.p, c = this.c || counts(p.prev, p.sens, p.spec); P.clear();
+    drawGrid(P, this.grp || groupArray(c), this.from || slotsFor(ORD_A, c), this.to || slotsFor(ORD_A, c), 1, ['vp', 'fn', 'fp', 'vn'], this.iso ? gi => gi === 1 || gi === 3 : null);
+    drawTree(P2, c, p, this.iso);
+    const v = ppv(p.prev, p.sens, p.spec);
+    setHud([sym('vp', `VP <b>${c.vp}</b>`), sym('fp', `FP <b>${fmtInt(c.fp)}</b>`), sym('fn', `FN <b>${c.fn}</b>`), sym('vn', `VN <b>${fmtInt(c.vn)}</b>`), `P(falla | +) <b>${pc(v)}</b>`]);
+    const cap = `Prevalencia ${pc(p.prev)}, sensibilidad ${pc(p.sens, 0)}, especificidad ${pc(p.spec)}: de ${c.vp + c.fp} positivos, ${c.vp} son reales (${pc(v)}).`;
+    setCap(cap); setLabel(cap);
+    cv2.setAttribute('aria-label', `Árbol de frecuencias: ${fmtInt(c.nD)} con falla (${c.vp} VP, ${c.fn} FN) y ${fmtInt(c.nS)} sanas (${fmtInt(c.fp)} FP, ${fmtInt(c.vn)} VN).`);
+  }
+};
+
+/* ================= Level 3 · El poder del segundo test ================= */
+const POOL_COLS = [13, 7, 6];
+const L3 = {
+  n: 3, step: 0, pick: null, k: 1,
+  ach() { return store.get('l3', { run: false, pred: false, indep: false }); },
+  saveAch(a) { store.set('l3', a); award(3, (a.run ? 1 : 0) + (a.pred ? 1 : 0) + (a.indep ? 1 : 0)); },
+  stages() {
+    // exact (expected) and rounded (icons) counts after 1, 2 and 3 positive tests
+    const out = []; let r = 20 * SENS, f = 980 * (1 - SPEC), rr = BASE.vp, ff = BASE.fp;
+    out.push({ r, f, rr, ff, post: r / (r + f) });
+    for (let i = 0; i < 2; i++) { r *= SENS; f *= 1 - SPEC; rr = Math.round(rr * SENS); ff = Math.round(ff * (1 - SPEC)); out.push({ r, f, rr, ff, post: r / (r + f) }); }
+    return out;
+  },
+  enter() {
+    this.S = this.stages(); this.step = 0; this.pick = null; this.k = 1; this.prevStep = 0;
+    this.renderPanel(); this.draw();
+  },
+  renderPanel() {
+    const t = this, a = this.ach(), S = this.S;
+    const opts = ['≈ 20' + PCT, '≈ 40' + PCT, '≈ 65' + PCT, '≈ 95' + PCT];
+    const labels = ['Partir de los 117 positivos del test 1', 'Aplicar el segundo test (independiente)', 'Aplicar un tercer test'];
+    const n = (a.run ? 1 : 0) + (a.pred ? 1 : 0) + (a.indep ? 1 : 0);
+    panel.innerHTML = `
+      <h2>Nivel 3 · El poder del segundo test en serie</h2>
+      <p class="story">Tomá los <b>117 positivos</b> del Nivel 1: con ellos, la probabilidad previa de falla ya es ${pc(S[0].post)}. Repetí un test <b>independiente</b> (misma sensibilidad y especificidad) solo sobre esos casos. El posterior del test anterior se vuelve el previo del siguiente.</p>
+      <div class="steps">
+        ${labels.map((l, i) => `<button type="button" class="btn stepbtn" id="s3b${i + 1}" data-s="${i + 1}"><span class="n">${i + 1}</span><span>${l}</span></button>`).join('')}
+      </div>
+      <fieldset class="opts" id="predBox" hidden><legend>Antes del segundo test: un segundo positivo seguido, ¿cuánto vale P(falla | + y +)?</legend>
+        <div class="seg" role="group" aria-label="Tu predicción">${opts.map((o, i) => `<button type="button" data-p="${i}" aria-pressed="false">${o}</button>`).join('')}</div>
+      </fieldset>
+      <div id="s3info" aria-live="polite"></div>
+      <div class="card" id="s3prog">
+        <h3>Tus tres desafíos</h3>
+        <ul class="checklist">
+          <li class="${a.run ? 'done' : ''}">Recorrer los tres tests en serie</li>
+          <li class="${a.pred ? 'done' : ''}">Predecir el posterior tras el segundo test</li>
+          <li class="${a.indep ? 'done' : ''}">Explicar el supuesto clave de la serie</li>
+        </ul>
+        <div class="bigstars" aria-label="${n} de 3 estrellas">${starStr(n)}</div>
+        <div id="indepBox"></div>
+      </div>`;
+    panel.querySelectorAll('.stepbtn').forEach(b => b.addEventListener('click', () => t.goStep(+b.dataset.s)));
+    panel.querySelectorAll('#predBox [data-p]').forEach(b => b.addEventListener('click', () => {
+      t.pick = +b.dataset.p;
+      panel.querySelectorAll('#predBox [data-p]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      t.syncSteps();
+    }));
+    this.syncSteps(); this.renderIndep();
+  },
+  syncSteps() {
+    const t = this, pb = $('#predBox');
+    if (pb) pb.hidden = !(t.step === 1 && t.pick == null) && !(t.step === 1);
+    panel.querySelectorAll('.stepbtn').forEach(b => {
+      const i = +b.dataset.s;
+      let en = i === 1 || i <= t.step + 1;
+      if (i === 2 && t.step < 2 && t.pick == null) en = false;
+      if (i === 2 && t.step >= 2) en = true;
+      b.disabled = !en;
+      b.classList.toggle('done', i <= t.step);
+      if (i === t.step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    if (pb && t.step >= 2) pb.hidden = true;
+  },
+  goStep(s) {
+    const t = this, S = this.S; t.prevStep = t.step; t.step = s;
+    const a = t.ach();
+    if (s === 2 && t.pick != null && !a.pred) {
+      if (t.pick === 2) { a.pred = true; toast('¡Buena predicción! ≈ 65 %.', 'good'); } else toast('Tu predicción no acertó; mirá cómo se arma el número.', 'warn');
+    }
+    if (s === 3 && !a.run) a.run = true;
+    t.saveAch(a);
+    const msgs = [null,
+      () => `<div class="card"><h3>Test 1 · El punto de partida</h3><p>Entre los <b>117</b> positivos hay <b>19</b> reales y <b>98</b> falsas alarmas.</p><div class="formula">19 / 117 = ${pc(S[0].post)}</div></div>`,
+      () => `<div class="card"><h3>Test 2 · Casi todas las falsas alarmas desaparecen y casi todos los reales se quedan</h3><p>Los <b>19</b> reales dan + otra vez con 95${PCT} (≈ ${es(S[1].r, 2)}); las <b>98</b> falsas alarmas solo con 10${PCT} (≈ ${es(S[1].f, 2)}).</p><div class="formula">${es(S[1].r, 2)} / (${es(S[1].r, 2)} + ${es(S[1].f, 2)}) = ${pc(S[1].post)}</div></div>`,
+      () => `<div class="card"><h3>Test 3 · De nuevo</h3><p>Sobre los positivos que quedan, un tercer + lleva el posterior a:</p><div class="formula">${es(S[2].r, 2)} / (${es(S[2].r, 2)} + ${es(S[2].f, 2)}) = ${pc(S[2].post)}</div><p class="hint">Los íconos muestran frecuencias redondeadas (${S[1].rr} + ${S[1].ff} tras el test 2; ${S[2].rr} + ${S[2].ff} tras el 3); el porcentaje usa los valores esperados exactos.</p></div>`
+    ];
+    $('#s3info').innerHTML = msgs[s]().replace(/ %/g, PCT);
+    t.syncSteps(); t.renderProgOnly();
+    runAnim(700, k => { t.k = k; t.draw(); }, () => { t.k = 1; });
+    say(`Tras ${s} ${s === 1 ? 'test' : 'tests'} positivos, la probabilidad de falla es ${es(S[s - 1].post * 100, 1)} por ciento.`);
+  },
+  renderProgOnly() {
+    const a = this.ach(), n = (a.run ? 1 : 0) + (a.pred ? 1 : 0) + (a.indep ? 1 : 0), box = $('#s3prog');
+    const lis = box.querySelectorAll('.checklist li');
+    [a.run, a.pred, a.indep].forEach((v, i) => lis[i].classList.toggle('done', !!v));
+    const bs = box.querySelector('.bigstars'); bs.textContent = starStr(n); bs.setAttribute('aria-label', `${n} de 3 estrellas`);
+    this.renderIndep();
+  },
+  renderIndep() {
+    const t = this, a = this.ach(), box = $('#indepBox'); if (!box) return;
+    if (t.step < 3) { box.innerHTML = '<p class="hint">Al terminar los tres tests se habilita una pregunta final.</p>'; return; }
+    const o = ['Que cada test se equivoque de forma independiente de los otros, dado el estado real de la unidad', 'Que el segundo test sea más barato que el primero', 'Que la prevalencia sea mayor al 50' + PCT];
+    box.innerHTML = `
+      <fieldset class="opts" ${a.indep ? 'disabled' : ''}><legend>¿Qué supuesto permite multiplicar así los tests?</legend>
+        ${o.map((x, i) => `<label><input type="radio" name="ind" value="${i}" ${a.indep && i === 0 ? 'checked' : ''}> ${x}</label>`).join('')}
+        <button type="button" class="btn" id="chkInd" ${a.indep ? 'disabled' : ''}>Comprobar</button>
+      </fieldset>
+      <p class="fb" id="fbInd" aria-live="polite">${a.indep ? 'Si el segundo test repite el mismo error sistemático (mismo reactivo, misma contaminación), los falsos positivos se repiten juntos y el posterior no sube tanto.' : ''}</p>`;
+    if (a.indep) $('#fbInd').className = 'fb good';
+    const b = $('#chkInd');
+    if (b) b.addEventListener('click', () => {
+      const v = (document.querySelector('input[name=ind]:checked') || {}).value, f = $('#fbInd');
+      if (v == null) { f.className = 'fb warn'; f.textContent = 'Elegí una opción.'; return; }
+      if (+v === 0) { const x = t.ach(); x.indep = true; t.saveAch(x); t.renderProgOnly(); toast('¡Correcto!', 'good'); } else { f.className = 'fb bad'; f.textContent = 'No. Pensá qué pasaría si el segundo test cometiera exactamente los mismos errores que el primero.'; }
+    });
+  },
+  draw() {
+    const P = P1, S = this.S || this.stages(), c = P.c, s = this.step, k = ease(this.k); P.clear();
+    const m = 10, units = POOL_COLS[0] + POOL_COLS[1] + POOL_COLS[2] + 4;
+    const pitch = Math.max(5, Math.min((P.W - 2 * m) / units, (P.H - 2 * m - 86) / 9));
+    const x0 = (P.W - pitch * units) / 2, y0 = m + 14;
+    const pools = [
+      { col: x0, cols: POOL_COLS[0], r: S[0].rr, f: S[0].ff, show: 1 },
+      { col: x0 + pitch * (POOL_COLS[0] + 2), cols: POOL_COLS[1], r: S[1].rr, f: S[1].ff, show: 2 },
+      { col: x0 + pitch * (POOL_COLS[0] + POOL_COLS[1] + 4), cols: POOL_COLS[2], r: S[2].rr, f: S[2].ff, show: 3 }
+    ];
+    const radius = pitch * 0.36;
+    // pool 1 also shows who disappears when the next tests are applied
+    pools.forEach((pl, pi) => {
+      const total = pl.r + pl.f, rows = Math.ceil(total / pl.cols);
+      const visible = pi === 0 ? true : s >= pl.show;
+      const appear = pi === 0 ? 1 : (s === pl.show ? k : (s > pl.show ? 1 : 0));
+      if (!visible && appear <= 0) return;
+      c.save(); c.globalAlpha = appear;
+      c.fillStyle = pal.axis; c.font = '600 11px Inter, system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      c.fillText(`Test ${pi + 1}: ${total}`, pl.col, y0 - 6);
+      for (let i = 0; i < total; i++) {
+        const real = i < pl.r, cx = pl.col + ((i % pl.cols) + 0.5) * pitch, cy = y0 + (Math.floor(i / pl.cols) + 0.5) * pitch;
+        // later tests drop some of the earlier cells: dim pool-1/pool-2 cells that don't survive
+        let dim = false;
+        if (pi === 0 && s >= 2) dim = !(real ? i < S[1].rr : (i - pl.r) < S[1].ff);
+        if (pi === 1 && s >= 3) dim = !(real ? i < S[2].rr : (i - pl.r) < S[2].ff);
+        c.save(); c.globalAlpha = appear * (dim ? lerp(1, 0.14, s === pl.show + 1 ? k : 1) : 1);
+        if (pi === 0 && s === 0) drawMark(c, 'n', cx, cy, radius); else drawMark(c, real ? 'vp' : 'fp', cx, cy, radius);
+        c.restore();
+      }
+      c.restore();
+    });
+    // posterior bars
+    const by = y0 + pitch * 9 + 18, bw = P.W - 2 * m - 90, bh = 15;
+    const labels = ['tras test 1', 'tras test 2', 'tras test 3'];
+    for (let i = 0; i < 3; i++) {
+      const y = by + i * (bh + 8), vis = i < s ? 1 : i === s - 1 ? 1 : 0, on = s > i;
+      const a = on ? (s === i + 1 ? k : 1) : 0.28;
+      c.save(); c.globalAlpha = a;
+      c.fillStyle = pal.axis; c.font = '600 11px Inter, system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(labels[i], m, y + bh / 2);
+      c.fillStyle = pal.grid; c.fillRect(m + 78, y, bw, bh);
+      if (on) { c.fillStyle = pal.em; c.fillRect(m + 78, y, bw * S[i].post * (s === i + 1 ? k : 1), bh); c.fillStyle = pal.ink; c.font = '700 11px "JetBrains Mono", monospace'; c.fillText(pc(S[i].post), m + 82, y + bh / 2); }
+      c.restore();
+    }
+    const vals = s === 0 ? ['n = <b>117</b> positivos del test 1'] : [sym('vp', 'real'), sym('fp', 'falsa alarma'), `P(falla) <b class="ok">${pc(S[Math.max(0, s - 1)].post)}</b>`];
+    setHud(vals.map(h => h.replace(/ %/g, PCT)));
+    const cap = s === 0 ? 'Los 117 positivos del Nivel 1, todavía sin saber cuáles son reales.' : s === 1 ? 'Test 1: 19 reales (círculos verdes) y 98 falsas alarmas (cuadrados rojos).' : s === 2 ? `Test 2: sobreviven ${S[1].rr} reales y ${S[1].ff} falsas alarmas. P(falla) ${pc(S[1].post)}.` : `Test 3: sobreviven ${S[2].rr} reales y ${S[2].ff} falsa alarma. P(falla) ${pc(S[2].post)}.`;
+    setCap(cap); setLabel(cap);
+  }
+};
+
+
+/* ================= Wiring & boot ================= */
+const levels = { 1: L1, 2: L2, 3: L3 };
+cv.addEventListener('keydown', e => { if (cur && cur.key && cur.key(e)) e.preventDefault(); });
+const redrawAll = () => { P1.fit(); if (!$('#box2').hidden) P2.fit(); render(); };
+if (window.ResizeObserver) {
+  let raf = 0;
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redrawAll); });
+  ro.observe($('#box1')); ro.observe($('#box2'));
+} else window.addEventListener('resize', redrawAll);
+const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+const onTheme = () => { readPalette(); render(); };
+if (mqDark.addEventListener) mqDark.addEventListener('change', onTheme); else if (mqDark.addListener) mqDark.addListener(onTheme);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+$('#introGo').addEventListener('click', () => { $('#intro').hidden = true; store.set('seenIntro', true); const b = $('#tabs button[aria-current]'); if (b) b.focus({ preventScroll: true }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#intro').hidden) $('#introGo').click(); });
+$('#resetAll').addEventListener('click', () => {
+  if (!window.confirm('¿Borrar estrellas y progreso de este laboratorio?')) return;
+  store.clear(); goLevel(1); toast('Progreso borrado.', 'warn');
+});
+if (store.get('seenIntro', false)) $('#intro').hidden = true; else setTimeout(() => $('#introGo').focus(), 50);
+
+goLevel(hashLevel() || clamp(store.get('last', 1), 1, 3), !!hashLevel());
+
+</script>
+</body>
+</html>

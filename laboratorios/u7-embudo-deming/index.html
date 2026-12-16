@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Embudo de Deming: Tú contra el Ruido · Unidad 7</title>
+<meta name="description" content="Unidad 7 · Control estadístico de procesos: jugá a calibrar una envasadora, detectá a tiempo una causa especial y descubrí por qué una Fase I contaminada esconde el problema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EDEAE4;
+  --bg2: #F6F3EC;
+  --panel: #FAF8F5;
+  --panel-solid: #FFFFFF;
+  --chip: #F0EDE5;
+  --line: rgba(22, 26, 34, 0.16);
+  --text: #161A22;
+  --muted: #4A4F5C;
+  --em: #2F6B47;
+  --em-bright: #3E8E5F;
+  --em-soft: #E1F0E5;
+  --on-em: #FFFFFF;
+  --amber: #E0972E;
+  --amber-ink: #8A5A12;
+  --amber-soft: #FBEFD9;
+  --coral: #C2412D;
+  --coral-ink: #8E2B1C;
+  --coral-soft: #FBECE8;
+  --focus: #B35F00;
+  --shadow: 0 14px 40px rgba(22, 26, 34, 0.12);
+  /* canvas palette (hex only: parsed by JS) */
+  --c-canvas: #FCFAF6;
+  --c-grid: #E4E0D6;
+  --c-axis: #4A4F5C;
+  --c-ink: #161A22;
+  --c-em: #2F6B47;
+  --c-amber: #D9891A;
+  --c-coral: #C2412D;
+  --c-muted: #7B7F8A;
+  --radius: 16px;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1410;
+    --bg2: #14201A;
+    --panel: #15211B;
+    --panel-solid: #1A2A22;
+    --chip: #1D2D25;
+    --line: rgba(220, 235, 225, 0.17);
+    --text: #E8F0EA;
+    --muted: #A2B5A8;
+    --em: #63C78D;
+    --em-bright: #63C78D;
+    --em-soft: #1E3B2C;
+    --on-em: #06140C;
+    --amber: #F2B250;
+    --amber-ink: #F2B250;
+    --amber-soft: #3A2D12;
+    --coral: #FF8070;
+    --coral-ink: #FF9C8F;
+    --coral-soft: #3C201C;
+    --focus: #F2B250;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --c-canvas: #101A15;
+    --c-grid: #1F2E26;
+    --c-axis: #A2B5A8;
+    --c-ink: #E8F0EA;
+    --c-em: #63C78D;
+    --c-amber: #F2B250;
+    --c-coral: #FF8070;
+    --c-muted: #7F9487;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-ui);
+  background: radial-gradient(1200px 600px at 70% -10%, var(--bg2), var(--bg));
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.crumbs {
+  display: flex; flex-wrap: wrap; gap: 8px; max-width: 1280px; margin: 0 auto; padding: 12px 18px 0;
+}
+.crumbs a {
+  font-family: var(--font-mono); font-size: 0.8rem; text-decoration: none; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center;
+  background: var(--panel); transition: border-color .15s, color .15s;
+}
+.crumbs a:hover { border-color: var(--em); color: var(--em); }
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 18px 14px; max-width: 1280px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo {
+  width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center;
+  background: var(--em-soft); box-shadow: inset 0 0 0 1px var(--line);
+}
+.brand h1 { font-family: var(--font-display); font-size: clamp(1.15rem, 3.6vw, 1.7rem); margin: 0; letter-spacing: -0.01em; line-height: 1.15; }
+.brand p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.levels { display: flex; gap: 6px; flex-wrap: wrap; }
+.levels button {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 7px 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 92px; min-height: 48px; transition: transform .15s, border-color .15s;
+}
+.levels button:hover { transform: translateY(-1px); border-color: var(--em); }
+.levels button[aria-current="true"] { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.levels .lv { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.levels .st { font-size: 0.85rem; color: var(--amber-ink); letter-spacing: 1px; }
+
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px;
+  max-width: 1280px; margin: 0 auto; padding: 0 18px 18px;
+}
+@media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.stagecol { min-width: 0; }
+.stage {
+  position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+  background: var(--c-canvas); box-shadow: var(--shadow); min-width: 0;
+}
+.hud {
+  display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel); min-height: 52px; align-items: center;
+}
+.hud span {
+  background: var(--chip); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 10px; font-family: var(--font-mono); font-size: 0.78rem; white-space: nowrap;
+}
+.hud span b { font-weight: 700; }
+.hud .ok { color: var(--em); } .hud .warn { color: var(--amber-ink); } .hud .bad { color: var(--coral-ink); }
+.cvbox { position: relative; width: 100%; aspect-ratio: 16 / 10; }
+.cvbox.wide { aspect-ratio: 16 / 8.6; }
+.cvbox.small { aspect-ratio: 16 / 4.6; border-top: 1px dashed var(--line); }
+#cv:focus-visible { outline-offset: -4px; border-radius: 0; }
+.cvbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+#cv { cursor: default; }
+.toast {
+  position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 16px); opacity: 0; transition: all .25s;
+  background: var(--panel-solid); color: var(--text); border-radius: 12px; padding: 8px 14px; font-size: 0.88rem;
+  max-width: calc(100% - 20px); text-align: center; border: 2px solid var(--line); pointer-events: none; box-shadow: var(--shadow);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.good { border-color: var(--em-bright); }
+.toast.warn { border-color: var(--amber); }
+.toast.bad { border-color: var(--coral); }
+.caption { margin: 0; padding: 8px 12px 10px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); background: var(--panel); }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  align-self: start; min-width: 0;
+}
+.panel h2 { font-family: var(--font-display); font-size: 1.28rem; margin: 0 0 4px; line-height: 1.2; }
+.panel .story { color: var(--muted); margin: 0 0 12px; font-size: 0.92rem; }
+.panel h3 { font-family: var(--font-display); margin: 0 0 6px; font-size: 1.08rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+.stat small { display: block; color: var(--muted); font-size: 0.72rem; }
+.stat b { font-family: var(--font-mono); font-size: 1.02rem; overflow-wrap: anywhere; }
+.stat em { display: block; font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+.ctrl { margin: 10px 0; }
+.ctrl label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; gap: 8px; }
+.ctrl output { font-family: var(--font-mono); color: var(--amber-ink); }
+input[type=range] { width: 100%; accent-color: var(--em-bright); height: 30px; margin: 0; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--em-bright); flex: none; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.btn {
+  border: 1px solid var(--line); background: var(--chip); border-radius: 12px; padding: 10px 14px; cursor: pointer; font-weight: 600;
+  flex: 1 1 auto; min-height: 44px; transition: transform .12s, background .15s, border-color .15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--em); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: var(--em); color: var(--on-em); border-color: transparent; }
+.btn.ghost { background: transparent; }
+.hint { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+.card { border: 1px solid var(--line); background: var(--panel-solid); border-radius: 14px; padding: 14px; margin-top: 12px; animation: pop .35s ease; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.bigstars { font-size: 1.7rem; color: var(--amber); letter-spacing: 3px; line-height: 1.1; }
+.formula {
+  font-family: var(--font-mono); background: var(--chip); border: 1px dashed var(--em-bright); border-radius: 10px; padding: 8px 10px;
+  margin: 8px 0; text-align: center; font-size: 0.86rem; overflow-wrap: anywhere;
+}
+.learned { margin: 8px 0 0; padding-left: 18px; font-size: 0.9rem; }
+.learned li { margin: 4px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips button {
+  border: 1px solid var(--line); background: var(--chip); border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 40px;
+  font-size: 0.86rem; font-weight: 600; text-align: left;
+}
+.chips button[aria-pressed="true"] { border-color: var(--em); background: var(--em); color: var(--on-em); }
+.chips button .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c-muted); }
+.opts { border: 0; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.opts legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; padding: 0; }
+.opts label {
+  display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); background: var(--chip); border-radius: 12px;
+  padding: 10px 12px; cursor: pointer; min-height: 44px; font-size: 0.9rem;
+}
+.opts label:has(input:checked) { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.opts input { accent-color: var(--em-bright); margin-top: 3px; width: 18px; height: 18px; flex: none; }
+table.t { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-family: var(--font-mono); margin: 8px 0; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 5px 4px; text-align: right; }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+table.t th { color: var(--muted); font-weight: 600; font-size: 0.72rem; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.ok { color: var(--em); } .ko { color: var(--coral-ink); } .meh { color: var(--amber-ink); }
+.checklist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.88rem; }
+.checklist li { display: flex; gap: 8px; align-items: baseline; }
+.checklist li::before { content: "☐"; color: var(--muted); }
+.checklist li.done::before { content: "★"; color: var(--amber); }
+.checklist li.done { color: var(--em); font-weight: 600; }
+.mk { display: inline-block; width: 12px; text-align: center; font-size: 0.8rem; }
+details summary { cursor: pointer; font-weight: 600; margin-top: 10px; min-height: 28px; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(8, 14, 10, 0.72); display: grid; place-items: center; padding: 16px; z-index: 10;
+}
+.intro { max-width: 540px; background: var(--panel-solid); border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); max-height: 92vh; overflow: auto; }
+.intro h2 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.6rem; line-height: 1.15; }
+.intro p { color: var(--muted); }
+.intro ul { color: var(--muted); padding-left: 20px; }
+footer { max-width: 1280px; margin: 0 auto; padding: 4px 18px 28px; color: var(--muted); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+footer button { background: none; border: 0; text-decoration: underline; cursor: pointer; color: var(--muted); font-size: 0.8rem; min-height: 32px; padding: 0 4px; }
+@media (max-width: 520px) {
+  .cvbox, .cvbox.wide { aspect-ratio: 4 / 3.4; }
+  .cvbox.small { aspect-ratio: 16 / 8; }
+  .levels { width: 100%; }
+  .levels button { flex: 1 1 28%; min-width: 0; padding: 7px 8px; }
+  .levels .lv { font-size: 0.78rem; }
+  .toast { font-size: 0.8rem; padding: 6px 10px; }
+}
+@media (max-width: 420px) {
+  .crumbs, .top, .layout, footer { padding-left: 14px; padding-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.cvbox.small { aspect-ratio: 16 / 5.8; }
+.stepbtn { flex: 1 1 100%; width: 100%; display: flex; align-items: flex-start; gap: 8px; text-align: left; }
+.stepbtn .n { font-family: var(--font-mono); color: var(--amber-ink); flex: none; }
+.stepbtn[aria-current="step"] { border-color: var(--em); box-shadow: 0 0 0 1px var(--em) inset; background: var(--em-soft); }
+.stepbtn.done .n::after { content: " ✓"; color: var(--em); }
+.steps { display: grid; gap: 6px; margin: 10px 0; }
+.banner { border: 2px solid var(--coral); background: var(--coral-soft); border-radius: 14px; padding: 14px; margin-top: 12px; animation: pop .35s ease; }
+.banner h3 { color: var(--coral-ink); margin: 0 0 6px; font-size: 1.2rem; }
+.okbox { border: 2px solid var(--em-bright); background: var(--em-soft); border-radius: 14px; padding: 12px 14px; margin-top: 10px; animation: pop .35s ease; }
+.okbox h3 { margin: 0 0 4px; color: var(--em); }
+.bigp { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.bar { height: 14px; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); overflow: hidden; position: relative; margin: 6px 0; }
+.bar > span { display: block; height: 100%; background: var(--em-bright); }
+.bar > i { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--amber); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.seg button { border: 1px solid var(--line); background: var(--chip); border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 40px; font-size: 0.86rem; font-weight: 600; }
+.seg button[aria-pressed="true"] { border-color: var(--em); background: var(--em); color: var(--on-em); }
+.fieldlbl { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-top: 8px; }
+.fb { margin: 8px 0 0; font-size: 0.9rem; }
+.fb.good { color: var(--em); font-weight: 600; } .fb.bad { color: var(--coral-ink); font-weight: 600; } .fb.warn { color: var(--amber-ink); font-weight: 600; }
+.legend-sym { font-style: normal; font-weight: 700; }
+@media (max-width: 520px) { .cvbox.small { aspect-ratio: 16 / 9; } .levels .lv { white-space: normal; line-height: 1.15; } }
+
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Volver">
+  <a href="../../unidades/u7.html">&larr;&nbsp; Unidad 7: Control estadístico de procesos</a>
+  <a href="../../index.html">Inicio de Estadística</a>
+</nav>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 28 28"><line x1="2" y1="14" x2="26" y2="14" stroke="#2F6B47" stroke-width="2"/><line x1="2" y1="6" x2="26" y2="6" stroke="#C2412D" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="2" y1="22" x2="26" y2="22" stroke="#C2412D" stroke-width="1.6" stroke-dasharray="4 3"/><polyline points="3,15 8,11 13,17 18,12 23,9" fill="none" stroke="#161A22" stroke-width="1.8"/><circle cx="23" cy="9" r="2.6" fill="#E0972E"/><circle cx="8" cy="11" r="2" fill="#161A22"/><circle cx="13" cy="17" r="2" fill="#161A22"/><circle cx="18" cy="12" r="2" fill="#161A22"/></svg>
+    </div>
+    <div>
+      <h1>El Embudo de Deming: Tú contra el Ruido</h1>
+      <p>Unidad 7 · Control estadístico de procesos · Estadísticas y Exploración de Datos · ITEC</p>
+    </div>
+  </div>
+  <nav class="levels" id="tabs" aria-label="Niveles"></nav>
+</header>
+
+<main class="layout">
+  <section class="stagecol" aria-label="Escenario">
+    <div class="stage">
+      <div class="hud" id="hud" aria-hidden="true"></div>
+      <div class="cvbox" id="box1">
+        <canvas id="cv" role="img" tabindex="0" aria-label="Gráfico de control con la serie de lecturas, la línea central y los límites de control. Los valores equivalentes están en el panel lateral."></canvas>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="cvbox small" id="box2" hidden>
+        <canvas id="cv2" role="img" aria-label="Segundo gráfico de control: la comparación con el operario que no toca la perilla, o el resultado de la misma serie."></canvas>
+      </div>
+      <p class="caption" id="caption"></p>
+    </div>
+  </section>
+  <aside class="panel" id="panel"></aside>
+</main>
+
+<footer>
+  <span>Laboratorio educativo · Datos ilustrativos ficticios (no son de CuencaDatos). El progreso se guarda solo en este navegador.</span>
+  <button type="button" id="resetAll">Borrar mi progreso</button>
+</footer>
+<div class="sr" id="sr" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro">
+    <h2 id="introTitle">¿Calibrás o dejás correr?</h2>
+    <p>Cuando un proceso solo tiene ruido de causas comunes, reaccionar ante cada lectura alta o baja empeora las cosas. Y cuando aparece una causa especial de verdad, hay que verla a tiempo. Todo con datos ficticios de una envasadora y de una planta inventada.</p>
+    <ul>
+      <li><b>Nivel 1:</b> 20 turnos: tú contra un operario que nunca toca la perilla.</li>
+      <li><b>Nivel 2:</b> aparece una causa especial: frená ni antes ni tarde.</li>
+      <li><b>Nivel 3:</b> la trampa de calcular límites con datos contaminados.</li>
+    </ul>
+    <button class="btn primary" id="introGo" type="button">Empezar</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ================= Utilities ================= */
+/* ================= Utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+/** Spanish number format: decimal comma, true minus sign, never "-0,00". */
+function es(v, d = 2) {
+  if (!Number.isFinite(v)) return '—';
+  let s = v.toFixed(d);
+  if (parseFloat(s) === 0) s = (0).toFixed(d);
+  return s.replace('.', ',').replace('-', '−');
+}
+const sg = (v, d = 2) => (Number.isFinite(v) && parseFloat(v.toFixed(d)) > 0 ? '+' : '') + es(v, d);
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('estU7deming:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('estU7deming:' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+  clear() { try { Object.keys(localStorage).filter(k => k.startsWith('estU7deming:')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* ignore */ } }
+};
+function rgba(hex, a) {
+  const h = hex.replace('#', '');
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+}
+
+const PCT = '\u00a0%';
+const pc = (v, d = 1) => es(v * 100, d) + PCT;
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function gaussFrom(rnd) { let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283185307179586 * v); }
+const fmtInt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+
+/* ================= Canvas plumbing ================= */
+/* ================= Canvas plumbing ================= */
+const pal = {};
+function readPalette() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ['canvas', 'grid', 'axis', 'ink', 'em', 'amber', 'coral', 'muted']) pal[k] = cs.getPropertyValue('--c-' + k).trim() || '#888888';
+  pal.strata = [pal.coral, pal.amber, pal.em];
+}
+readPalette();
+
+class Plot {
+  constructor(cv, pad) {
+    this.cv = cv; this.c = cv.getContext('2d'); this.pad = pad; this.W = 300; this.H = 200;
+    this.dom = { x0: 0, x1: 1, y0: 0, y1: 1 };
+    this.fit();
+  }
+  fit() {
+    const r = this.cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    this.W = Math.max(160, r.width); this.H = Math.max(90, r.height);
+    this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.H * d);
+    this.c.setTransform(d, 0, 0, d, 0, 0);
+  }
+  get sx() { return (this.W - this.pad.l - this.pad.r) / (this.dom.x1 - this.dom.x0); }
+  get sy() { return (this.H - this.pad.t - this.pad.b) / (this.dom.y1 - this.dom.y0); }
+  X(x) { return this.pad.l + (x - this.dom.x0) * this.sx; }
+  Y(y) { return this.H - this.pad.b - (y - this.dom.y0) * this.sy; }
+  ix(px) { return this.dom.x0 + (px - this.pad.l) / this.sx; }
+  iy(py) { return this.dom.y0 + (this.H - this.pad.b - py) / this.sy; }
+  clear() { this.c.fillStyle = pal.canvas; this.c.fillRect(0, 0, this.W, this.H); }
+  axes(o) {
+    const c = this.c, p = this.pad;
+    c.save();
+    c.font = '11px "JetBrains Mono", ui-monospace, monospace'; c.lineWidth = 1;
+    c.strokeStyle = pal.grid; c.fillStyle = pal.axis; c.textBaseline = 'middle';
+    c.textAlign = 'right';
+    for (const t of o.yt) {
+      const y = Math.round(this.Y(t)) + 0.5;
+      c.beginPath(); c.moveTo(p.l, y); c.lineTo(this.W - p.r, y); c.stroke();
+      c.fillText(o.yfmt ? o.yfmt(t) : String(t), p.l - 6, y);
+    }
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    for (const t of o.xt) {
+      const x = Math.round(this.X(t)) + 0.5;
+      c.beginPath(); c.moveTo(x, p.t); c.lineTo(x, this.H - p.b); c.stroke();
+      c.fillText(o.xfmt ? o.xfmt(t) : String(t), x, this.H - p.b + 6);
+    }
+    c.strokeStyle = pal.axis; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(p.l + 0.5, p.t); c.lineTo(p.l + 0.5, this.H - p.b + 0.5); c.lineTo(this.W - p.r, this.H - p.b + 0.5); c.stroke();
+    c.font = '600 11.5px Inter, system-ui, sans-serif'; c.fillStyle = pal.axis;
+    if (o.xl) { c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(o.xl, p.l + (this.W - p.l - p.r) / 2, this.H - 2); }
+    if (o.yl) { c.save(); c.translate(12, p.t + (this.H - p.t - p.b) / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.yl, 0, 0); c.restore(); }
+    c.restore();
+  }
+  /** Stroke y = b0 + b1 x across the plot area. */
+  line(b0, b1, color, w, dash, x0, x1) {
+    if (!Number.isFinite(b0) || !Number.isFinite(b1)) return;
+    const c = this.c, d = this.dom, p = this.pad;
+    const xa = x0 != null ? x0 : d.x0, xb = x1 != null ? x1 : d.x1;
+    c.save(); c.beginPath(); c.rect(p.l, p.t - 4, this.W - p.l - p.r + 4, this.H - p.t - p.b + 8); c.clip();
+    c.strokeStyle = color; c.lineWidth = w; c.lineCap = 'round'; if (dash) c.setLineDash(dash);
+    c.beginPath(); c.moveTo(this.X(xa), this.Y(b0 + b1 * xa)); c.lineTo(this.X(xb), this.Y(b0 + b1 * xb)); c.stroke();
+    c.restore();
+  }
+  dot(x, y, r, fill, stroke, shape) {
+    const c = this.c, px = this.X(x), py = this.Y(y);
+    c.save(); c.fillStyle = fill; c.strokeStyle = stroke || pal.canvas; c.lineWidth = 1.6;
+    c.beginPath();
+    if (shape === 'square') c.rect(px - r, py - r, 2 * r, 2 * r);
+    else if (shape === 'tri') { c.moveTo(px, py - r * 1.25); c.lineTo(px + r * 1.15, py + r * 0.85); c.lineTo(px - r * 1.15, py + r * 0.85); c.closePath(); }
+    else c.arc(px, py, r, 0, 6.2832);
+    c.fill(); c.stroke(); c.restore();
+  }
+  tag(text, x, y, color, align) {
+    const c = this.c;
+    c.save(); c.font = '600 11px Inter, system-ui, sans-serif'; c.textBaseline = 'middle'; c.textAlign = align || 'left';
+    const w = c.measureText(text).width, bx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    c.fillStyle = rgba(pal.canvas, 0.88); c.fillRect(bx - 4, y - 9, w + 8, 18);
+    c.fillStyle = color; c.fillText(text, x, y); c.restore();
+  }
+}
+
+const levelNames = { 1: 'Embudo', 2: 'Causa especial', 3: 'Fase I' };
+const cv = $('#cv'), cv2 = $('#cv2');
+const P1 = new Plot(cv, { l: 50, r: 12, t: 12, b: 40 });
+const P2 = new Plot(cv2, { l: 50, r: 12, t: 10, b: 40 });
+
+/* ================= Shell: HUD, toast, tabs, progress ================= */
+const hudEl = $('#hud'), toastEl = $('#toast'), panel = $('#panel'), capEl = $('#caption'), srEl = $('#sr');
+let toastTimer = 0, tmo = [];
+function later(fn, ms) { const id = setTimeout(fn, ms); tmo.push(id); return id; }
+function clearLater() { tmo.forEach(clearTimeout); tmo = []; }
+function toast(msg, kind = '') {
+  toastEl.textContent = msg; toastEl.className = 'toast show ' + kind;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.className = 'toast'; }, 4200);
+}
+const say = msg => { srEl.textContent = ''; setTimeout(() => { srEl.textContent = msg; }, 30); };
+const setHud = items => { hudEl.innerHTML = items.map(s => `<span>${s}</span>`).join(''); };
+const setCap = t => { capEl.textContent = t; };
+const setLabel = t => { cv.setAttribute('aria-label', t); };
+function award(n, s) {
+  const st = store.get('stars', {});
+  if (!(st[n] >= s)) { st[n] = s; store.set('stars', st); }
+  renderTabs();
+}
+let cur = null, curN = 1;
+function renderTabs() {
+  const st = store.get('stars', {});
+  $('#tabs').innerHTML = [1, 2, 3].map(n => `
+    <button type="button" data-l="${n}" ${n === curN ? 'aria-current="true"' : ''} aria-label="Nivel ${n}: ${levelNames[n]}, ${st[n] || 0} de 3 estrellas">
+      <span class="lv">N${n} · ${levelNames[n]}</span><span class="st" aria-hidden="true">${starStr(st[n] || 0)}</span>
+    </button>`).join('');
+  $('#tabs').querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => goLevel(+b.dataset.l)));
+}
+let anim = 0;
+function runAnim(ms, step, done) {
+  cancelAnimationFrame(anim);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { step(1); if (done) done(); return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const k = clamp((now - t0) / ms, 0, 1);
+    step(k);
+    if (k < 1) anim = requestAnimationFrame(tick); else if (done) done();
+  };
+  anim = requestAnimationFrame(tick);
+}
+function render() { if (cur) cur.draw(); }
+function setBox2(on) {
+  $('#box2').hidden = !on; $('#box1').classList.toggle('wide', !!on);
+  P1.fit(); if (on) P2.fit();
+}
+function goLevel(n, fromHash) {
+  cancelAnimationFrame(anim); clearLater();
+  if (cur && cur.leave) cur.leave();
+  curN = n; cur = levels[n]; store.set('last', n);
+  if (!fromHash) { try { history.replaceState(null, '', '#n' + n); } catch (e) { /* ignore */ } }
+  clearTimeout(toastTimer); toastEl.className = 'toast';
+  setBox2(false);
+  renderTabs();
+  cur.enter();
+}
+const hashLevel = () => { const m = /^#n([123])$/.exec(location.hash); return m ? +m[1] : 0; };
+window.addEventListener('hashchange', () => { const n = hashLevel(); if (n && n !== curN) goLevel(n, true); });
+
+
+/* ================= Domain (illustrative, fictional) ================= */
+const T = 500, SIG = 3, LIC = T - 3 * SIG, LSC = T + 3 * SIG;       // 491 / 509
+const sdOf = a => { const n = a.length, m = a.reduce((s, v) => s + v, 0) / n; return Math.sqrt(a.reduce((s, v) => s + (v - m) * (v - m), 0) / (n - 1)); };
+const meanOf = a => a.reduce((s, v) => s + v, 0) / a.length;
+const g1 = v => es(v, 1) + ' g';
+
+/** Shared control-chart painter. */
+function ctrlChart(P, o) {
+  P.dom = { x0: o.x0, x1: o.x1, y0: o.y0, y1: o.y1 }; P.clear();
+  P.axes({ xt: o.xt, yt: o.yt, xl: o.xl, yl: o.yl });
+  const c = P.c, L = P.pad.l, R = P.W - P.pad.r, cy = v => P.Y(clamp(v, o.y0, o.y1));
+  if (o.shade) o.shade(P);
+  if (o.s2) {
+    c.save(); c.fillStyle = rgba(pal.amber, 0.1); c.fillRect(L, cy(o.lc + o.s2), R - L, cy(o.lc - o.s2) - cy(o.lc + o.s2));
+    c.strokeStyle = rgba(pal.amber, 0.9); c.lineWidth = 1.2; c.setLineDash([2, 4]);
+    for (const v of [o.lc + o.s2, o.lc - o.s2]) { c.beginPath(); c.moveTo(L, cy(v)); c.lineTo(R, cy(v)); c.stroke(); }
+    c.restore();
+    P.tag('+2σ', L + 4, cy(o.lc + o.s2) - 9, pal.amber); P.tag('−2σ', L + 4, cy(o.lc - o.s2) + 9, pal.amber);
+  }
+  c.save(); c.lineWidth = 1.6;
+  c.strokeStyle = pal.coral; c.setLineDash([7, 4]);
+  for (const v of [o.lsc, o.lic]) { c.beginPath(); c.moveTo(L, cy(v)); c.lineTo(R, cy(v)); c.stroke(); }
+  c.strokeStyle = pal.em; c.setLineDash([]); c.lineWidth = 2; c.beginPath(); c.moveTo(L, cy(o.lc)); c.lineTo(R, cy(o.lc)); c.stroke(); c.restore();
+  const fm = o.fmt || (v => es(v, 1));
+  P.tag(`LSC ${fm(o.lsc)}`, R - 4, cy(o.lsc) - 10, pal.coral, 'right'); P.tag(`LIC ${fm(o.lic)}`, R - 4, cy(o.lic) + 10, pal.coral, 'right'); P.tag(`LC ${fm(o.lc)}`, R - 4, cy(o.lc) - 10, pal.em, 'right');
+  if (o.pre) o.pre(P);
+  const n = o.ys.length, upTo = o.n == null ? n : o.n;
+  // draw lines in two parts: solid up to upTo, faint afterwards
+  c.save(); c.lineWidth = 1.8;
+  for (let i = 1; i < n; i++) { c.strokeStyle = rgba(pal.ink, i < upTo ? 0.75 : 0.2); c.beginPath(); c.moveTo(P.X(o.xs[i - 1]), cy(o.ys[i - 1])); c.lineTo(P.X(o.xs[i]), cy(o.ys[i])); c.stroke(); }
+  c.restore();
+  const r = clamp(P.W / 140, 3.4, 5);
+  for (let i = 0; i < n; i++) {
+    const bad = o.ys[i] > o.lsc || o.ys[i] < o.lic, faint = i >= upTo;
+    c.save(); c.globalAlpha = faint ? 0.3 : 1;
+    P.dot(o.xs[i], clamp(o.ys[i], o.y0, o.y1), bad ? r + 1.6 : r, bad ? pal.coral : pal.ink, bad ? pal.ink : pal.canvas, bad ? 'square' : null);
+    c.restore();
+  }
+  if (o.post) o.post(P);
+}
+
+/* ================= Level 1 · 20 turnos en la envasadora ================= */
+const SEEDS = [20261215, 777, 4242, 9001, 31337];
+const ACTIONS = [
+  { k: 0, name: 'Dejar correr', short: 'No tocar' },
+  { k: 1, name: 'Ajustar perilla (−error)', short: 'Ajuste total' },
+  { k: 0.5, name: 'Ajuste suave (−50 % error)', short: 'Ajuste suave' }
+];
+function simPolicy(k, runs, seed) {
+  const rnd = mulberry32(seed); let acc = 0;
+  for (let r = 0; r < runs; r++) {
+    let o = 0; const xs = [];
+    for (let t = 0; t < 20; t++) { const x = T + o + SIG * gaussFrom(rnd); xs.push(x); o -= k * (x - T); }
+    acc += sdOf(xs);
+  }
+  return acc / runs;
+}
+const L1 = {
+  n: 1, attempt: 0, practice: false,
+  enter() { this.start(); },
+  start() {
+    const r = mulberry32(SEEDS[this.attempt % SEEDS.length] + 17 * Math.floor(this.attempt / SEEDS.length));
+    this.e = Array.from({ length: 20 }, () => SIG * gaussFrom(r));
+    this.t = 1; this.o = 0; this.x = [T + this.e[0]]; this.offs = [0]; this.acts = []; this.done = false; this.mc = null;
+    this.practice = this.attempt > 0;
+    setBox2(false);
+    this.renderPanel(); this.draw();
+  },
+  renderPanel() {
+    const t = this;
+    panel.innerHTML = `
+      <h2>Nivel 1 · 20 turnos en la envasadora</h2>
+      <p class="story">Una envasadora ficticia apunta a <b>500,0 g</b> por sachet. Solo hay ruido de causas comunes (<b>σ = 3,0 g</b>): los límites de control son <b>[491, 509]</b>. Cada turno aparece una lectura nueva y decidís qué hacer con la perilla <b>antes del turno siguiente</b>.</p>
+      <div class="card" id="turn" style="margin-top:0" aria-live="polite"></div>
+      <div class="row" id="acts">
+        ${ACTIONS.map((a, i) => `<button type="button" class="btn ${i === 0 ? 'primary' : ''}" data-a="${i}" aria-keyshortcuts="${i + 1}">${a.name.replace(/ %/g, ' %')}</button>`).join('')}
+      </div>
+      <div class="row"><button type="button" class="btn primary" id="finish" hidden>Cerrar el turno 20 y ver el resultado</button></div>
+      <p class="hint">Atajos con el gráfico enfocado: 1 = dejar correr, 2 = ajuste total, 3 = ajuste suave. Un operario disciplinado corre en paralelo con el mismo ruido, pero no lo ves hasta el final.</p>
+      <div id="result"></div>`;
+    panel.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => t.act(+b.dataset.a)));
+    $('#finish').addEventListener('click', () => t.finish());
+    this.updTurn();
+  },
+  updTurn() {
+    const t = this, i = t.x.length - 1, x = t.x[i], dev = x - T;
+    $('#turn').innerHTML = `<h3>Turno ${t.x.length} de 20</h3>
+      <div class="stats" style="margin:0">
+        <div class="stat"><small>Lectura del sachet</small><b>${g1(x)}</b></div>
+        <div class="stat"><small>Desvío vs. objetivo</small><b class="${Math.abs(dev) > 9 ? 'ko' : ''}">${sg(dev, 1)} g</b></div>
+        <div class="stat" style="grid-column:1 / -1"><small>Corrección acumulada de la perilla</small><b>${sg(t.o, 1)} g</b></div>
+      </div>`;
+    const last = t.x.length >= 20;
+    panel.querySelectorAll('[data-a]').forEach(b => { b.disabled = last || t.done; });
+    $('#finish').hidden = !(last && !t.done);
+  },
+  act(i) {
+    if (this.done || this.x.length >= 20) return;
+    const k = ACTIONS[i].k, x = this.x[this.x.length - 1];
+    this.o -= k * (x - T); this.acts.push(i);
+    const nt = this.x.length; this.offs.push(this.o);
+    this.x.push(T + this.o + this.e[nt]);
+    this.updTurn(); this.draw();
+    say(`Turno ${this.x.length}: lectura ${es(this.x[this.x.length - 1], 1)} gramos.`);
+  },
+  finish() {
+    if (this.done) return;
+    this.done = true;
+    const t = this, ghost = t.e.map(e => T + e), sP = sdOf(t.x), sG = sdOf(ghost), ratio = sP / sG;
+    const out = a => a.filter(v => v > LSC || v < LIC).length;
+    const adj = t.acts.filter(i => i !== 0).length;
+    const stars = ratio <= 1.05 ? 3 : ratio <= 1.25 ? 2 : 1;
+    if (!t.practice) award(1, stars);
+    const mc = [0, 1, 0.5].map((k, i) => ({ name: ['Dejar correr', 'Ajuste total', 'Ajuste suave'][i], s: simPolicy(k, 2000, 99 + i) }));
+    t.mc = mc;
+    setBox2(true); t.updTurn();
+    $('#result').innerHTML = `
+      <div class="card" id="endCard">
+        <h3>${stars === 3 ? 'Manos quietas: eso es disciplina.' : stars === 2 ? 'Tocaste poco, pero algo se nota.' : 'Cada ajuste sumó ruido.'}</h3>
+        <div class="bigstars" aria-label="${stars} de 3 estrellas">${starStr(stars)}</div>
+        ${t.practice ? '<p class="hint"><b>Intento de práctica:</b> las estrellas se guardan solo con la primera serie.</p>' : ''}
+        <div class="tablewrap"><table class="t">
+          <tr><th></th><th>Tu planta</th><th>Sin tocar</th></tr>
+          <tr><td>s (desvío)</td><td>${es(sP, 2)} g</td><td>${es(sG, 2)} g</td></tr>
+          <tr><td>Lecturas fuera de [491, 509]</td><td>${out(t.x)}</td><td>${out(ghost)}</td></tr>
+          <tr><td>Ajustes que hiciste</td><td>${adj} de 19</td><td>0</td></tr>
+        </table></div>
+        <p>Tu s fue <b>${es(ratio, 2)}×</b> el del operario que no toca nada, con <b>exactamente el mismo ruido</b>.</p>
+        <p><b>Repetido 2.000 veces</b> (20 turnos cada una), el desvío promedio según la estrategia:</p>
+        <div class="tablewrap"><table class="t">
+          <tr><th>Estrategia</th><th>s promedio</th><th>× dejar correr</th></tr>
+          ${mc.map(m => `<tr><td>${m.name}</td><td>${es(m.s, 2)} g</td><td>${es(m.s / mc[0].s, 2)}×</td></tr>`).join('')}
+        </table></div>
+        <div class="formula">Ajuste total: Var = 2σ² → s ≈ √2 · σ ≈ 1,41 σ</div>
+        <details open><summary>¿Qué aprendiste?</summary>
+          <ul class="learned">
+            <li>Corregir según la última lectura suma el ruido de una medición al de la siguiente: la variabilidad sube hasta <b>1,41×</b>.</li>
+            <li>Con solo causas comunes no hay nada que «arreglar»: el sistema es estable aunque los números salten.</li>
+            <li>Un punto dentro de los límites no es una señal. Ajustar por él es tocar sin motivo.</li>
+          </ul>
+        </details>
+        <div class="row">
+          <button type="button" class="btn" id="again">Otra serie (práctica)</button>
+          <button type="button" class="btn primary" id="next">Nivel 2</button>
+        </div>
+      </div>`;
+    $('#again').addEventListener('click', () => { t.attempt++; t.start(); });
+    $('#next').addEventListener('click', () => goLevel(2));
+    toast(`${starStr(stars)} · s ${es(ratio, 2)}× el del operario disciplinado`, stars === 3 ? 'good' : stars === 2 ? 'warn' : 'bad');
+    say(`Resultado: ${stars} de 3 estrellas. Tu desvío fue ${es(ratio, 2)} veces el del operario que no toca la perilla.`);
+    t.draw(); $('#endCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  },
+  key(e) {
+    if (e.key === '1' || e.key === '2' || e.key === '3') { const m = [0, 1, 2][+e.key - 1]; if (this.x.length >= 20 && !this.done) { this.finish(); return true; } this.act(m); return true; }
+    return false;
+  },
+  draw() {
+    const t = this, xs = t.x.map((_, i) => i + 1), base = { x0: 0.5, x1: 20.5, y0: 480, y1: 520, xt: [1, 5, 10, 15, 20], yt: [480, 490, 500, 510, 520], xl: 'Turno', yl: 'Peso (g)', lc: T, lsc: LSC, lic: LIC, fmt: v => es(v, 0) };
+    ctrlChart(P1, Object.assign({}, base, {
+      xs, ys: t.x, post(P) {
+        const i = t.x.length - 1; if (t.done) { P.tag('Tu planta', P.pad.l + 6, P.pad.t + 10, pal.ink); return; }
+        const c = P.c; c.save(); c.strokeStyle = pal.amber; c.lineWidth = 3; c.beginPath(); c.arc(P.X(xs[i]), P.Y(clamp(t.x[i], 480, 520)), 9, 0, 6.2832); c.stroke(); c.restore();
+      }
+    }));
+    if (t.done) {
+      const gx = t.e.map((e, i) => T + e);
+      ctrlChart(P2, Object.assign({}, base, { xs: gx.map((_, i) => i + 1), ys: gx, post(P) { P.tag('Operario disciplinado (no toca la perilla)', P.pad.l + 6, P.pad.t + 10, pal.em); } }));
+    }
+    const dev = t.x[t.x.length - 1] - T, out = t.x.filter(v => v > LSC || v < LIC).length;
+    setHud([`turno <b>${t.x.length}</b> / 20`, `lectura <b>${es(t.x[t.x.length - 1], 1)}</b> g`, `desvío <b class="${Math.abs(dev) > 9 ? 'bad' : 'ok'}">${sg(dev, 1)}</b>`, `fuera de límites <b class="${out ? 'bad' : 'ok'}">${out}</b>`]);
+    const cap = t.done ? `Misma máquina, mismo ruido: arriba tu planta (s = ${es(sdOf(t.x), 2)} g), abajo el operario que nunca toca la perilla (s = ${es(sdOf(t.e.map(e => T + e)), 2)} g).` : `Turno ${t.x.length}: lectura ${es(t.x[t.x.length - 1], 1)} g. Dentro de [491, 509] todo es ruido normal del sistema.`;
+    setCap(cap); setLabel(cap);
+  }
+};
+
+/* ================= Level 2 · Ahora SÍ hay una causa especial ================= */
+const L2 = {
+  n: 2, NT: 25, START: 8,
+  ach() { return store.get('l2', { best: 0 }); },
+  enter() { this.newRun(); },
+  shiftEff(t) { return t < this.shiftAt ? 0 : this.type === 'step' ? 8 : 3 * (t - this.shiftAt + 1); },
+  newRun() {
+    const r = mulberry32((Math.random() * 2147483647) | 0);
+    this.shiftAt = 10 + Math.floor(r() * 7); this.type = r() < 0.5 ? 'step' : 'drift';
+    this.e = Array.from({ length: this.NT }, () => SIG * gaussFrom(r));
+    this.y = this.e.map((e, i) => T + e + this.shiftEff(i + 1));
+    this.vis = this.START; this.fa = []; this.stopT = null; this.ended = false; this.res = null;
+    this.s2 = store.get('band2', true);
+    setBox2(false);
+    this.renderPanel(); this.draw();
+  },
+  renderPanel() {
+    const t = this;
+    panel.innerHTML = `
+      <h2>Nivel 2 · Ahora sí hay una causa especial</h2>
+      <p class="story">Mismo proceso (LC = 500 g, σ = 3 g). En algún turno entre el 10 y el 16 aparece una <b>causa especial</b> real: un salto de +8 g o una deriva de +3 g por turno. No sabés cuándo ni cuál. Avanzá muestra por muestra y apretá <b>«Frenar»</b> cuando creas que ya pasó.</p>
+      <div class="card" style="margin-top:0"><div id="l2stat" aria-live="polite"></div></div>
+      <div class="row">
+        <button type="button" class="btn" id="next2">Siguiente muestra</button>
+        <button type="button" class="btn primary" id="stop2">Frenar e investigar causa especial</button>
+      </div>
+      <label class="check"><input type="checkbox" id="b2" ${t.s2 ? 'checked' : ''}> Mostrar bandas de ±2σ</label>
+      <p class="hint">Frenar antes de que exista la causa es una <b>falsa alarma</b> (hay costo); frenar más de 3 turnos tarde es una <b>señal perdida</b>. Con el gráfico enfocado: → = siguiente, Enter = frenar.</p>
+      <div id="result"></div>`;
+    $('#next2').addEventListener('click', () => t.next());
+    $('#stop2').addEventListener('click', () => t.stop());
+    $('#b2').addEventListener('change', e => { t.s2 = e.target.checked; store.set('band2', t.s2); t.draw(); });
+    this.upd();
+  },
+  upd() {
+    const t = this, last = t.y[t.vis - 1];
+    $('#l2stat').innerHTML = `<b>Turno ${t.vis} de ${t.NT}</b> · lectura ${g1(last)} · falsas alarmas: <b class="${t.fa.length ? 'ko' : ''}">${t.fa.length}</b>`;
+    $('#next2').disabled = t.ended; $('#stop2').disabled = t.ended;
+    $('#next2').textContent = t.vis >= t.NT ? 'Terminar sin frenar' : 'Siguiente muestra';
+  },
+  next() {
+    if (this.ended) return;
+    if (this.vis >= this.NT) { this.end(null); return; }
+    this.vis++; this.upd(); this.draw(); say(`Turno ${this.vis}: ${es(this.y[this.vis - 1], 1)} gramos.`);
+  },
+  stop() {
+    if (this.ended) return;
+    const t = this.vis;
+    if (t < this.shiftAt) {
+      this.fa.push(t); this.upd(); this.draw();
+      toast(`Falsa alarma en el turno ${t}: todavía no había causa especial. Perdiste tiempo y plata investigando.`, 'bad'); say('Falsa alarma.');
+    } else this.end(t);
+  },
+  end(t) {
+    this.ended = true; this.stopT = t;
+    const y = this.y, s = this.shiftAt;
+    let sig3 = null, sig2 = null;
+    for (let i = s; i <= this.NT; i++) if (y[i - 1] > LSC || y[i - 1] < LIC) { sig3 = i; break; }
+    for (let i = s; i <= this.NT; i++) { if (i < 3) continue; const w = [y[i - 3], y[i - 2], y[i - 1]]; if (w.filter(v => v > T + 2 * SIG).length >= 2) { sig2 = i; break; } }
+    const delay = t == null ? null : t - s, fa = this.fa.length;
+    let stars = 0;
+    if (t != null) { const late = delay > 3; stars = !late && fa === 0 ? 3 : (!late && fa === 1) || (late && delay <= 6 && fa === 0) ? 2 : 1; }
+    this.res = { sig3, sig2, delay, stars };
+    const best = this.ach(); if (stars > best.best) store.set('l2', { best: stars }); award(2, stars);
+    this.upd(); this.draw();
+    const what = this.type === 'step' ? 'un salto de +8 g' : 'una deriva de +3 g por turno';
+    const verdict = t == null ? 'Se te pasó: nunca frenaste. Señal perdida.' : delay <= 3 ? '¡A tiempo!' : delay <= 6 ? 'Tarde: la causa ya llevaba varios turnos.' : 'Muy tarde: la causa corrió mucho tiempo sin que hicieras nada.';
+    $('#result').innerHTML = `
+      <div class="card" id="endCard">
+        <h3>${verdict}</h3>
+        <div class="bigstars" aria-label="${stars} de 3 estrellas">${starStr(stars)}</div>
+        <ul class="learned">
+          <li>La causa especial fue ${what}, desde el <b>turno ${s}</b>.</li>
+          <li>${t == null ? 'No frenaste en toda la corrida.' : `Frenaste en el turno <b>${t}</b>: <b>${delay}</b> ${delay === 1 ? 'turno' : 'turnos'} después de que empezó.`} Falsas alarmas antes: <b>${fa}</b>.</li>
+          <li>La regla de un punto fuera de ±3σ ${sig3 ? `habría avisado en el turno <b>${sig3}</b> (${sig3 - s} después del inicio)` : 'no habría avisado en toda la corrida'}.</li>
+          <li>La regla «2 de 3 puntos por encima de +2σ» ${sig2 ? `habría avisado en el turno <b>${sig2}</b>` : 'no habría avisado'}.</li>
+        </ul>
+        <details open><summary>¿Qué aprendiste?</summary>
+          <ul class="learned">
+            <li>Los límites ±3σ dan una falsa alarma cada ~370 puntos (0,27 %): si frenás antes, casi seguro es ruido.</li>
+            <li>Frenar muy pronto cuesta falsas alarmas; esperar demasiado deja correr la causa. Las reglas sobre ±2σ detectan antes, a costa de más falsas alarmas.</li>
+            <li>Un salto grande y una deriva chica dejan huellas distintas: el gráfico muestra cuál es.</li>
+          </ul>
+        </details>
+        <div class="row">
+          <button type="button" class="btn" id="again">Nueva corrida</button>
+          <button type="button" class="btn primary" id="nxt">Nivel 3</button>
+        </div>
+      </div>`;
+    $('#again').addEventListener('click', () => this.newRun());
+    $('#nxt').addEventListener('click', () => goLevel(3));
+    toast(`${starStr(stars)} · ${verdict}`, stars === 3 ? 'good' : stars === 2 ? 'warn' : 'bad');
+    say(`Fin de la corrida. ${verdict} ${stars} de 3 estrellas.`);
+    $('#endCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  },
+  key(e) {
+    if (e.key === 'ArrowRight') { this.next(); return true; }
+    if (e.key === 'Enter') { this.stop(); return true; }
+    return false;
+  },
+  draw() {
+    const t = this, xs = t.y.map((_, i) => i + 1), n = t.ended ? t.NT : t.vis, ys = t.y.slice(0, n), x = xs.slice(0, n);
+    ctrlChart(P1, {
+      x0: 0.5, x1: 25.5, y0: 476, y1: 532, xt: [1, 5, 10, 15, 20, 25], yt: [480, 490, 500, 510, 520, 530], xl: 'Turno', yl: 'Peso (g)',
+      lc: T, lsc: LSC, lic: LIC, s2: t.s2 ? SIG * 2 : 0, fmt: v => es(v, 0), xs: x, ys, n: t.ended ? t.vis : n,
+      pre(P) {
+        const c = P.c;
+        t.fa.forEach(f => { c.save(); c.strokeStyle = pal.coral; c.lineWidth = 1.6; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(P.X(f), P.pad.t); c.lineTo(P.X(f), P.H - P.pad.b); c.stroke(); c.restore(); P.tag('falsa alarma', P.X(f), P.pad.t + 12, pal.coral, 'center'); });
+        if (t.ended) {
+          c.save(); c.strokeStyle = pal.ink; c.lineWidth = 1.6; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(P.X(t.shiftAt - 0.5), P.pad.t); c.lineTo(P.X(t.shiftAt - 0.5), P.H - P.pad.b); c.stroke(); c.restore();
+          P.tag('inicio real de la causa', P.X(t.shiftAt - 0.5) + 4, P.H - P.pad.b - 12, pal.ink, 'left');
+          if (t.stopT != null) { c.save(); c.strokeStyle = pal.amber; c.lineWidth = 2.4; c.beginPath(); c.moveTo(P.X(t.stopT), P.pad.t); c.lineTo(P.X(t.stopT), P.H - P.pad.b); c.stroke(); c.restore(); P.tag('frenaste', P.X(t.stopT), P.pad.t + 12, pal.amber, 'center'); }
+        }
+      },
+      post(P) { if (!t.ended) { const i = t.vis - 1, c = P.c; c.save(); c.strokeStyle = pal.amber; c.lineWidth = 3; c.beginPath(); c.arc(P.X(i + 1), P.Y(clamp(t.y[i], 476, 532)), 9, 0, 6.2832); c.stroke(); c.restore(); } }
+    });
+    setHud([`turno <b>${t.vis}</b> / ${t.NT}`, `lectura <b>${es(t.y[t.vis - 1], 1)}</b> g`, `falsas alarmas <b class="${t.fa.length ? 'bad' : 'ok'}">${t.fa.length}</b>`]);
+    const cap = t.ended ? 'Se revela la serie completa. La línea punteada negra marca cuándo empezó realmente la causa especial.' : `Turno ${t.vis}. ¿Es ruido normal o ya cambió algo? Mirá los puntos respecto de las bandas, no uno solo.`;
+    setCap(cap); setLabel(cap + ` Última lectura ${es(t.y[t.vis - 1], 1)} gramos.`);
+  }
+};
+
+/* ================= Level 3 · La trampa de Fase I contaminada ================= */
+// 30 weekly values of a fictional plant metric (wash-water turbidity, NTU). Weeks 18-22 hide a real outbreak (+13 NTU).
+const WK = [38.6, 33.8, 38.6, 37.1, 42.1, 40.8, 42.7, 42.6, 37.6, 40.9, 41.6, 42.9, 51.7, 36.7, 40.1, 37.1, 30.4, 61.1, 53.4, 68.3, 62.0, 54.5, 43.3, 42.4, 37.7, 41.2, 43.3, 38.5, 44.4, 41.2];
+const OUTB = [18, 22];
+const L3 = {
+  n: 3, mode: 'all',
+  ach() { return store.get('l3', { seen: [], q1: false, q2: false }); },
+  saveAch(a) { store.set('l3', a); award(3, (a.seen.length >= 2 ? 1 : 0) + (a.q1 ? 1 : 0) + (a.q2 ? 1 : 0)); },
+  limits(mode) {
+    const d = mode === 'all' ? WK : WK.slice(0, 15), m = meanOf(d), s = sdOf(d);
+    return { m, s, lsc: m + 3 * s, lic: m - 3 * s, n: d.length };
+  },
+  enter() { this.mode = 'all'; this.visit('all'); this.renderPanel(); this.draw(); },
+  visit(m) { const a = this.ach(); if (!a.seen.includes(m)) { a.seen.push(m); this.saveAch(a); } },
+  renderPanel() {
+    const t = this, a = this.ach(), n = (a.seen.length >= 2 ? 1 : 0) + (a.q1 ? 1 : 0) + (a.q2 ? 1 : 0);
+    panel.innerHTML = `
+      <h2>Nivel 3 · La trampa de la Fase I contaminada</h2>
+      <p class="story">Serie ficticia de <b>30 semanas</b> de la turbidez del agua de lavado (NTU) en una planta inventada. Alguien calculó los límites de control «con todo lo que había». ¿Ves algo raro? Alterná cómo se calculan los límites y mirá qué pasa.</p>
+      <div class="seg" role="group" aria-label="Cómo calcular los límites">
+        <button type="button" data-m="all" aria-pressed="${t.mode === 'all'}">Calcular límites con las 30 semanas</button>
+        <button type="button" data-m="ph1" aria-pressed="${t.mode === 'ph1'}">Separar Fase I estable (primeras 15 semanas)</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>LC (media)</small><b id="sLC"></b></div>
+        <div class="stat"><small>s (desvío)</small><b id="sS"></b></div>
+        <div class="stat"><small>LSC = LC + 3s</small><b id="sLSC"></b></div>
+        <div class="stat"><small>Semanas fuera</small><b id="sOut"></b><em id="sOutW"></em></div>
+      </div>
+      <div class="card" id="l3q">
+        <h3>Tu diagnóstico</h3>
+        <ul class="checklist">
+          <li class="${a.seen.length >= 2 ? 'done' : ''}">Mirar las dos formas de calcular los límites</li>
+          <li class="${a.q1 ? 'done' : ''}">Explicar por qué el brote se «esconde»</li>
+          <li class="${a.q2 ? 'done' : ''}">Elegir cómo armar una Fase I confiable</li>
+        </ul>
+        <div class="bigstars" aria-label="${n} de 3 estrellas">${starStr(n)}</div>
+        <div id="qs"></div>
+      </div>`;
+    panel.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => t.setMode(b.dataset.m)));
+    this.renderQs(); this.updStats();
+  },
+  renderQs() {
+    const t = this, a = this.ach(), box = $('#qs');
+    if (a.seen.length < 2) { box.innerHTML = '<p class="hint">Cuando hayas mirado las dos formas de calcular los límites, aparecen las dos preguntas.</p>'; return; }
+    const q1 = ['El brote infló el promedio y, sobre todo, el desvío s: los límites se ensancharon y taparon justo lo que se quería detectar.', 'Con más semanas los límites siempre son más precisos y no se esconde nada.', 'El brote no existió: son valores normales de la planta.'];
+    const q2 = ['Usar un período donde verificaste que no hubo anomalías, congelar esos límites y vigilar la Fase II con ellos.', 'Borrar todas las semanas fuera de ±3σ, sin investigar qué pasó.', 'Recalcular los límites cada semana con todo lo disponible.'];
+    box.innerHTML = `
+      <fieldset class="opts" ${a.q1 ? 'disabled' : ''}><legend>1. Con las 30 semanas el LSC sube y las semanas 18 a 22 no se marcan. ¿Por qué?</legend>
+        ${q1.map((o, i) => `<label><input type="radio" name="q1" value="${i}" ${a.q1 && i === 0 ? 'checked' : ''}> ${o}</label>`).join('')}
+        <button type="button" class="btn" id="c1" ${a.q1 ? 'disabled' : ''}>Comprobar</button></fieldset>
+      <p class="fb ${a.q1 ? 'good' : ''}" id="fb1" aria-live="polite">${a.q1 ? 'Exacto: la contaminación entra en el cálculo de LC y de s, y esconde la señal.' : ''}</p>
+      <fieldset class="opts" ${a.q2 ? 'disabled' : ''}><legend>2. ¿Cómo se arma una Fase I confiable?</legend>
+        ${q2.map((o, i) => `<label><input type="radio" name="q2" value="${i}" ${a.q2 && i === 0 ? 'checked' : ''}> ${o}</label>`).join('')}
+        <button type="button" class="btn" id="c2" ${a.q2 ? 'disabled' : ''}>Comprobar</button></fieldset>
+      <p class="fb ${a.q2 ? 'good' : ''}" id="fb2" aria-live="polite">${a.q2 ? 'Fase I = período limpio y verificado; Fase II = vigilancia con límites fijos.' : ''}</p>
+      ${a.q1 && a.q2 ? '<div class="row"><button type="button" class="btn primary" id="back">Volver al Nivel 1</button></div>' : ''}`;
+    const chk = (n, ok) => () => {
+      const v = (document.querySelector(`input[name=q${n}]:checked`) || {}).value, f = $('#fb' + n);
+      if (v == null) { f.className = 'fb warn'; f.textContent = 'Elegí una opción.'; return; }
+      if (+v === 0) { const x = t.ach(); x['q' + n] = true; t.saveAch(x); t.renderPanel(); toast('¡Correcto!', 'good'); say('Correcto.'); }
+      else { f.className = 'fb bad'; f.textContent = ok; }
+    };
+    $('#c1').addEventListener('click', chk(1, 'No. Alterná las dos vistas y compará LC, s y LSC.'));
+    $('#c2').addEventListener('click', chk(2, 'No. Pensá qué pasa si la Fase I ya trae datos anómalos adentro.'));
+    const bk = $('#back'); if (bk) bk.addEventListener('click', () => goLevel(1));
+  },
+  setMode(m) {
+    this.mode = m; this.visit(m);
+    panel.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+    const a = this.ach(); const li = panel.querySelectorAll('#l3q .checklist li')[0]; if (li) li.classList.toggle('done', a.seen.length >= 2);
+    if (a.seen.length >= 2 && !$('#c1') && !(a.q1 && a.q2)) this.renderQs();
+    const n = (a.seen.length >= 2 ? 1 : 0) + (a.q1 ? 1 : 0) + (a.q2 ? 1 : 0), bs = $('#l3q .bigstars'); if (bs) { bs.textContent = starStr(n); bs.setAttribute('aria-label', `${n} de 3 estrellas`); }
+    this.updStats(); this.draw();
+    const L = this.limits(m), out = this.outWeeks(L);
+    say(`${m === 'all' ? 'Límites con las 30 semanas' : 'Límites con la Fase I de 15 semanas'}: LSC ${es(L.lsc, 1)}. Semanas fuera de control: ${out.length ? out.join(', ') : 'ninguna'}.`);
+  },
+  outWeeks(L) { return WK.map((v, i) => (v > L.lsc || v < L.lic ? i + 1 : 0)).filter(Boolean); },
+  updStats() {
+    const L = this.limits(this.mode), out = this.outWeeks(L), set = (id, v) => { const e = $('#' + id); if (e) e.textContent = v; };
+    set('sLC', es(L.m, 1)); set('sS', es(L.s, 2)); set('sLSC', es(L.lsc, 1)); set('sOut', String(out.length)); set('sOutW', out.length ? 'semanas ' + out.join(', ') : 'ninguna');
+  },
+  draw() {
+    const t = this, L = this.limits(this.mode), out = this.outWeeks(L), ph1 = this.mode === 'ph1';
+    ctrlChart(P1, {
+      x0: 0.5, x1: 30.5, y0: 15, y1: 75, xt: [1, 5, 10, 15, 20, 25, 30], yt: [20, 30, 40, 50, 60, 70], xl: 'Semana', yl: 'Turbidez (NTU)',
+      lc: L.m, lsc: L.lsc, lic: L.lic, xs: WK.map((_, i) => i + 1), ys: WK,
+      shade(P) { if (ph1) { const c = P.c; c.save(); c.fillStyle = rgba(pal.em, 0.08); c.fillRect(P.X(0.5), P.pad.t, P.X(15.5) - P.X(0.5), P.H - P.pad.t - P.pad.b); c.restore(); } },
+      post(P) {
+        if (!ph1) return;
+        const c = P.c; c.save(); c.strokeStyle = pal.ink; c.lineWidth = 1.4; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(P.X(15.5), P.pad.t); c.lineTo(P.X(15.5), P.H - P.pad.b); c.stroke(); c.restore();
+        P.tag('Fase I (límites)', P.X(8), P.pad.t + 12, pal.em, 'center'); P.tag('Fase II (vigilancia)', P.X(23), P.pad.t + 12, pal.ink, 'center');
+        if (out.length) P.tag('brote', P.X((OUTB[0] + OUTB[1]) / 2), P.Y(75) + 28, pal.coral, 'center');
+      }
+    });
+    setHud([`LC <b>${es(L.m, 1)}</b>`, `s <b>${es(L.s, 2)}</b>`, `LSC <b>${es(L.lsc, 1)}</b>`, `semanas fuera <b class="${out.length ? 'bad' : 'ok'}">${out.length}</b>`]);
+    const cap = ph1 ? `Límites calculados solo con las semanas 1–15: LSC = ${es(L.lsc, 1)}. Las semanas ${out.join(', ') || '—'} quedan fuera de control.` : `Límites calculados con las 30 semanas: LSC = ${es(L.lsc, 1)}. Ninguna semana se marca, todo parece «bajo control».`;
+    setCap(cap); setLabel(cap);
+  }
+};
+
+
+/* ================= Wiring & boot ================= */
+const levels = { 1: L1, 2: L2, 3: L3 };
+cv.addEventListener('keydown', e => { if (cur && cur.key && cur.key(e)) e.preventDefault(); });
+const redrawAll = () => { P1.fit(); if (!$('#box2').hidden) P2.fit(); render(); };
+if (window.ResizeObserver) {
+  let raf = 0;
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(redrawAll); });
+  ro.observe($('#box1')); ro.observe($('#box2'));
+} else window.addEventListener('resize', redrawAll);
+const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+const onTheme = () => { readPalette(); render(); };
+if (mqDark.addEventListener) mqDark.addEventListener('change', onTheme); else if (mqDark.addListener) mqDark.addListener(onTheme);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+
+$('#introGo').addEventListener('click', () => { $('#intro').hidden = true; store.set('seenIntro', true); const b = $('#tabs button[aria-current]'); if (b) b.focus({ preventScroll: true }); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#intro').hidden) $('#introGo').click(); });
+$('#resetAll').addEventListener('click', () => {
+  if (!window.confirm('¿Borrar estrellas y progreso de este laboratorio?')) return;
+  store.clear(); goLevel(1); toast('Progreso borrado.', 'warn');
+});
+if (store.get('seenIntro', false)) $('#intro').hidden = true; else setTimeout(() => $('#introGo').focus(), 50);
+
+goLevel(hashLevel() || clamp(store.get('last', 1), 1, 3), !!hashLevel());
+
+</script>
+</body>
+</html>
